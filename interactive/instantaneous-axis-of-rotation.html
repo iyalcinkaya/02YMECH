@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instantaneous axis of rotation</title>
+<style>
+:root{color-scheme:dark;--ink:#edf4ff;--muted:#afbed4;--border:#283a54;--panel:#111d2e;--teal:#64e8df;--gold:#ffbf69;--mint:#b7ef9f}
+*{box-sizing:border-box}
+body{margin:0;background:#0a1220;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1536px;margin:0 auto;padding:clamp(14px,2.6vw,38px)}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+h1{font-size:clamp(27px,3.1vw,47px);line-height:1.08;margin:0 0 8px;letter-spacing:-.035em}
+header p,p{margin:0;color:var(--muted)}
+button,input{font:inherit}
+button{background:#17273e;border:1px solid #344b6a;border-radius:9px;padding:8px 12px;color:var(--ink);cursor:pointer}
+button:hover{background:#223854}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button.primary{color:#0a222b;border-color:var(--teal);background:var(--teal);font-weight:700}
+button[aria-pressed="true"]{border-color:var(--teal);color:var(--teal)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:stretch}
+.scene,.panel{border:1px solid var(--border);border-radius:15px;background:var(--panel)}
+.scene{position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:550px;height:clamp(550px,72vh,850px);background:radial-gradient(ellipse at 50% 35%,#14263b,#0a1424 74%)}
+canvas{position:absolute;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.toolbar,.legend{position:absolute;left:13px;right:13px;display:flex;align-items:center;flex-wrap:wrap;gap:7px;pointer-events:none}
+.toolbar{top:13px}
+.toolbar button{pointer-events:auto;background:#112037e8}
+.toolbar .primary{background:var(--teal)}
+.legend{bottom:13px;right:auto;padding:7px 10px;background:#0a1424e8;border:1px solid var(--border);border-radius:9px;gap:5px 13px;font-size:13px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--key)}
+.panel{padding:16px;display:flex;flex-direction:column;gap:14px}
+section+section{border-top:1px solid var(--border);padding-top:13px}
+h2{font-size:16px;margin:0 0 8px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 10px;font-size:13px}
+dt{font-weight:700;color:var(--ink)}
+dd{margin:0;color:var(--muted)}
+.setting{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;margin:0 0 8px;font-size:14px}
+.setting input{grid-column:1/-1;width:100%;margin:1px 0;accent-color:var(--teal)}
+output{font-variant-numeric:tabular-nums;color:var(--teal)}
+.check{display:flex;align-items:center;gap:7px;font-size:13px;margin-top:5px;color:var(--muted)}
+.check input{accent-color:var(--teal);margin:0}
+.equation{font:20px/1.4 Georgia,serif;color:var(--teal);margin-bottom:4px}
+.note{font-size:13px}
+.values{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.values span{white-space:nowrap}
+#status{font-size:13px;color:#f8d6a3;min-height:1.4em}
+@media(max-width:880px){.layout{grid-template-columns:minmax(0,1fr) 248px}.panel{padding:12px}}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.scene{min-height:425px;height:62dvh}.panel{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel section+section{border:0;padding-top:0}.panel section:last-child{grid-column:1/-1;border-top:1px solid var(--border);padding-top:12px}}
+@media(max-width:370px){.panel{grid-template-columns:1fr}.toolbar button{font-size:13px;padding:6px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><h1 data-i="title">Instantaneous axis of rotation</h1><p data-i="subtitle">Move and tilt the axis to shape the particle’s 3D trajectory.</p></div>
+  <button id="language" aria-label="Switch to Turkish">TR</button>
+</header>
+<div class="layout">
+  <div class="scene">
+    <canvas id="view" tabindex="0" aria-label="Interactive three-dimensional rotation scene"></canvas>
+    <div class="toolbar">
+      <button id="play" class="primary">Pause</button>
+      <button id="reset" data-i="reset">Reset</button>
+      <button id="demo" data-i="demo" aria-pressed="false">Helix example</button>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="--key:var(--teal)"></i><span data-i="axis">Rotation axis</span></span>
+      <span><i class="dot" style="--key:var(--gold)"></i><span data-i="particle">Particle and trail</span></span>
+      <span id="velocityLegend"><i class="dot" style="--key:var(--mint)"></i><span data-i="velocity">Instantaneous velocity</span></span>
+    </div>
+  </div>
+  <aside class="panel">
+    <section>
+      <h2 data-i="controls">Mouse controls</h2>
+      <dl>
+        <dt data-i="pivot">Axis center</dt><dd data-i="move">Drag to move in the screen plane</dd>
+        <dt>Shift + <span data-i="drag">drag</span></dt><dd data-i="depth">Move the axis closer or farther</dd>
+        <dt data-i="tip">Axis arrowhead</dt><dd data-i="tilt">Drag to tilt the axis</dd>
+        <dt data-i="empty">Empty space</dt><dd data-i="camera">Drag to orbit the camera</dd>
+        <dt data-i="wheel">Mouse wheel</dt><dd data-i="zoom">Zoom the view</dd>
+      </dl>
+    </section>
+    <section>
+      <h2 data-i="settings">Settings</h2>
+      <label class="setting"><span data-i="spin">Angular speed</span><output id="spinVal"></output><input id="spin" type="range" min="0" max="3.5" value="1.4" step=".1"></label>
+      <label class="setting"><span data-i="fade">Trail duration</span><output id="fadeVal"></output><input id="fade" type="range" min="1" max="14" value="7" step="1"></label>
+      <label class="check"><input id="guide" type="checkbox" checked><span data-i="guide">Instantaneous circle</span></label>
+      <label class="check"><input id="showVelocity" type="checkbox" checked><span data-i="showVelocity">Velocity arrow</span></label>
+    </section>
+    <section>
+      <h2 data-i="rule">Equation of motion</h2>
+      <div class="equation" aria-label="v = omega cross (r minus a)">𝐯 = 𝛚 × (𝐫 − 𝐚)</div>
+      <p class="note" data-i="note">𝐚 is the position of the teal handle. The dashed circle shows the orbit the particle would follow if the axis stayed fixed at its current position and orientation.</p>
+      <div class="values"><span><i>R</i> = <output id="radiusVal"></output></span><span>|<i>v</i>| = <output id="speedVal"></output></span></div>
+      <div id="status" role="status"></div>
+    </section>
+  </aside>
+</div>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const canvas = $('view'), ctx = canvas.getContext('2d');
+const words = {
+  tr: {
+    title:'Anlık dönme ekseni', subtitle:'Ekseni taşı, eğ ve parçacığın 3B yörüngesini izle.',
+    reset:'Sıfırla', demo:'Helis örneği', axis:'Dönme ekseni', particle:'Parçacık ve izi', velocity:'Anlık hız',
+    controls:'Fare kontrolleri', pivot:'Eksenin ortası', move:'Sürükle, ekran düzleminde taşı',
+    drag:'sürükle', depth:'Ekseni yaklaştır / uzaklaştır', tip:'Eksenin ok ucu', tilt:'Sürükle, ekseni eğ',
+    empty:'Boş alan', camera:'Sürükle, kamerayı döndür', wheel:'Fare tekerleği', zoom:'Görüntüyü yakınlaştır',
+    settings:'Ayarlar', spin:'Açısal hız', fade:'İzin görünme süresi', guide:'Anlık dönme çemberi',
+    showVelocity:'Hız oku', rule:'Hareket denklemi',
+    note:'𝐚, turkuaz tutamağın konumu. Kesik çizgili çember, eksen bu konum ve yönde sabitlenirse parçacığın izleyeceği yörüngeyi gösterir.',
+    pause:'Duraklat', play:'Devam et', demoRunning:'Helis · Eksen yükselirken yönü de değişiyor.',
+    demoEnd:'Helis tamamlandı. Devam et ile son eksenden başla.', scene:'Etkileşimli üç boyutlu dönme sahnesi'
+  },
+  en: {
+    title:'Instantaneous axis of rotation', subtitle:'Move and tilt the axis to shape the particle’s 3D trajectory.',
+    reset:'Reset', demo:'Helix example', axis:'Rotation axis', particle:'Particle and trail', velocity:'Instantaneous velocity',
+    controls:'Mouse controls', pivot:'Axis center', move:'Drag to move in the screen plane',
+    drag:'drag', depth:'Move the axis closer or farther', tip:'Axis arrowhead', tilt:'Drag to tilt the axis',
+    empty:'Empty space', camera:'Drag to orbit the camera', wheel:'Mouse wheel', zoom:'Zoom the view',
+    settings:'Settings', spin:'Angular speed', fade:'Trail duration', guide:'Instantaneous circle',
+    showVelocity:'Velocity arrow', rule:'Equation of motion',
+    note:'𝐚 is the position of the teal handle. The dashed circle shows the orbit the particle would follow if the axis stayed fixed at its current position and orientation.',
+    pause:'Pause', play:'Resume', demoRunning:'Helix · The axis rises and changes direction.',
+    demoEnd:'Helix complete. Resume to rotate about the final axis.', scene:'Interactive three-dimensional rotation scene'
+  }
+};
+let language = 'en';
+function message(key) { return words[language][key]; }
+function updateLabels() {
+  document.documentElement.lang = language;
+  document.title = message('title');
+  document.querySelectorAll('[data-i]').forEach(el => { el.textContent = message(el.dataset.i); });
+  $('language').textContent = language === 'tr' ? 'EN' : 'TR';
+  $('language').setAttribute('aria-label', language === 'tr' ? 'Switch to English' : 'Türkçeye geç');
+  canvas.setAttribute('aria-label', message('scene'));
+  updatePlayback();
+}
+const add = (a,b) => a.map((x,i)=>x+b[i]);
+const sub = (a,b) => a.map((x,i)=>x-b[i]);
+const scale = (a,k) => a.map(x=>x*k);
+const dot = (a,b) => a.reduce((sum,x,i)=>sum+x*b[i],0);
+const cross = ([x,y,z],[a,b,c]) => [y*c-z*b,z*a-x*c,x*b-y*a];
+const length = a => Math.hypot(...a);
+const unit = a => scale(a,1/length(a));
+const clamp = (x,min,max) => Math.min(max,Math.max(min,x));
+const mix = (a,b,t) => add(a,scale(sub(b,a),t));
+function rotate(v,axis,angle) {
+  const c = Math.cos(angle), s = Math.sin(angle);
+  return add(add(scale(v,c),scale(cross(axis,v),s)),scale(axis,dot(axis,v)*(1-c)));
+}
+const vertical = [0,0,1], initialRadius = 1.65, tipLength = 2.25;
+const teal = '#64e8df', gold = '#ffbf69', mint = '#b7ef9f';
+const demoDuration = 12, demoSpin = 1.4, demoTilt = 0.195;
+const demoRise = initialRadius*demoSpin*Math.sin(demoTilt);
+let particle, anchor, axis, anchorTarget, axisTarget, path;
+let time, mode, playing;
+let yaw, pitch, distance;
+let width = 0, height = 0, pixelRatio = 1;
+let drag = null, hover = null, handles = {}, view;
+function updatePlayback() {
+  $('play').textContent = message(playing ? 'pause' : 'play');
+  $('demo').setAttribute('aria-pressed', String(mode === 'helix'));
+  $('spin').disabled = mode === 'helix';
+  $('status').textContent = mode === 'helix' ? message('demoRunning') : mode === 'complete' ? message('demoEnd') : '';
+}
+function setCamera() { yaw = -0.95; pitch = 0.40; distance = 11; }
+function reset(startDemo = false) {
+  time = 0;
+  mode = startDemo ? 'helix' : 'manual';
+  playing = true;
+  $('spin').value = '1.4';
+  anchor = [0,0,0]; axis = vertical; particle = [initialRadius,0,0];
+  if (startDemo) setHelix(0);
+  anchorTarget = anchor; axisTarget = axis;
+  path = [{t:time,p:particle}];
+  setCamera();
+  updatePlayback();
+}
+function setHelix(t) {
+  const phase = demoSpin*Math.cos(demoTilt)*t;
+  const radial = [Math.cos(phase),Math.sin(phase),0];
+  const tangent = [-Math.sin(phase),Math.cos(phase),0];
+  anchor = [0,0,demoRise*(t-demoDuration/2)];
+  axis = add(scale(vertical,Math.cos(demoTilt)),scale(tangent,-Math.sin(demoTilt)));
+  particle = add(anchor,scale(radial,initialRadius));
+}
+function manualControl() {
+  if (mode === 'manual') return;
+  mode = 'manual';
+  anchorTarget = anchor;
+  axisTarget = axis;
+  updatePlayback();
+}
+function advance(seconds) {
+  // Freeze the axis at its midpoint over each small interval and apply
+  // the exact rotation for that frozen axis. Its motion adds no carry term.
+  const steps = Math.max(1,Math.ceil(seconds*180));
+  const dt = seconds/steps;
+  for (let i=0;i<steps;i++) {
+    if (mode === 'helix') {
+      time = Math.min(demoDuration,time+dt);
+      setHelix(time);
+      if (time >= demoDuration) {
+        anchorTarget = anchor; axisTarget = axis;
+        mode = 'complete'; playing = false; updatePlayback();
+        break;
+      }
+    } else {
+      const weight = 1-Math.exp(-32*dt);
+      const nextAnchor = mix(anchor,anchorTarget,weight);
+      const nextAxis = unit(mix(axis,axisTarget,weight));
+      const midpoint = mix(anchor,nextAnchor,.5);
+      const direction = unit(add(axis,nextAxis));
+      particle = add(midpoint,rotate(sub(particle,midpoint),direction,Number($('spin').value)*dt));
+      anchor = nextAnchor;
+      axis = nextAxis;
+      time += dt;
+    }
+  }
+  if (time > path.at(-1).t) path.push({t:time,p:particle});
+  const cutoff = time-Number($('fade').max);
+  while (path.length>1 && path[1].t < cutoff) path.shift();
+}
+function size() {
+  const rect = canvas.getBoundingClientRect();
+  width = rect.width; height = rect.height;
+  pixelRatio = Math.min(devicePixelRatio || 1,2);
+  canvas.width = Math.round(width*pixelRatio);
+  canvas.height = Math.round(height*pixelRatio);
+  ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
+}
+function makeView() {
+  const backward = [Math.cos(pitch)*Math.cos(yaw),Math.cos(pitch)*Math.sin(yaw),Math.sin(pitch)];
+  const right = unit(cross(vertical,backward));
+  const up = cross(backward,right);
+  return {eye:scale(backward,distance),backward,right,up,focal:Math.min(width,height)*1.14};
+}
+function project(p) {
+  const rel = sub(p,view.eye), depth = -dot(rel,view.backward);
+  return {x:width*.5+view.focal*dot(rel,view.right)/depth,
+          y:height*.50-view.focal*dot(rel,view.up)/depth,depth};
+}
+function stroke(points,color,weight=1,alpha=1,dash=[]) {
+  ctx.globalAlpha = alpha;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = weight;
+  ctx.setLineDash(dash);
+  ctx.beginPath();
+  let started = false;
+  for (const p of points) {
+    const s = project(p);
+    if (s.depth<=.15) { started = false; continue; }
+    if (started) ctx.lineTo(s.x,s.y);
+    else ctx.moveTo(s.x,s.y);
+    started = true;
+  }
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.globalAlpha = 1;
+}
+function circle(s,r,fill,edge) {
+  if (s.depth<=.15) return;
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,r,0,2*Math.PI);
+  ctx.fillStyle = fill; ctx.fill();
+  if (edge) { ctx.lineWidth=1.5;ctx.strokeStyle=edge;ctx.stroke(); }
+}
+function arrow(from,to,color,weight,head) {
+  const a = project(from), b = project(to);
+  if (Math.min(a.depth,b.depth)<=.15) return;
+  const angle = Math.atan2(b.y-a.y,b.x-a.x);
+  stroke([from,to],color,weight);
+  const shaft = Math.hypot(b.x-a.x,b.y-a.y);
+  const size = Math.min(head,shaft*.55);
+  ctx.fillStyle = color; ctx.beginPath();
+  ctx.moveTo(b.x,b.y);
+  ctx.lineTo(b.x-size*Math.cos(angle-.43),b.y-size*Math.sin(angle-.43));
+  ctx.lineTo(b.x-size*Math.cos(angle+.43),b.y-size*Math.sin(angle+.43));
+  ctx.closePath(); ctx.fill();
+}
+function label(s,value,color,dx=10,dy=-9) {
+  if (s.depth<=.15) return;
+  ctx.font = '600 15px system-ui, sans-serif';
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#0c1828';
+  ctx.strokeText(value,s.x+dx,s.y+dy);
+  ctx.fillStyle = color;
+  ctx.fillText(value,s.x+dx,s.y+dy);
+}
+function grid() {
+  const floor = -3.12, edge = 5;
+  for (let k=-edge;k<=edge;k++) {
+    const color = k===0 ? '#415673' : '#26374c';
+    stroke([[-edge,k,floor],[edge,k,floor]],color,1,.72);
+    stroke([[k,-edge,floor],[k,edge,floor]],color,1,.72);
+  }
+}
+function drawWorldAxes() {
+  // Fixed screen placement with the same orientation as the 3D camera.
+  const x = width-49, y = height-44;
+  for (const [vector,key,color] of [[[1,0,0],'x','#ef9c9b'],[[0,1,0],'y','#a8ddb3'],[vertical,'z','#99c6ff']]) {
+    const dx = 25*dot(vector,view.right), dy = -25*dot(vector,view.up);
+    ctx.beginPath();
+    ctx.moveTo(x,y);ctx.lineTo(x+dx,y+dy);
+    ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.stroke();
+    ctx.font='12px system-ui';ctx.fillStyle=color;
+    ctx.fillText(key,x+dx*1.2+2,y+dy*1.2+3);
+  }
+}
+function number(x,digits=2) { return x.toFixed(digits).replace('.',language==='tr'?',':'.'); }
+function draw() {
+  if (!width || !height) return;
+  view = makeView();
+  ctx.clearRect(0,0,width,height);
+  grid();
+  const foot = add(anchor,scale(axis,dot(axis,sub(particle,anchor))));
+  const radial = sub(particle,foot);
+  const radius = length(radial);
+  const omega = Number($('spin').value);
+  const velocity = scale(cross(axis,radial),omega);
+  if ($('guide').checked && radius>.005) {
+    const tangent = cross(axis,radial);
+    const points = Array.from({length:97},(_,i)=>{
+      const angle = i*Math.PI/48;
+      return add(foot,add(scale(radial,Math.cos(angle)),scale(tangent,Math.sin(angle))));
+    });
+    stroke(points,'#85a9b6',1.2,.62,[5,6]);
+    stroke([foot,particle],'#aaccd5',1.25,.6,[4,5]);
+  }
+  const tip = add(anchor,scale(axis,tipLength));
+  stroke([add(anchor,scale(axis,-3.7)),anchor],teal,1.5,.43,[5,6]);
+  stroke([tip,add(anchor,scale(axis,3.7))],teal,1.4,.38,[5,6]);
+  const fade = Number($('fade').value);
+  for (let i=1;i<path.length;i++) {
+    const freshness = 1-(time-(path[i-1].t+path[i].t)/2)/fade;
+    if (freshness>0) stroke([path[i-1].p,path[i].p],gold,1+2*freshness,Math.pow(freshness,1.7)*.94);
+  }
+  arrow(anchor,tip,teal,2.7,16);
+  const centerScreen = project(anchor), tipScreen = project(tip);
+  circle(centerScreen,hover==='move'||drag?.kind==='move'?9:7,'#132f43',teal);
+  circle(centerScreen,2.6,teal);
+  if (hover==='tilt'||drag?.kind==='tilt') circle(tipScreen,11,'#153143',teal);
+  circle(tipScreen,4,teal);
+  label(tipScreen,'ω',teal);
+  label(centerScreen,'a',teal,10,17);
+  if ($('showVelocity').checked && length(velocity)>.025) {
+    const end = add(particle,scale(velocity,Math.min(.48,1.85/length(velocity))));
+    arrow(particle,end,mint,2.5,12);
+    label(project(end),'v',mint,7,1);
+  }
+  const p = project(particle);
+  if (p.depth>.15) {
+    ctx.shadowColor=gold;ctx.shadowBlur=14;
+    circle(p,6,gold,'#fff2d9');
+    ctx.shadowBlur=0;
+  }
+  drawWorldAxes();
+  handles = {move:centerScreen,tilt:tipScreen};
+  $('radiusVal').textContent=number(radius);
+  $('speedVal').textContent=number(length(velocity));
+  $('spinVal').textContent=number(omega,1)+' rad/s';
+  $('fadeVal').textContent=fade+' s';
+}
+function hit(event) {
+  const rect = canvas.getBoundingClientRect();
+  const x=event.clientX-rect.left,y=event.clientY-rect.top;
+  let best=null, bestDistance=22;
+  for (const [key,s] of Object.entries(handles)) {
+    const d=Math.hypot(s.x-x,s.y-y);
+    if (s.depth>.15 && d<bestDistance) {best=key;bestDistance=d;}
+  }
+  return best;
+}
+canvas.addEventListener('pointerdown',event=>{
+  if (drag || event.button!==0) return;
+  const kind = hit(event)||'camera';
+  if (kind!=='camera') manualControl();
+  drag={kind,id:event.pointerId,x:event.clientX,y:event.clientY};
+  canvas.setPointerCapture(event.pointerId);
+  canvas.focus({preventScroll:true});
+});
+canvas.addEventListener('pointermove',event=>{
+  if (!drag) {
+    hover=hit(event);
+    canvas.style.cursor=hover==='move'?'move':hover==='tilt'?'crosshair':'grab';
+    return;
+  }
+  if (drag.id!==event.pointerId || !view) return;
+  const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+  drag.x=event.clientX;drag.y=event.clientY;
+  if (drag.kind==='camera') {
+    yaw-=dx*.008;
+    pitch=clamp(pitch+dy*.008,-1.42,1.42);
+  } else if (drag.kind==='move') {
+    const scalePerPixel=Math.max(1,project(anchorTarget).depth)/view.focal;
+    const offset=event.shiftKey
+      ? scale(view.backward,dy*scalePerPixel)
+      : add(scale(view.right,dx*scalePerPixel),scale(view.up,-dy*scalePerPixel));
+    const target=add(anchorTarget,offset);
+    // Keep the draggable anchor inside the scene and in front of the camera.
+    anchorTarget=scale(target,Math.min(1,4.5/Math.max(length(target),.001)));
+    if (!playing) anchor=anchorTarget;
+  } else {
+    const roll = (-dot(axisTarget,view.right)*dy-dot(axisTarget,view.up)*dx)*.009;
+    const rolled = rotate(axisTarget,view.backward,roll);
+    const horizontal = rotate(rolled,view.up,dx*.009);
+    axisTarget = unit(rotate(horizontal,view.right,dy*.009));
+    if (!playing) axis=axisTarget;
+  }
+});
+function endDrag(event) {
+  if (drag?.id===event.pointerId) {drag=null;hover=hit(event);}
+}
+canvas.addEventListener('pointerup',endDrag);
+canvas.addEventListener('pointercancel',endDrag);
+canvas.addEventListener('lostpointercapture',endDrag);
+canvas.addEventListener('pointerleave',()=>{ if(!drag) hover=null; });
+canvas.addEventListener('wheel',event=>{
+  event.preventDefault();
+  const factor=event.deltaMode===1?16:event.deltaMode===2?300:1;
+  distance=clamp(distance*Math.exp(event.deltaY*factor*.001),7.5,27);
+},{passive:false});
+function togglePlay() {
+  if (mode==='complete') manualControl();
+  playing=!playing;
+  if (!playing && mode==='manual') {
+    anchorTarget=anchor;
+    axisTarget=axis;
+  }
+  updatePlayback();
+}
+canvas.addEventListener('keydown',event=>{
+  if (event.code==='Space') {event.preventDefault();togglePlay();}
+});
+$('play').addEventListener('click',togglePlay);
+$('reset').addEventListener('click',()=>reset());
+$('demo').addEventListener('click',()=>reset(true));
+$('language').addEventListener('click',()=>{language=language==='tr'?'en':'tr';updateLabels();});
+$('showVelocity').addEventListener('change',event=>{$('velocityLegend').hidden=!event.target.checked;});
+new ResizeObserver(size).observe(canvas);
+reset();
+size();
+let lastFrame;
+function frame(now) {
+  if (playing && lastFrame!==undefined) {
+    const dt=clamp((now-lastFrame)/1000,0,.05);
+    if (dt>0) advance(dt);
+  }
+  lastFrame=now;
+  draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

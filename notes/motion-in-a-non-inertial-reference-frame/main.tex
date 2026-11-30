@@ -5,10 +5,11 @@
 \usepackage{amsmath}
 \usepackage{mathtools}
 \usepackage{graphicx}
+\usepackage{physics}
+\usepackage{bm}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.75em}
-
 
 
 \title{Chapter 7: Motion in a Non-Inertial Reference Frame}
@@ -17,5 +18,135 @@
 
 \begin{document}
 \maketitle
+
+Newton’s first law gives us a way to characterize an inertial reference frame. In such a frame, a particle subject to zero net force remains at rest or moves in a straight line with constant speed. Consider a puck at rest on the smooth, level floor of a train. If the train begins to accelerate forward, a passenger sees the puck accelerate toward the rear of the carriage, even though no horizontal force acts on it. An observer standing beside the track sees the puck remain at rest horizontally while the train accelerates beneath it.
+
+The train illustrates one way a reference frame can be non-inertial. Its origin can accelerate relative to an inertial frame, its axes can rotate, or both can occur together. In this chapter, we will see how the motion of the frame affects the acceleration measured by an observer in it. To write Newton’s second law in its usual form in that frame, we introduce additional terms called \emph{inertial forces} or \emph{fictitious forces}. These terms account for the acceleration and rotation of the reference frame.
+
+\section{The instantaneous axis of rotation}
+
+Consider a disk rolling without slipping down a stationary inclined plane,as shown in Fig.~\ref{fig:disk}. We can describe its motion as a translation of its center of mass combined with a rotation about its axle. The figure shows the center at $C_1$ at time $t_1$ and at $C_2$ at time $t_2$.
+
+At time $t_1$, the point of the disk touching the plane at $P_1$ has zero velocity. Using this point as a reference, we can write the velocity of any point $A$ of the disk as
+\[
+    \vb{v}_A = \bm{\omega} \times
+    \bigl(\vb{r}_A - \vb{r}_{P_1}\bigr).
+\]
+Thus, at this instant, the disk rotates clockwise about the line through $P_1$ perpendicular to the page. This line is called the \emph{instantaneous axis of rotation}.
+
+The velocity arrows in the figure follow directly from this description. The center $C_1$ is one radius from the instantaneous axis, and the rim point diametrically opposite $P_1$ is two radii from it. Both velocities point down the incline, so if the center has velocity $\vb{v}_C$, the opposite rim point has velocity $2\vb{v}_C$.
+
+As the disk rolls, successive points on its rim come into contact with the plane. At time $t_2$, the instantaneous axis passes through the new contact point $P_2$.
+
+\section{Displacement as a combination of rotations}
+
+We can always represent a displacement in terms of a pure rotation about some axis called \emph{the instantaneous axis of rotation}. For example, the instantaneous motion of a disk rolling down an inclined plane can be described as a pure rotation about the point of contact between the disk and plane as shown in Fig.~\ref{fig:disk}. Therefore, the total motion of the disk can be described as a combination of a translation of the axis of rotation and instantaneous rotations about the axis.  
+
+
+\begin{figure}[htbp]
+    \centering
+
+    % Image row: align the lower edges of the two PNGs.
+    \begin{minipage}[b]{0.56\linewidth}
+        \includegraphics[width=\linewidth]{figures/rolling-disk.png}
+    \end{minipage}\hfill%
+    \begin{minipage}[b]{0.40\linewidth}
+        \includegraphics[width=\linewidth]{figures/instantaneous-rotation.png}
+    \end{minipage}
+    \par\nointerlineskip
+
+    % Caption row: both captions start at the same height.
+    \begin{minipage}[t]{0.56\linewidth}
+        \vspace{0pt}
+        \caption{A disk rolling without slipping down a stationary incline. At $t_1$, the point of the disk touching the incline at $P_1$ is instantaneously at rest. The disk rotates clockwise about an axis through $P_1$ perpendicular to the page. Its center moves downhill with velocity $\vb{v}_C$, and the diametrically opposite rim point moves with velocity $2\vb{v}_C$. At $t_2$, the instantaneous axis passes through the new contact point $P_2$.}
+        \label{fig:disk}
+    \end{minipage}\hfill%
+    \begin{minipage}[t]{0.40\linewidth}
+        \vspace{0pt}
+        \caption{Infinitesimal rotation about an axis through $O$.
+        The projection of $\vb{r}$ onto the shaded plane perpendicular
+        to the axis is $\vb{r}_{\perp}$. Its length equals the radius
+        of the circular path,
+        $R = \lvert\vb{r}_{\perp}\rvert = r\sin\alpha$.
+        A rotation $\dd{\bm{\theta}}$ gives the point a tangential
+        displacement $\dd{\vb{r}} = \dd{\bm{\theta}} \times \vb{r}$
+        of magnitude $R\,\dd{\theta}$. The angular step is exaggerated
+        for clarity.}
+        \label{fig:instantaneous-rotation}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/rotating-reference-frame.png}
+    \caption{Position of a point $P$ relative to two coordinate frames with origins $O'$ and $O$. The vector $\vb{R}$ points from $O'$ to $O$, while $\vb{r}$ and $\vb{r}'$ point from $O$ and $O'$ to $P$, respectively. Vector addition gives $\vb{r}' = \vb{R} + \vb{r}$ for any relative orientation of the two frames.}
+    \label{fig:another-figure}
+\end{figure}
+
+\section{Rotating Coordinate Axes}
+
+We now allow the unprimed axes to rotate with angular velocity
+$\bm{\omega}$ relative to the inertial frame. Consider a point $P$
+fixed in the rotating frame. Its coordinates $x_1$, $x_2$, and $x_3$
+are constant. Its position vector relative to $O$, however, changes
+direction as seen from the inertial frame. To describe this change,
+we write
+\[
+    \vb{r} = \sum_{i=1}^{3} x_i \hat{\vb{e}}_i,
+\]
+where $\hat{\vb{e}}_i$ is the unit vector along the rotating $x_i$ axis.
+Although the coordinates of $P$ are constant, the unit vectors rotate.
+
+During a time interval $\dd{t}$, the axes undergo an infinitesimal
+rotation $\dd{\bm{\theta}} = \bm{\omega}\,\dd{t}$. The same rotation
+rule that we used for the position vector applies to each unit vector:
+\[
+    \dd{\hat{\vb{e}}_i}
+    = \dd{\bm{\theta}} \times \hat{\vb{e}}_i.
+\]
+Dividing by $\dd{t}$ gives the rate of change of each rotating unit
+vector as seen from the inertial frame,
+\[
+    \left(\dv{\hat{\vb{e}}_i}{t}\right)_{\mathrm{in}}
+    = \bm{\omega} \times \hat{\vb{e}}_i.
+\]
+
+Now suppose that $P$ also moves relative to the rotating axes.
+Both its coordinates and the unit vectors can then change with time.
+Applying the product rule gives
+\begin{align*}
+    \left(\dv{\vb{r}}{t}\right)_{\mathrm{in}}
+    &= \sum_{i=1}^{3} \dot{x}_i \hat{\vb{e}}_i
+     + \sum_{i=1}^{3} x_i
+       \left(\dv{\hat{\vb{e}}_i}{t}\right)_{\mathrm{in}} \\[2pt]
+    &= \left(\dv{\vb{r}}{t}\right)_{\mathrm{rot}}
+     + \bm{\omega} \times \vb{r}.
+\end{align*}
+The first term is the velocity measured by an observer in the rotating
+frame. The second is the contribution from the rotation of the axes.
+For a point fixed in that frame, only the second term remains.
+
+The same argument applies to any vector $\vb{A}$. We therefore obtain
+\[
+    \boxed{
+    \left(\dv{\vb{A}}{t}\right)_{\mathrm{in}}
+    =
+    \left(\dv{\vb{A}}{t}\right)_{\mathrm{rot}}
+    + \bm{\omega} \times \vb{A}.
+    }
+\]
+Returning to $\vb{r}' = \vb{R} + \vb{r}$, we can now include both
+the translation of $O$ and the rotation of the axes. Let
+$\vb{V}_O$ be the velocity of $O$ in the inertial frame and
+$\vb{v}_{\mathrm{rel}}$ the velocity of $P$ measured in the rotating
+frame. The velocity of $P$ in the inertial frame is then
+\[
+    \boxed{
+    \vb{v}' = \vb{V}_O + \bm{\omega} \times \vb{r}
+              + \vb{v}_{\mathrm{rel}}.
+    }
+\]
+
+
 
 \end{document}

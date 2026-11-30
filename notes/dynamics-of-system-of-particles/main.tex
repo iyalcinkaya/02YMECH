@@ -340,10 +340,14 @@ The second and third terms in the summation vanish because $\vb{v}_{\text{cm}}$ 
 \]
 Hence, the total angular momentum of the system can be expressed as
 \begin{equation}
-    \vb{L}_{\text{tot}} = \sum_i m_i \vb{r}_i' \times \vb{v}_i' + \sum_i m_i \vb{r}_{\text{cm}} \times \vb{v}_{\text{cm}} = \vb{L}_{\text{rel}} + \vb{L}_{\text{cm}} \rightarrow \boxed{\vb{L}_{\text{tot}} = \vb{L}_{\text{rel}} + \vb{L}_{\text{cm}}}
+    \vb{L}_{\text{tot}} = \sum_i m_i \vb{r}_i' \times \vb{v}_i' + \sum_i m_i \vb{r}_{\text{cm}} \times \vb{v}_{\text{cm}} = \vb{L}_{\text{rel}} + \vb{L}_{\text{cm}} \rightarrow \boxed{\vb{L}_{\text{tot}} = \vb{L}' + \vb{L}_{\text{cm}}}
 \end{equation}
-where $\vb{L}_{\text{rel}}$ is the angular momentum of the system relative to the center of mass, and $\vb{L}_{\text{cm}}$ is the angular momentum of the center of mass. This decomposition is useful in analyzing the rotational motion of a system of particles, as it allows us to separate the contributions from the motion of the center of mass and the motion of the particles relative to the center of mass.
+where $\vb{L}'$ is the angular momentum of the system relative to the center of mass, and $\vb{L}_{\text{cm}}$ is the angular momentum of the center of mass. This decomposition is useful in analyzing the rotational motion of a system of particles, as it allows us to separate the contributions from the motion of the center of mass and the motion of the particles relative to the center of mass.
 
+Having defined the angular momentum of the system relative to the center of mass, we can also define the total external torque acting on the system relative to the center of mass as follows:
+\begin{equation}
+    \bm{\tau}'_\text{ext} = \dv{\vb{L}'}{t}
+\end{equation}
 It is also possible to express the total kinetic energy of the system as a sum of the kinetic energy of the center of mass and the kinetic energy relative to the center of mass. The total kinetic energy is given by
 \[
     K_{\text{tot}} = \sum_i \frac{1}{2} m_i v_i^2 = \sum_i \frac{1}{2} m_i (\vb{v}_i' + \vb{v}_{\text{cm}})^2.
@@ -358,9 +362,9 @@ The second term in the summation vanishes because $\sum_i m_i \vb{v}_i' = \vb{0}
 \]
 Thus, the total kinetic energy of the system can be expressed as
 \begin{equation}
-    K_{\text{tot}} = \sum_i \frac{1}{2} m_i v_i'^2 + \sum_i \frac{1}{2} m_i v_{\text{cm}}^2 = K_{\text{rel}} + K_{\text{cm}}
+    K_{\text{tot}} = \sum_i \frac{1}{2} m_i v_i'^2 + \sum_i \frac{1}{2} m_i v_{\text{cm}}^2 = K' + K_{\text{cm}}
 \end{equation}
-where $K_{\text{rel}}$ is the kinetic energy of the system relative to the center of mass, and $K_{\text{cm}}$ is the kinetic energy of the center of mass. This decomposition is useful in analyzing the energy of a system of particles, as it allows us to separate the contributions from the motion of the center of mass and the motion of the particles relative to the center of mass.
+where $K'$ is the kinetic energy of the system relative to the center of mass, and $K_{\text{cm}}$ is the kinetic energy of the center of mass. This decomposition is useful in analyzing the energy of a system of particles, as it allows us to separate the contributions from the motion of the center of mass and the motion of the particles relative to the center of mass.
 
 \subsection{Center of mass frame for collisions}
 
@@ -441,25 +445,25 @@ This is the greatest possible loss of kinetic energy for the given initial momen
 
 \section{Worked Examples}
 \subsection{Finding the Center of Mass of a System of Particles}
-A system of particles consists of three particles with masses $m_1=2\,\mathrm{kg}$, $m_2=3\,\mathrm{kg}$, and $m_3=5\,\mathrm{kg}$ located at positions $\vb{r}_1=(1,0,0)\,\mathrm{m}$, $\vb{r}_2=(0,2,0)\,\mathrm{m}$, and $\vb{r}_3=(0,0,3)\,\mathrm{m}$. Find the center of mass of the system.
+A system of particles consists of three particles with masses $m_1=2\,\mathrm{kg}$, $m_2=3\,\mathrm{kg}$, and $m_3=5\,\mathrm{kg}$ located at positions $\vb{r}_1=(1,2,3)\,\mathrm{m}$, $\vb{r}_2=(0,2,0)\,\mathrm{m}$, and $\vb{r}_3=(0,0,3)\,\mathrm{m}$. Find the center of mass of the system.
 
 \textbf{Solution:}
 The total mass of the system is
-\begin{equation}
+\[
     M = m_1 + m_2 + m_3 = 2 + 3 + 5 = 10\,\mathrm{kg}.
-\end{equation}
+\]
 The center of mass is given by
-\begin{equation}
+\[
     \vb{R} = \frac{1}{M}\sum_{i=1}^{3} m_i \vb{r}_i
-    = \frac{1}{10}\left(2(1,0,0) + 3(0,2,0) + 5(0,0,3)\right).
-\end{equation}
-Calculating the components, we have
-\begin{align}
-    \vb{R} &= \frac{1}{10}\left((2,0,0) + (0,6,0) + (0,0,15)\right) \\
-    &= \frac{1}{10}(2,6,15) \\
-    &= (0.2, 0.6, 1.5)\,\mathrm{m}.
-\end{align}
-Thus, the center of mass of the system is located at $\vb{R} = (0.2, 0.6, 1.5)\,\mathrm{m}$.
+    = \frac{1}{10}\left(2(1,2,3) + 3(0,2,0) + 5(0,0,3)\right).
+\]
+Calculating the components, the center of mass is located at
+\begin{align*}
+    \vb{R} &= \frac{1}{10}\left((2,4,6) + (0,6,0) + (0,0,15)\right) \\
+    &= \frac{1}{10}(2,10,21) \\
+    &= (0.2, 1.0, 2.1)\,\mathrm{m}.
+\end{align*}
+
 
 \subsection{Center of Mass of a non-uniform Rod}
 A rod of length $L$ and mass $M$ is placed along the $x$-axis with one end at the origin. Its linear mass density increases lineary with $x$ according to the expression
@@ -470,178 +474,863 @@ where $\lambda_0$ is a constant. Find the position of the center of mass of the 
 
 \textbf{Solution:}
 The total mass of the rod is given by
-\begin{equation}
+\[
     M = \int_0^L \lambda(x) dx = \int_0^L \lambda_0 \left(1 + \frac{x}{L}\right) dx
     = \lambda_0 \left[ x + \frac{x^2}{2L} \right]_0^L
     = \lambda_0 \left( L + \frac{L}{2} \right) = \frac{3}{2} \lambda_0 L.
-\end{equation}
+\]
 
 The position of the center of mass is given by
-\begin{equation}
-    \bar{x} = \frac{1}{M} \int_0^L x \lambda(x) dx = \frac{1}{\frac{3}{2} \lambda_0 L} \int_0^L x \lambda_0 \left(1 + \frac{x}{L}\right) dx.
-\end{equation}
+\[
+    x_{\mathrm{cm}} = \frac{1}{M} \int_0^L x \lambda(x) dx = \frac{1}{\frac{3}{2} \lambda_0 L} \int_0^L x \lambda_0 \left(1 + \frac{x}{L}\right) dx.
+\]
 
 Evaluating the integral, we get
-\begin{equation}
-    \bar{x} = \frac{2}{3L} \int_0^L x \left(1 + \frac{x}{L}\right) dx = \frac{2}{3L} \left[ \frac{x^2}{2} + \frac{x^3}{3L} \right]_0^L = \frac{2}{3L} \left( \frac{L^2}{2} + \frac{L^2}{3} \right) = \frac{2}{3L} \cdot \frac{5L^2}{6} = \frac{5L}{9}.
-\end{equation}
-
-Thus, the center of mass of the rod is located at $\bar{x} = \frac{5L}{9}$.
-
+\[
+    x_{\mathrm{cm}} = \frac{2}{3L} \int_0^L x \left(1 + \frac{x}{L}\right) dx = \frac{2}{3L} \left[ \frac{x^2}{2} + \frac{x^3}{3L} \right]_0^L = \frac{2}{3L} \left( \frac{L^2}{2} + \frac{L^2}{3} \right) = \frac{2}{3L} \cdot \frac{5L^2}{6} = \frac{5L}{9}.
+\]
 
 \subsection{Center of Mass of a Nonuniform Disk}
-A thin disk of radius $R$ and mass $M$ has a surface mass density
-that varies with the distance $r$ from its center according to
+
+A thin disk of radius $R$ and mass $M$ has a surface mass
+density given in polar coordinates by
 \[
-    \sigma(r) = \sigma_0 \left(1-\frac{r}{R}\right),
+    \sigma(r,\theta) = \sigma_0
+    \left(1+\frac{r}{R}\cos\theta\right),
 \]
 where $\sigma_0$ is a positive constant.
 
 \begin{enumerate}
-    \item Determine the total mass $M$ of the disk in terms of
-    $\sigma_0$ and $R$.
-    \item Find the position of the center of mass of the disk.
-    \item Calculate the average radial distance of the mass
-    elements from the center of the disk.
+    \item[(a)] Determine the total mass $M$ of the disk in
+    terms of $\sigma_0$ and $R$.
+
+    \item[(b)] Find the position of the center of mass of
+    the disk.
 \end{enumerate}
 
-\textbf{Solution.}
+\subsubsection*{Solution}
+
+In polar coordinates, the infinitesimal mass element is
+\[
+    dm = \sigma(r,\theta)\,dA
+    = \sigma_0\left(1+\frac{r}{R}\cos\theta\right)
+    r\,dr\,d\theta.
+\]
+
+(a) The total mass of the disk is
+\begin{align*}
+    M &= \int dm \\
+      &= \sigma_0 \int_0^{2\pi}\int_0^R
+      \left(r+\frac{r^2}{R}\cos\theta\right)
+      dr\,d\theta \\
+      &= \sigma_0 \int_0^{2\pi}
+      \left(\frac{R^2}{2}
+      +\frac{R^2}{3}\cos\theta\right)d\theta.
+\end{align*}
+
+Since
+\[
+    \int_0^{2\pi}\cos\theta\,d\theta = 0,
+\]
+we obtain
+\[
+    \boxed{M=\pi\sigma_0 R^2.}
+\]
+
+(b) The Cartesian coordinates of the center of mass are
+\[
+    x_{\mathrm{cm}}=\frac{1}{M}\int x\,dm,
+    \qquad
+    y_{\mathrm{cm}}=\frac{1}{M}\int y\,dm.
+\]
+
+Since the mass distribution is symmetric with respect to
+the $x$-axis, we immediately obtain
+\[
+    y_{\mathrm{cm}}=0.
+\]
+
+Using $x=r\cos\theta$, we find
+\begin{align*}
+    x_{\mathrm{CM}}
+    &= \frac{\sigma_0}{M}
+    \int_0^{2\pi}\int_0^R
+    r^2\cos\theta
+    \left(1+\frac{r}{R}\cos\theta\right)
+    dr\,d\theta \\
+    &= \frac{\sigma_0}{M}
+    \int_0^{2\pi}\int_0^R
+    \left(r^2\cos\theta
+    +\frac{r^3}{R}\cos^2\theta\right)
+    dr\,d\theta \\
+    &= \frac{\sigma_0}{M}
+    \int_0^{2\pi}
+    \left(\frac{R^3}{3}\cos\theta
+    +\frac{R^3}{4}\cos^2\theta\right)d\theta.
+\end{align*}
+
+Using
+\[
+    \int_0^{2\pi}\cos\theta\,d\theta=0,
+    \qquad
+    \int_0^{2\pi}\cos^2\theta\,d\theta=\pi,
+\]
+we obtain
+\[
+    x_{\mathrm{cm}}
+    = \frac{\pi\sigma_0 R^3}{4M}
+    = \frac{R}{4} \implies \boxed{\mathbf{r}_{\mathrm{CM}}=\left(\frac{R}{4},0\right).}
+\]
+
+\subsection{Center of Mass of a Nonuniform Sphere}
+
+A solid sphere of radius $R$ and mass $M$ has a volume
+mass density given in spherical coordinates by
+\[
+    \rho(r,\theta) = \rho_0
+    \left(1+\frac{r}{R}\cos\theta\right),
+\]
+where $\rho_0$ is a positive constant and $\theta$ is
+the polar angle measured from the positive $z$-axis.
 
 \begin{enumerate}
-    \item \textbf{Total mass.}
+    \item[(a)] Determine the total mass $M$ of the sphere
+    in terms of $\rho_0$ and $R$.
 
-    Consider a thin circular ring of radius $r$ and thickness $dr$.
-    Its area is $dA=2\pi r\,dr$, so its mass is
-    \[
-        dm=\sigma(r)\,dA
-        =2\pi r\sigma_0\left(1-\frac{r}{R}\right)dr.
-    \]
-    Integrating over the entire disk gives
-    \begin{align*}
-        M
-        &=\int_0^R 2\pi r\sigma(r)\,dr\\
-        &=2\pi\sigma_0\int_0^R
-        \left(r-\frac{r^2}{R}\right)dr\\
-        &=2\pi\sigma_0
-        \left[\frac{r^2}{2}-\frac{r^3}{3R}\right]_0^R\\
-        &=2\pi\sigma_0
-        \left(\frac{R^2}{2}-\frac{R^2}{3}\right).
-    \end{align*}
-    Therefore,
-    \[
-        \boxed{M=\frac{\pi\sigma_0R^2}{3}}.
-    \]
-
-    \item \textbf{Center of mass.}
-
-    The center of mass is defined by
-    \[
-        \vb{r}_{\mathrm{CM}}
-        =\frac{1}{M}\int\vb{r}\,dm.
-    \]
-    Since the surface mass density depends only on the distance
-    from the center, the mass distribution is rotationally
-    symmetric. Consequently, the center of mass must coincide
-    with the geometric center of the disk.
-
-    We can verify this explicitly using polar coordinates,
-    \[
-        x=r\cos\theta,\qquad y=r\sin\theta,
-    \]
-    with the mass element
-    \[
-        dm=\sigma(r)\,r\,dr\,d\theta.
-    \]
-    The $x$-coordinate of the center of mass is
-    \begin{align*}
-        x_{\mathrm{CM}}
-        &=\frac{1}{M}\int x\,dm\\
-        &=\frac{1}{M}\int_0^R\int_0^{2\pi}
-        (r\cos\theta)\sigma(r)\,r\,d\theta\,dr\\
-        &=\frac{1}{M}
-        \left[\int_0^R r^2\sigma(r)\,dr\right]
-        \left[\int_0^{2\pi}\cos\theta\,d\theta\right]\\
-        &=0,
-    \end{align*}
-    because
-    \[
-        \int_0^{2\pi}\cos\theta\,d\theta=0.
-    \]
-    Similarly,
-    \begin{align*}
-        y_{\mathrm{CM}}
-        &=\frac{1}{M}
-        \left[\int_0^R r^2\sigma(r)\,dr\right]
-        \left[\int_0^{2\pi}\sin\theta\,d\theta\right]\\
-        &=0.
-    \end{align*}
-    Therefore,
-    \[
-        \boxed{\vb{r}_{\mathrm{CM}}=\vb{0}}.
-    \]
-
-    \item \textbf{Average radial distance.}
-
-    The average radial distance of the mass elements from the
-    center is defined as
-    \[
-        \langle r\rangle=\frac{1}{M}\int r\,dm.
-    \]
-    Using the mass element of a thin circular ring,
-    \begin{align*}
-        \langle r\rangle
-        &=\frac{1}{M}\int_0^R r\,\sigma(r)\,2\pi r\,dr\\
-        &=\frac{2\pi\sigma_0}{M}
-        \int_0^R r^2\left(1-\frac{r}{R}\right)dr\\
-        &=\frac{2\pi\sigma_0}{M}
-        \left[\frac{r^3}{3}-\frac{r^4}{4R}\right]_0^R\\
-        &=\frac{2\pi\sigma_0}{M}
-        \left(\frac{R^3}{3}-\frac{R^3}{4}\right)\\
-        &=\frac{\pi\sigma_0R^3}{6M}.
-    \end{align*}
-    Substituting $M=\pi\sigma_0R^2/3$, we obtain
-    \[
-        \boxed{\langle r\rangle=\frac{R}{2}}.
-    \]
+    \item[(b)] Find the position of the center of mass
+    of the sphere.
 \end{enumerate}
 
-\noindent
-\textbf{Physical interpretation.}
-The center of mass and the average radial distance are different
-quantities. The center of mass is determined by the vector average
-of the positions of all mass elements, whereas the average radial
-distance is determined by the average of their distances from the
-origin. For every mass element at position $\vb{r}$, there is an
-equal mass element at position $-\vb{r}$. Their contributions to
-the center-of-mass vector cancel, but their positive radial
-distances add. Thus, although the center of mass is at the
-geometric center, the average radial distance is $R/2$.
+\subsubsection*{Solution}
+
+In spherical coordinates, the infinitesimal mass
+element is
+\[
+    dm = \rho(r,\theta)\,dV
+    = \rho_0\left(1+\frac{r}{R}\cos\theta\right)
+    r^2\sin\theta\,dr\,d\theta\,d\phi.
+\]
+
+(a) The total mass of the sphere is
+\begin{align*}
+    M &= \int dm \\
+      &= \rho_0
+      \int_0^{2\pi}\int_0^\pi\int_0^R
+      \left(r^2+\frac{r^3}{R}\cos\theta\right)
+      \sin\theta\,dr\,d\theta\,d\phi \\
+      &= 2\pi\rho_0
+      \int_0^\pi
+      \left(\frac{R^3}{3}
+      +\frac{R^3}{4}\cos\theta\right)
+      \sin\theta\,d\theta.
+\end{align*}
+
+Using
+\[
+    \int_0^\pi\sin\theta\,d\theta=2,
+    \qquad
+    \int_0^\pi\cos\theta\sin\theta\,d\theta=0,
+\]
+we obtain
+\[
+    \boxed{M=\frac{4\pi}{3}\rho_0 R^3.}
+\]
+
+(b) Due to the rotational symmetry of the mass distribution
+about the $z$-axis, we have
+\[
+    x_{\mathrm{cm}}=y_{\mathrm{cm}}=0.
+\]
+
+Using $z=r\cos\theta$, the remaining coordinate is
+\begin{align*}
+    z_{\mathrm{cm}}
+    &= \frac{1}{M}\int z\,dm \\
+    &= \frac{\rho_0}{M}
+    \int_0^{2\pi}\int_0^\pi\int_0^R
+    r^3\cos\theta
+    \left(1+\frac{r}{R}\cos\theta\right)
+    \sin\theta\,dr\,d\theta\,d\phi \\
+    &= \frac{2\pi\rho_0}{M}
+    \int_0^\pi
+    \left(\frac{R^4}{4}\cos\theta
+    +\frac{R^4}{5}\cos^2\theta\right)
+    \sin\theta\,d\theta.
+\end{align*}
+
+Using
+\[
+    \int_0^\pi\cos\theta\sin\theta\,d\theta=0,
+    \qquad
+    \int_0^\pi\cos^2\theta\sin\theta\,d\theta
+    =\frac{2}{3},
+\]
+we obtain
+\[
+    z_{\mathrm{cm}}
+    = \frac{4\pi\rho_0 R^4}{15M}
+    = \frac{R}{5} \implies \boxed{\mathbf{r}_{\mathrm{cm}}=\left(0,0,\frac{R}{5}\right).}
+\]
+
+
+\subsection{Motion of the Center of Mass of a Two-Particle System}
+
+Two particles of masses $m_1=1\,\mathrm{kg}$ and
+$m_2=2\,\mathrm{kg}$ move in the $xy$-plane. Their
+position vectors as functions of time are given by
+\[
+    \mathbf{r}_1(t)
+    = \left(2t\hat{\mathbf{x}}-4\hat{\mathbf{y}}\right)
+    \mathrm{m} \qquad \text{and} \qquad  \mathbf{r}_2(t)
+    = \left(5t\hat{\mathbf{x}}-2t\hat{\mathbf{y}}\right)
+    \mathrm{m},
+\]
+
+where $t$ is measured in seconds.
+
+\begin{enumerate}
+    \item[(a)] Determine the position vector of the center
+    of mass of the system as a function of time.
+
+    \item[(b)] Find the velocity of the center of mass
+    and the total linear momentum of the system.
+
+    \item[(c)] Evaluate the position and velocity of the
+    center of mass and the total linear momentum of the
+    system at $t=1\,\mathrm{s}$.
+\end{enumerate}
+
+\subsubsection*{Solution}
+
+(a) The position vector of the center of mass of a system
+of two particles is given by
+\[
+    \mathbf{r}_{\mathrm{cm}}
+    = \frac{m_1\mathbf{r}_1+m_2\mathbf{r}_2}
+    {m_1+m_2}.
+\]
+
+Substituting the masses and the position vectors of the
+particles, we obtain
+\begin{align*}
+    \mathbf{r}_{\mathrm{cm}}(t)
+    &= \frac{1}{3}\left[
+    2t\hat{\mathbf{x}}-4\hat{\mathbf{y}}
+    +2\left(5t\hat{\mathbf{x}}
+    -2t\hat{\mathbf{y}}\right)
+    \right]\mathrm{m} \\
+    &= \frac{1}{3}\left[
+    12t\hat{\mathbf{x}}
+    -4(t+1)\hat{\mathbf{y}}
+    \right]\mathrm{m} =
+        \left(
+        4t\hat{\mathbf{x}}
+        -\frac{4}{3}(t+1)\hat{\mathbf{y}}
+        \right)\mathrm{m}.
+\end{align*}
+
+(b) The velocity of the center of mass is the time derivative of its position vector:
+\begin{align*}
+    \mathbf{v}_{\mathrm{cm}}
+    &= \frac{d\mathbf{r}_{\mathrm{cm}}}{dt} \\
+    &= \left(
+    4\hat{\mathbf{x}}
+    -\frac{4}{3}\hat{\mathbf{y}}
+    \right)\mathrm{m/s}.
+\end{align*}
+
+
+The total linear momentum of the system is 
+\[
+    \mathbf{p}_{\mathrm{tot}}
+    = M\mathbf{v}_{\mathrm{cm}} = (1+2)\left(
+    4\hat{\mathbf{x}}
+    -\frac{4}{3}\hat{\mathbf{y}}
+    \right)\mathrm{kg\,m/s} = \left(12\hat{\mathbf{x}}-4\hat{\mathbf{y}}\right)\mathrm{kg\,m/s}.
+\]
+
+
+(c) Substituting $t=1$ into the position vector of the
+center of mass, we obtain
+\[
+    \boxed{
+        \mathbf{r}_{\mathrm{cm}}(1)
+        = \left(
+        4\hat{\mathbf{x}}
+        -\frac{8}{3}\hat{\mathbf{y}}
+        \right)\mathrm{m}.
+    }
+\]
+
+Since the velocity of the center of mass and the total
+linear momentum are independent of time, their values
+remain unchanged:
+\[
+    \boxed{
+        \mathbf{v}_{\mathrm{cm}}(1)
+        = \left(
+        4\hat{\mathbf{x}}
+        -\frac{4}{3}\hat{\mathbf{y}}
+        \right)\mathrm{m/s},
+    }
+\]
+and
+\[
+    \boxed{
+        \mathbf{p}_{\mathrm{tot}}(1)
+        = \left(
+        12\hat{\mathbf{x}}-4\hat{\mathbf{y}}
+        \right)\mathrm{kg\,m/s}.
+    }
+\]
+
+Notice that the center of mass moves with a constant
+velocity. Consequently, its acceleration vanishes,
+and the net external force acting on the system is zero:
+\[
+    \mathbf{F}_{\mathrm{ext}}
+    = M\mathbf{a}_{\mathrm{cm}}
+    = \mathbf{0}.
+\]
+
+
+
+
+
+
+
+
+
+\subsection{Angular Momentum, Torque, and Kinetic Energy
+of a Two-Particle System}
+
+Two particles of masses $m_1=1\,\mathrm{kg}$ and
+$m_2=2\,\mathrm{kg}$ move in the $xy$-plane. Their
+position vectors in the laboratory frame are given by
+\[
+    \mathbf{r}_1(t)
+    = \left(t^2\hat{\mathbf{x}}
+    -2t\hat{\mathbf{y}}\right)\mathrm{m} \qquad \text{and} \qquad \mathbf{r}_2(t)
+    = \left(3t\hat{\mathbf{x}}
+    +\hat{\mathbf{y}}\right)\mathrm{m},
+\]
+where $t$ is measured in seconds.
+
+\begin{enumerate}
+    \item[(a)] Determine the total angular momentum
+    of the system about the origin of the laboratory frame.
+
+    \item[(b)] Calculate the net external torque acting
+    on the system about the origin of the laboratory frame.
+
+    \item[(c)] Find the total kinetic energy of the
+    system in the laboratory frame.
+
+    \item[(d)] Determine the total angular momentum
+    of the system about its center of mass.
+
+    \item[(e)] Calculate the net external torque acting
+    on the system about its center of mass.
+
+    \item[(f)] Find the total kinetic energy of the
+    system in the center-of-mass frame.
+\end{enumerate}
+
+\subsubsection*{Solution}
+
+The velocities are the time derivatives of position vectors:
+\[
+    \mathbf{v}_1(t)
+    = \frac{d\mathbf{r}_1}{dt}
+    = \left(2t\hat{\mathbf{x}}
+    -2\hat{\mathbf{y}}\right)\mathrm{m/s} \qquad \text{and} \qquad
+    \mathbf{v}_2(t)
+    = \frac{d\mathbf{r}_2}{dt}
+    = 3\hat{\mathbf{x}}\,\mathrm{m/s}.
+\]
+
+
+(a) The total angular momentum of the system about the
+origin of the laboratory frame is given by
+\[
+    \mathbf{L}
+    = \sum_{i=1}^{2}m_i
+    \left(\mathbf{r}_i\times\mathbf{v}_i\right).
+\]
+
+Substituting the position and velocity vectors,
+we obtain
+\begin{align*}
+    \mathbf{L}
+    &= m_1\mathbf{r}_1\times\mathbf{v}_1
+    +m_2\mathbf{r}_2\times\mathbf{v}_2 \\
+    &= \left[
+    \left(t^2\hat{\mathbf{x}}
+    -2t\hat{\mathbf{y}}\right)
+    \times
+    \left(2t\hat{\mathbf{x}}
+    -2\hat{\mathbf{y}}\right)
+    \right] \\
+    &\quad +2\left[
+    \left(3t\hat{\mathbf{x}}
+    +\hat{\mathbf{y}}\right)
+    \times 3\hat{\mathbf{x}}
+    \right] \\
+    &= \left(-2t^2+4t^2-6\right)
+    \hat{\mathbf{z}}.
+\end{align*}
+
+(b) The net external torque about the origin of the
+laboratory frame is related to the total angular
+momentum by
+\[
+    \mathbf{N}_{\mathrm{ext}}
+    = \frac{d\mathbf{L}}{dt} = 4t\hat{\mathbf{z}}\,\mathrm{N\,m}.
+\]
+
+(c) The total kinetic energy of the system with respect to the laboratory frame is
+\[
+    T = \sum_{i=1}^{2}\frac{1}{2}m_i v_i^2 = \frac{1}{2}(4t^2+4)
+    +\frac{1}{2}(2)(9) = 2t^2+11.
+\]
+
+
+
+(d) Recall that the total angular momentum of a system
+can be decomposed as
+\[
+    \mathbf{L}
+    = \mathbf{L}'
+    +\mathbf{L}_{\mathrm{cm}},
+\]
+We are asked to find $\mathbf{L}'$ and we already calculated $\mathbf{L}$ in part (a). To find $\mathbf{L}_{\mathrm{cm}}$, we first need to determine the position and velocity of the center of mass. First, we calculate the position and velocity vectors of the center of mass:
+\begin{align*}
+    \vb{r}_{\mathrm{cm}}
+    &= \frac{m_1\mathbf{r}_1
+    +m_2\mathbf{r}_2}{M} \\
+    &= \frac{1}{3}\left[
+    (t^2+6t)\hat{\mathbf{x}}
+    +(2-2t)\hat{\mathbf{y}}
+    \right]\mathrm{m} \\
+    \dot{\vb{r}} = \mathbf{v}_{\mathrm{cm}}
+    &= \frac{1}{3}\left[
+    (2t+6)\hat{\mathbf{x}}
+    -2\hat{\mathbf{y}}
+    \right]\mathrm{m/s}
+\end{align*}
+
+The angular momentum associated with the motion of
+the center of mass becomes
+\begin{align*}
+    \mathbf{L}_{\mathrm{cm}}
+    &= M\mathbf{r}_{\mathrm{cm}}
+    \times\mathbf{v}_{\mathrm{cm}} \\
+    &= \frac{1}{3}\left[
+    (t^2+6t)\hat{\mathbf{x}}
+    +(2-2t)\hat{\mathbf{y}}
+    \right] \\
+    &\qquad \times
+    \left[
+    (2t+6)\hat{\mathbf{x}}
+    -2\hat{\mathbf{y}}
+    \right] \\
+    &= \frac{1}{3}\left[
+    -2(t^2+6t)-(2-2t)(2t+6)
+    \right]\hat{\mathbf{z}} \\
+    &= \frac{1}{3}
+    \left(2t^2-4t-12\right)\hat{\mathbf{z}}.
+\end{align*}
+
+Using the decomposition of the total angular momentum,
+we obtain
+\begin{align*}
+    \mathbf{L}'
+    &= \mathbf{L}-\mathbf{L}_{\mathrm{cm}} \\
+    &= \left[
+    2t^2-6
+    -\frac{2}{3}t^2+\frac{4}{3}t+4
+    \right]\hat{\mathbf{z}} \\
+    &= \left(
+    \frac{4}{3}t^2+\frac{4}{3}t-2
+    \right)\hat{\mathbf{z}}\,\mathrm{kg\,m^2/s}.
+\end{align*}
+
+(e) Taking the time derivative of the angular momentum
+about the center of mass, we obtain
+\[
+        \bm{\tau}'_{\mathrm{ext}}
+        = \left(
+        \frac{8}{3}t+\frac{4}{3}
+        \right)\hat{\mathbf{z}}\,\mathrm{N\,m}.
+\]
+
+Although the center-of-mass frame is accelerating,
+the total torque of the fictitious forces about
+the center of mass vanishes. Therefore, the above
+relation remains valid in a nonrotating
+center-of-mass frame.
+
+
+(f) Recall that the total kinetic energy of a system
+can be decomposed as
+\[
+    T=T'+T_{\mathrm{CM}}.
+\]
+Using the magnitude of the velocity of the center of mass obtained in part (d), we find
+\begin{align*}
+    T_{\mathrm{CM}}
+    &= \frac{1}{2}Mv_{\mathrm{CM}}^2 \\
+    &= \frac{1}{6}\left[(2t+6)^2+4\right] \\
+    &= \frac{1}{6}
+    \left(4t^2+24t+40\right) = \left(
+    \frac{2}{3}t^2+4t+\frac{20}{3}
+    \right)\mathrm{J}.
+\end{align*}
+Using the decomposition of the total kinetic energy,
+we obtain
+\begin{align*}
+    T'
+    &= T-T_{\mathrm{CM}} \\
+    &= 2t^2+11
+    -\left(
+    \frac{2}{3}t^2+4t+\frac{20}{3}
+    \right) \\
+    &= \left( \frac{4}{3}t^2-4t+\frac{13}{3} \right)\mathrm{J}.
+\end{align*}
+
+\subsection{Conservation of Linear Momentum During an Explosion}
+
+A firework is launched vertically upward and explodes into three fragments of equal mass when it reaches the highest point of its trajectory, at an altitude of $40\,\mathrm{m}$ above the ground.Two of the fragments hit the ground simultaneously,
+$3\,\mathrm{s}$ after the explosion. Determine the time it takes for the third fragment to hit the ground after the explosion. Neglect air resistance and take the gravitational
+acceleration to be $g=10\,\mathrm{m/s^2}$.
+
+\subsubsection*{Solution}
+
+At the highest point of its trajectory, the velocity of the firework is zero. Therefore, its total linear momentum immediately before the explosion is zero. Since the explosion takes place over a negligibly short time interval, the impulse due to gravity during the explosion can be neglected. Consequently, linear momentum is conserved:
+\[
+    m\mathbf{v}_1
+    +m\mathbf{v}_2
+    +m\mathbf{v}_3
+    =\mathbf{0},
+\]
+where $m$ is the mass of each fragment and
+$\mathbf{v}_1$, $\mathbf{v}_2$, and $\mathbf{v}_3$
+are their velocities immediately after the explosion. Since the fragments have equal masses, we obtain
+\[
+    \mathbf{v}_1+\mathbf{v}_2+\mathbf{v}_3
+    =\mathbf{0}.
+\]
+Choosing the positive $y$-direction to be vertically
+upward, the vertical component of this equation is
+\[
+    v_{1y}+v_{2y}+v_{3y}=0.
+\]
+All three fragments are initially at the same height, $y_0=40\,\mathrm{m}$, and subsequently move under the influence of gravity. The vertical position of each fragment is given by
+\[
+    y_i(t)=y_0+v_{iy}t-\frac{1}{2}gt^2.
+\]
+
+Since the first and second fragments hit the ground
+at the same time, $t_0=3\,\mathrm{s}$, their initial
+vertical velocity components must be equal:
+\[
+    v_{1y}=v_{2y}=v_y.
+\]
+
+The conservation of vertical linear momentum then
+gives
+\[
+    2v_y+v_{3y}=0,
+\]
+or
+\[
+    v_{3y}=-2v_y.
+\]
+
+For the first and second fragments, the condition
+for hitting the ground is
+\[
+    0=y_0+v_yt_0-\frac{1}{2}gt_0^2.
+\]
+
+Solving for their initial vertical velocity, we obtain
+\[
+    v_y=\frac{gt_0}{2}-\frac{y_0}{t_0}.
+\]
+
+Substituting the numerical values gives
+\begin{align*}
+    v_y
+    &=\left(
+    \frac{10\cdot 3}{2}-\frac{40}{3}
+    \right)\mathrm{m/s} \\
+    &=\frac{5}{3}\,\mathrm{m/s}.
+\end{align*}
+
+Therefore, the initial vertical velocity of the third
+fragment is
+\[
+    \boxed{
+        v_{3y}=-\frac{10}{3}\,\mathrm{m/s}.
+    }
+\]
+The negative sign indicates that the third fragment
+is initially moving downward, while the first two
+fragments are initially moving upward. The vertical position of the third fragment is
+\[
+    y_3(t)=y_0+v_{3y}t-\frac{1}{2}gt^2.
+\]
+Let $t_3$ denote the time at which the third fragment
+hits the ground. Setting $y_3(t_3)=0$, we obtain
+\[
+    y_0+v_{3y}t_3-\frac{1}{2}gt_3^2=0.
+\]
+Substituting the numerical values in SI units gives
+\[
+    40-\frac{10}{3}t_3-5t_3^2=0.
+\]
+Rearranging this equation, we find
+\[
+    3t_3^2+2t_3-24=0.
+\]
+Using the quadratic formula,
+\begin{align*}
+    t_3
+    &=\frac{-2\pm\sqrt{4+288}}{6} \\
+    &=\frac{-2\pm 2\sqrt{73}}{6} \\
+    &=\frac{-1\pm\sqrt{73}}{3}.
+\end{align*}
+
+Since the time elapsed after the explosion must be
+positive, we discard the negative root. Thus, after the explosion, the third fragment hits the ground
+\[
+    \boxed{
+        t_3=\frac{\sqrt{73}-1}{3}\,\mathrm{s}
+        \approx 2.51\,\mathrm{s}.
+    }
+\]
+
+
+\subsection{Motion of the Center of Mass of the Earth--Moon System}
+
+Consider the Earth--Moon system moving under the gravitational influence of the Sun. Let $M_E$, $M_M$, and $M_S$ denote the masses of the Earth, the Moon, and the Sun, respectively. We know that the mass of the Sun is much greater than the total mass of the Earth--Moon system and that the distance between the Earth and the Moon is much smaller than their distance from the Sun. Neglect the gravitational influence of other celestial bodies.
+\begin{enumerate}
+    \item[(a)] Determine the position vector of the
+    center of mass of the Earth--Moon system.
+
+    \item[(b)] Derive the approximate equation of motion
+    of the center of mass under the gravitational
+    influence of the Sun.
+
+    \item[(c)] Describe the orbital motion of the center
+    of mass around the Sun.
+\end{enumerate}
+
+\subsubsection*{Solution}
+Since the mass of the Sun is much greater than the total mass of the Earth--Moon system, we neglect the acceleration of the Sun and treat the heliocentric reference frame as approximately inertial. We choose the center of the Sun as the origin of our coordinate system.
+
+(a) Let $\mathbf{r}_E$ and $\mathbf{r}_M$ denote the position vectors of the Earth and the Moon, respectively, measured from the center of the Sun. The position vector of the center of mass of the Earth--Moon system is given by
+\[
+    \boxed{
+        \mathbf{r}_{\mathrm{CM}}
+        = \frac{M_E\mathbf{r}_E+M_M\mathbf{r}_M}
+        {M_E+M_M}.
+    }
+\]
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {figures/earth-moon-cm-geometry.png}
+    \caption{Position vectors of the Earth, the Moon,
+    and their common center of mass with respect to
+    the center of the Sun. The figure is not to scale.}
+    \label{fig:earth_moon_cm_geometry}
+\end{figure}
+
+The position of the center of mass relative to the center of the Earth can be obtained by subtracting $\mathbf{r}_E$ from $\mathbf{r}_{\mathrm{CM}}$:
+\begin{align*}
+    \mathbf{r}_{\mathrm{CM}}-\mathbf{r}_E
+    &= \frac{M_E\mathbf{r}_E+M_M\mathbf{r}_M}
+    {M_E+M_M}-\mathbf{r}_E \\
+    &= \frac{M_M}{M_E+M_M}
+    \left(\mathbf{r}_M-\mathbf{r}_E\right).
+\end{align*}
+
+Denoting the distance between the Earth and the Moon by $d$, we obtain
+\[
+    \boxed{
+        \left|\mathbf{r}_{\mathrm{CM}}-\mathbf{r}_E\right|
+        = \frac{M_M}{M_E+M_M}d.
+    }
+\]
+Since $M_E>M_M$, the center of mass lies on the line connecting the Earth and the Moon, closer to the center of the Earth.
+
+(b) Recall that the motion of the center of mass of a
+system of particles is governed by the net external
+force acting on the system:
+\[
+    \mathbf{F}_{\mathrm{ext}}
+    = (M_E+M_M)\ddot{\mathbf{r}}_{\mathrm{CM}}.
+\]
+
+The gravitational forces between the Earth and the
+Moon are internal forces. According to Newton's third
+law, these forces are equal in magnitude and opposite
+in direction. Therefore, they do not contribute to
+the net external force acting on the system.
+
+The external gravitational forces exerted by the Sun
+on the Earth and the Moon are given by
+\[
+    \mathbf{F}_E
+    = -\frac{GM_SM_E}{r_E^2}\hat{\mathbf{r}}_E,
+\]
+and
+\[
+    \mathbf{F}_M
+    = -\frac{GM_SM_M}{r_M^2}\hat{\mathbf{r}}_M,
+\]
+respectively, where
+\[
+    r_E=|\mathbf{r}_E|,
+    \qquad
+    r_M=|\mathbf{r}_M|,
+\]
+and $\hat{\mathbf{r}}_E$ and $\hat{\mathbf{r}}_M$
+are the corresponding radial unit vectors.
+
+The net external force acting on the Earth--Moon
+system is therefore
+\[
+    \mathbf{F}_{\mathrm{ext}}
+    = -GM_S\left(
+    \frac{M_E}{r_E^2}\hat{\mathbf{r}}_E
+    +\frac{M_M}{r_M^2}\hat{\mathbf{r}}_M
+    \right).
+\]
+
+Consequently, the exact equation of motion of the
+center of mass within our fixed-Sun approximation is
+\[
+    (M_E+M_M)\ddot{\mathbf{r}}_{\mathrm{CM}}
+    = -GM_S\left(
+    \frac{M_E}{r_E^2}\hat{\mathbf{r}}_E
+    +\frac{M_M}{r_M^2}\hat{\mathbf{r}}_M
+    \right).
+\]
+
+Since the distance between the Earth and the Moon
+is much smaller than their distance from the Sun,
+we may approximate
+\[
+    r_E \approx r_M \approx r_{\mathrm{CM}},
+\]
+and
+\[
+    \hat{\mathbf{r}}_E
+    \approx \hat{\mathbf{r}}_M
+    \approx \hat{\mathbf{r}}_{\mathrm{CM}},
+\]
+where
+\[
+    r_{\mathrm{CM}}=|\mathbf{r}_{\mathrm{CM}}|.
+\]
+
+Under these approximations, the net external force
+becomes
+\begin{align*}
+    \mathbf{F}_{\mathrm{ext}}
+    &\approx -GM_S\left(
+    \frac{M_E}{r_{\mathrm{CM}}^2}
+    +\frac{M_M}{r_{\mathrm{CM}}^2}
+    \right)\hat{\mathbf{r}}_{\mathrm{CM}} \\
+    &= -\frac{GM_S(M_E+M_M)}
+    {r_{\mathrm{CM}}^2}
+    \hat{\mathbf{r}}_{\mathrm{CM}}.
+\end{align*}
+
+Substituting this expression into the equation of
+motion of the center of mass, we obtain
+\[
+    (M_E+M_M)\ddot{\mathbf{r}}_{\mathrm{CM}}
+    \approx -\frac{GM_S(M_E+M_M)}
+    {r_{\mathrm{CM}}^2}
+    \hat{\mathbf{r}}_{\mathrm{CM}}.
+\]
+
+Dividing both sides by the total mass of the system
+gives
+\[
+    \boxed{
+        \ddot{\mathbf{r}}_{\mathrm{CM}}
+        \approx -\frac{GM_S}{r_{\mathrm{CM}}^2}
+        \hat{\mathbf{r}}_{\mathrm{CM}}.
+    }
+\]
+
+Equivalently, we may express the equation of motion
+entirely in terms of the position vector of the
+center of mass:
+\[
+    \boxed{
+        \ddot{\mathbf{r}}_{\mathrm{CM}}
+        \approx -\frac{GM_S}{r_{\mathrm{CM}}^3}
+        \mathbf{r}_{\mathrm{CM}}.
+    }
+\]
+
+
+
+(c) The equation of motion obtained above is identical in form to the equation of motion of a single particle moving under the gravitational influence of the Sun. Therefore, the center of mass of the Earth--Moon system moves approximately as if the entire mass $M_E+M_M$ were concentrated at its center of mass.
+
+Since the Earth--Moon system is gravitationally bound to the Sun, its center of mass follows approximately an elliptical orbit, with the Sun located at one of the foci of the ellipse.Meanwhile, the Earth and the Moon orbit their common center of mass as the center of mass itself moves around the Sun.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {figures/earth-moon-cm-orbit.png}
+    \caption{Schematic illustration of the orbital motion
+    of the Earth--Moon system around the Sun. The dashed
+    curve represents the approximate elliptical trajectory
+    of the center of mass, while the Earth and the Moon
+    revolve around their common center of mass.
+    The sizes, distances, and orbital eccentricity are
+    exaggerated for clarity.}
+    \label{fig:earth_moon_cm_orbit}
+\end{figure}
+
+This example illustrates how the center-of-mass
+description allows us to separate, approximately,
+the motion of a system as a whole from the relative
+motion of its constituent bodies. The translational
+motion of the Earth--Moon system around the Sun can
+be described without explicitly solving the relative
+motion of the Earth and the Moon.
+
 
 \subsection{Work Done by Internal and External Forces}
 
-\paragraph{Problem.}
-Two identical blocks, each of mass $m$, are connected by a light spring of spring constant $k$ and placed on a rough horizontal surface with a coefficient of kinetic friction $\mu_k$. Initially, the spring is compressed by a distance $x_0$ from its natural length, and both blocks are held at rest. The blocks are then released simultaneously and move away from each other.
-
-Assume that the blocks begin sliding upon release and that the spring reaches its natural length before either block stops.
+Two identical blocks, each of mass $m$, are connected by a light spring of spring constant $k$ and placed on a rough horizontal surface with a coefficient of kinetic friction $\mu_k$. Initially, the spring is compressed by a distance $x_0$ from its natural length, and both blocks are held at rest. The blocks are then released simultaneously and move away from each other. Assume that the blocks begin sliding upon release and that the spring reaches its natural length before either block stops.
 
 \begin{enumerate}
-    \item Determine the distance traveled by each block when the spring first reaches its natural length.
-    \item Calculate the total work done by the external forces on the system during this motion.
-    \item Calculate the total work done by the internal forces on the system during the same motion.
-    \item Using the work--energy theorem for a system of particles, determine the total kinetic energy of the system when the spring reaches its natural length.
-    \item Determine the speed of each block at that instant.
-    \item Explain how the total external force on the system can be zero even though the total work done by external forces is nonzero.
+    \item[(a)] Determine the distance traveled by each block when the spring first reaches its natural length.
+    \item[(b)] Calculate the total work done by the external forces on the system during this motion.
+    \item[(c)] Calculate the total work done by the internal forces on the system during the same motion.
+    \item[(d)] Using the work--energy theorem for a system of particles, determine the total kinetic energy of the system when the spring reaches its natural length.
+    \item[(e)] Determine the speed of each block at that instant.
+    \item[(f)] Explain how the total external force on the system can be zero even though the total work done by external forces is nonzero.
 \end{enumerate}
 
-\paragraph{Solution.}
+\textbf{Solution}
 
-\begin{enumerate}
-    \item Since the blocks have equal masses and the forces acting on them are symmetric, they move equal distances in opposite directions. When the spring reaches its natural length, its length has increased by $x_0$. Therefore, each block travels a distance
+
+(a) Since the blocks have equal masses and the forces acting on them are symmetric, they move equal distances in opposite directions. When the spring reaches its natural length, its length has increased by $x_0$. Therefore, each block travels a distance
     \[
         \boxed{d_1=d_2=\frac{x_0}{2}.}
     \]
 
-    \item The external forces acting on the system are gravity, the normal forces, and kinetic friction. Since the motion is horizontal, gravity and the normal forces do no work.
+ (b) The external forces acting on the system are gravity, the normal forces, and kinetic friction. Since the motion is horizontal, gravity and the normal forces do no work.
 
     The magnitude of the frictional force acting on each block is
     \[
@@ -657,7 +1346,7 @@ Assume that the blocks begin sliding upon release and that the spring reaches it
         \boxed{W_{12}^{\mathrm{ext}}=-\mu_k mgx_0.}
     \]
 
-    \item The spring exerts internal conservative forces on the blocks. The work done by these forces is equal to the negative change in the elastic potential energy:
+    (c) The spring exerts internal conservative forces on the blocks. The work done by these forces is equal to the negative change in the elastic potential energy:
     \[
         W_{12}^{\mathrm{int}}=-\Delta U_{\mathrm{spring}}.
     \]
@@ -671,7 +1360,7 @@ Assume that the blocks begin sliding upon release and that the spring reaches it
         \boxed{W_{12}^{\mathrm{int}}=\frac{1}{2}kx_0^2.}
     \]
 
-    \item According to the work--energy theorem for a system of particles,
+    (d) According to the work--energy theorem for a system of particles,
     \[
         W_{12}^{\mathrm{ext}}+W_{12}^{\mathrm{int}}
         =K_2-K_1.
@@ -686,7 +1375,7 @@ Assume that the blocks begin sliding upon release and that the spring reaches it
     \]
     The spring performs positive work, increasing the kinetic energy of the blocks, while friction performs negative work, reducing it.
 
-    \item Due to the symmetry of the motion, the blocks have equal speeds $v$ in opposite directions. Their total kinetic energy is
+    (e) Due to the symmetry of the motion, the blocks have equal speeds $v$ in opposite directions. Their total kinetic energy is
     \[
         K_2=\frac{1}{2}mv^2+\frac{1}{2}mv^2=mv^2.
     \]
@@ -703,7 +1392,7 @@ Assume that the blocks begin sliding upon release and that the spring reaches it
         kx_0>2\mu_k mg.
     \]
 
-    \item The frictional forces acting on the two blocks have equal magnitudes but opposite directions. Therefore,
+    (f) The frictional forces acting on the two blocks have equal magnitudes but opposite directions. Therefore,
     \[
         \vb{F}_{\mathrm{ext,tot}}
         =\vb{f}_1+\vb{f}_2=0.
@@ -717,7 +1406,7 @@ Assume that the blocks begin sliding upon release and that the spring reaches it
     Since the blocks move in opposite directions, their displacements are also opposite. Consequently, both frictional forces perform negative work, and their contributions add rather than cancel.
 
     Thus, although the net external force on the system is zero, the total external work is nonzero. This illustrates that zero net external force implies conservation of total linear momentum, but does not necessarily imply conservation of kinetic energy.
-\end{enumerate}
+
 
 The result illustrates the interplay between internal and external forces in determining the change in the total kinetic energy of a system:
 \[
@@ -732,11 +1421,9 @@ The result illustrates the interplay between internal and external forces in det
 
 \subsection{Head-on elastic collision between two moving carts}
 
-\textbf{Question.}
 Two carts of masses $2m$ and $m$ move to the right along a straight, frictionless track. The heavier cart moves with speed $4u$ and catches up with the lighter cart, which moves with speed $u$, where $u>0$. The carts undergo a head-on elastic collision. Find their final velocities using the center of mass frame. Does either cart reverse direction in the laboratory frame?
 
-\textbf{Solution.}
-Take the positive $x$-direction to the right, and label the heavier cart as cart~1. The velocity of the center of mass is
+\textbf{Solution} Take the positive $x$-direction to the right, and label the heavier cart as cart~1. The velocity of the center of mass is
 \[
     v_{\text{cm}}
     = \frac{(2m)(4u)+m(u)}{2m+m}
@@ -767,10 +1454,9 @@ Both carts continue to the right. The heavier cart slows down, while the lighter
 
 \subsection{Elastic collision at an angle on a horizontal surface}
 
-\textbf{Question.}
 Two smooth pucks, each of mass $m$, move on a frictionless horizontal surface. Initially, puck~1 moves along the positive $x$-axis with speed $2u$, and puck~2 is at rest. They undergo an elastic collision. An observer in the center of mass frame sees puck~1 leave along the positive $y$-axis. Find the final velocity of each puck in the laboratory frame and the angle between their paths.
 
-\textbf{Solution.}
+\textbf{Solution}
 The center of mass moves along the positive $x$-axis with velocity
 \[
     \vb{v}_{\text{cm}}
@@ -806,10 +1492,9 @@ Both pucks have speed $\sqrt{2}\,u$ in the laboratory frame. Puck~1 moves at $45
 
 \subsection{Kinetic energy lost when two carts stick together}
 
-\textbf{Question.}
 Two carts of masses $m_1$ and $m_2$ move to the right on a frictionless track. Cart~1, initially behind cart~2, moves with speed $v_1>v_2$. It catches up with cart~2, and the carts stick together. Use the center of mass frame to find the kinetic energy lost in the collision. How would the energy loss change if both initial velocities were increased by the same amount $U$?
 
-\textbf{Solution.}
+\textbf{Solution}
 Take the positive $x$-direction to the right and write $M=m_1+m_2$. The center of mass moves with velocity
 \[
     v_{\text{cm}}=\frac{m_1v_1+m_2v_2}{M}.
@@ -841,5 +1526,390 @@ Recognizing the reduced mass $\mu=m_1m_2/(m_1+m_2)$ from the two-body problem, w
 \]
 
 If both initial velocities are increased by $U$, the center of mass velocity also increases by $U$. The approach speed remains $(v_1+U)-(v_2+U)=v_1-v_2$, so the kinetic energy lost is unchanged. The extra kinetic energy associated with the faster motion of the center of mass is still present after the carts stick together.
+
+\subsection{Perfectly Inelastic Collision on a Rough Surface}
+
+A bullet of mass $m_1=5\,\mathrm{g}$ is fired
+horizontally at the center of a stationary wooden
+block of mass $m_2=2\,\mathrm{kg}$ resting on a rough
+horizontal surface. The bullet becomes embedded in the block, and the combined body slides a distance of $d=0.5\,\mathrm{m}$ before coming to rest. The coefficient of kinetic friction between the block and the surface is $\mu_k=0.2$.
+
+\begin{enumerate}
+    \item[(a)] Determine the speed of the combined
+    body immediately after the collision.
+
+    \item[(b)] Determine the initial speed of the bullet.
+\end{enumerate}
+
+Assume that the duration of the collision is
+sufficiently short that the impulse due to friction
+during the collision can be neglected. Take the
+gravitational acceleration to be
+$g=9.81\,\mathrm{m/s^2}$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/bullet-block-collision.png}
+    \caption{A bullet collides with a stationary wooden
+    block and becomes embedded in it. After the collision,
+    the combined body slides along the rough horizontal
+    surface until it comes to rest.}
+    \label{fig:bullet_block_collision}
+\end{figure}
+
+\subsubsection*{Solution}
+
+Let $v_i$ denote the initial speed of the bullet and
+$v_f$ denote the speed of the combined body immediately
+after the collision. The problem can be divided into two stages: the collision between the bullet and the block, and the subsequent sliding motion of the combined body.
+
+(a) After the collision, the bullet and the block move
+together as a single body of total mass
+\[
+    M=m_1+m_2.
+\]
+The normal force exerted by the horizontal surface
+on the combined body is
+\[
+    N=(m_1+m_2)g.
+\]
+Therefore, the magnitude of the kinetic friction force is
+\[
+    F_k=\mu_k N=\mu_k(m_1+m_2)g.
+\]
+
+Since the friction force acts in the direction opposite
+to the motion, the work done by friction over the
+distance $d$ is
+\[
+    W_k=-F_kd=-\mu_k(m_1+m_2)gd.
+\]
+
+According to the work--energy theorem, the change in
+the kinetic energy of the combined body is equal to
+the net work done on it:
+\[
+    W_{\mathrm{net}}=T_{\mathrm{final}}
+    -T_{\mathrm{initial}}.
+\]
+
+Since the combined body eventually comes to rest,
+its final kinetic energy is zero. Hence,
+\[
+    -\mu_k(m_1+m_2)gd
+    =-\frac{1}{2}(m_1+m_2)v_f^2.
+\]
+
+Dividing both sides by the total mass, we obtain
+\[
+    \frac{1}{2}v_f^2=\mu_k gd.
+\]
+
+Solving for the speed immediately after the collision
+gives
+\[
+    \boxed{v_f=\sqrt{2\mu_k gd}.}
+\]
+
+Substituting the numerical values, we find
+\begin{align*}
+    v_f
+    &=\sqrt{2\cdot 0.2\cdot 9.81\cdot 0.5}
+    \,\mathrm{m/s} \\
+    &=\sqrt{1.962}\,\mathrm{m/s} \approx 1.40\,\mathrm{m/s}.
+\end{align*}
+
+
+(b) Since the bullet becomes embedded in the block, the collision is perfectly inelastic. Therefore, kinetic energy is not conserved during the collision. However, since the duration of the collision is sufficiently short, the external impulse due to friction can be neglected. Consequently, the horizontal component of the total linear momentum is approximately conserved:
+\[
+    P_{\mathrm{initial}}=P_{\mathrm{final}}.
+\]
+Before the collision, the block is at rest, and only
+the bullet carries linear momentum. Immediately after
+the collision, the bullet and the block move together
+with a common velocity. Thus,
+\[
+    m_1v_i+m_2\cdot 0=(m_1+m_2)v_f.
+\]
+Solving for the initial speed of the bullet, we obtain
+\[
+    v_i=\frac{m_1+m_2}{m_1}v_f.
+\]
+
+Substituting the expression for $v_f$ obtained in
+part (a), we find
+\[
+    \boxed{
+        v_i=\frac{m_1+m_2}{m_1}
+        \sqrt{2\mu_k gd}.
+    }
+\]
+
+Converting the mass of the bullet into kilograms,
+\[
+    m_1=5\,\mathrm{g}=0.005\,\mathrm{kg},
+\]
+and substituting the numerical values, we obtain
+\begin{align*}
+    v_i
+    &=\frac{0.005+2}{0.005}
+    \sqrt{2\cdot 0.2\cdot 9.81\cdot 0.5}
+    \,\mathrm{m/s} \\
+    &=401\sqrt{1.962}\,\mathrm{m/s} \approx 562\,\mathrm{m/s}.
+\end{align*}
+
+Note that conservation of linear momentum is applied
+only during the collision, whereas the work--energy
+theorem is applied to the subsequent sliding motion.
+The initial kinetic energy of the bullet is not equal
+to the energy dissipated by friction during the
+sliding motion, since some of the mechanical energy
+is converted into internal energy during the
+perfectly inelastic collision.
+
+\subsection{Perfectly Inelastic Collision in Two Dimensions}
+
+Two objects, $A$ and $B$, of masses $m_A$ and $m_B$,
+respectively, move in the $xy$-plane. Object $A$ moves
+along the positive $x$-direction, while object $B$
+moves along the positive $y$-direction. Their initial
+velocity vectors are given by
+\[
+    \mathbf{v}_{Ai}=v_{Ai}\hat{\mathbf{x}},
+    \qquad
+    \mathbf{v}_{Bi}=v_{Bi}\hat{\mathbf{y}}.
+\]
+
+The objects undergo a perfectly inelastic collision
+and stick together, subsequently moving as a single
+body of mass $m_A+m_B$.
+
+Assume that the net external impulse acting on the
+system during the collision is negligible.
+
+\begin{enumerate}
+    \item[(a)] Determine the final velocity vector and
+    the speed of the combined body immediately after
+    the collision.
+
+    \item[(b)] Find the angle that the final velocity
+    vector makes with the positive $x$-axis.
+
+    \item[(c)] Calculate the kinetic energy lost during
+    the collision.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/two-dimensional-inelastic-collision.png}
+    \caption{Perfectly inelastic collision between two
+    objects moving in mutually perpendicular directions.
+    After the collision, the objects move together with
+    a common velocity $\mathbf{v}_f$, making an angle
+    $\theta$ with the positive $x$-axis.}
+    \label{fig:two_dimensional_inelastic_collision}
+\end{figure}
+
+\subsubsection*{Solution}
+
+
+(a) Since the net external impulse acting on the system
+during the collision is negligible, the total linear
+momentum of the system is conserved:
+\[
+    \mathbf{P}_i=\mathbf{P}_f.
+\]
+
+Before the collision, the total linear momentum is
+given by
+\[
+    \mathbf{P}_i
+    =m_A\mathbf{v}_{Ai}+m_B\mathbf{v}_{Bi}.
+\]
+
+Since the collision is perfectly inelastic, the two
+objects move together with a common velocity
+$\mathbf{v}_f$ after the collision. Therefore,
+\[
+    \mathbf{P}_f=(m_A+m_B)\mathbf{v}_f.
+\]
+
+Conservation of linear momentum gives
+\[
+    m_A\mathbf{v}_{Ai}+m_B\mathbf{v}_{Bi}
+    =(m_A+m_B)\mathbf{v}_f.
+\]
+
+Solving for the final velocity vector, we obtain
+\[
+    \mathbf{v}_f
+    =\frac{m_A\mathbf{v}_{Ai}+m_B\mathbf{v}_{Bi}}
+    {m_A+m_B}.
+\]
+
+Substituting the initial velocity vectors yields
+\[
+    \boxed{
+        \mathbf{v}_f
+        =\frac{m_Av_{Ai}}{m_A+m_B}\hat{\mathbf{x}}
+        +\frac{m_Bv_{Bi}}{m_A+m_B}\hat{\mathbf{y}}.
+    }
+\]
+
+The Cartesian components of the final velocity are
+therefore
+\[
+    v_{fx}=\frac{m_Av_{Ai}}{m_A+m_B},
+    \qquad
+    v_{fy}=\frac{m_Bv_{Bi}}{m_A+m_B}.
+\]
+
+The speed of the combined body is given by the
+magnitude of its velocity vector:
+\begin{align*}
+    v_f
+    &=\sqrt{v_{fx}^2+v_{fy}^2} \\
+    &=\sqrt{
+    \left(\frac{m_Av_{Ai}}{m_A+m_B}\right)^2
+    +\left(\frac{m_Bv_{Bi}}{m_A+m_B}\right)^2
+    }.
+\end{align*}
+
+Hence,
+\[
+    \boxed{
+        v_f=\frac{
+        \sqrt{m_A^2v_{Ai}^2+m_B^2v_{Bi}^2}
+        }{m_A+m_B}.
+    }
+\]
+
+(b) Let $\theta$ denote the angle between the final
+velocity vector and the positive $x$-axis.
+
+From the Cartesian components of the final velocity,
+we have
+\[
+    \tan\theta=\frac{v_{fy}}{v_{fx}}.
+\]
+
+Substituting the expressions obtained in part (a),
+we find
+\[
+    \tan\theta
+    =\frac{m_Bv_{Bi}}{m_Av_{Ai}}.
+\]
+
+Therefore,
+\[
+    \boxed{
+        \theta=\arctan\left(
+        \frac{m_Bv_{Bi}}{m_Av_{Ai}}
+        \right).
+    }
+\]
+
+Notice that the direction of motion after the
+collision is determined by the ratio of the
+magnitudes of the initial linear momenta of the
+two objects.
+
+
+
+(c) The total kinetic energy of the system before the
+collision is
+\[
+    T_i=\frac{1}{2}m_Av_{Ai}^2
+    +\frac{1}{2}m_Bv_{Bi}^2.
+\]
+
+After the collision, the two objects move together
+as a single body. Their total kinetic energy is
+therefore
+\[
+    T_f=\frac{1}{2}(m_A+m_B)v_f^2.
+\]
+
+Using the expression for the final speed obtained
+in part (a), we find
+\[
+    T_f=\frac{1}{2}
+    \frac{m_A^2v_{Ai}^2+m_B^2v_{Bi}^2}
+    {m_A+m_B}.
+\]
+
+The kinetic energy lost during the collision is
+defined as
+\[
+    E_{\mathrm{loss}}=T_i-T_f.
+\]
+
+Substituting the initial and final kinetic energies,
+we obtain
+\begin{align*}
+    E_{\mathrm{loss}}
+    &=\frac{1}{2}\left[
+    m_Av_{Ai}^2+m_Bv_{Bi}^2
+    -\frac{m_A^2v_{Ai}^2+m_B^2v_{Bi}^2}
+    {m_A+m_B}
+    \right] \\
+    &=\frac{1}{2}
+    \frac{m_Am_B}{m_A+m_B}
+    \left(v_{Ai}^2+v_{Bi}^2\right).
+\end{align*}
+
+Therefore,
+\[
+    \boxed{
+        E_{\mathrm{loss}}
+        =\frac{1}{2}\mu
+        \left(v_{Ai}^2+v_{Bi}^2\right),
+    }
+\]
+where
+\[
+    \mu=\frac{m_Am_B}{m_A+m_B}
+\]
+is the reduced mass of the two-particle system.
+
+Although the total linear momentum of the system
+is conserved during the collision, its total kinetic
+energy decreases. The lost kinetic energy is converted
+into other forms of energy, such as deformation,
+thermal energy, and sound.
+
+\paragraph{Interpretation in the center-of-mass frame.}
+
+Recall that the total kinetic energy of a
+two-particle system can be decomposed as
+\[
+    T=\frac{1}{2}Mv_{\mathrm{CM}}^2
+    +\frac{1}{2}\mu
+    \left|\mathbf{v}_A-\mathbf{v}_B\right|^2,
+\]
+where $M=m_A+m_B$ is the total mass of the system.
+
+In a perfectly inelastic collision, the relative
+velocity of the two objects becomes zero after
+the collision. Consequently, the entire initial
+kinetic energy associated with their relative motion
+is lost:
+\[
+    E_{\mathrm{loss}}
+    =\frac{1}{2}\mu
+    \left|\mathbf{v}_{Ai}-\mathbf{v}_{Bi}\right|^2.
+\]
+
+Since the initial velocity vectors are perpendicular
+to each other,
+\[
+    \left|\mathbf{v}_{Ai}-\mathbf{v}_{Bi}\right|^2
+    =v_{Ai}^2+v_{Bi}^2.
+\]
+
+This reproduces the result obtained above.
+
 \end{document}
     
