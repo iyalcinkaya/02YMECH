@@ -8,6 +8,8 @@
 \usepackage{physics}
 \usepackage{bm}
 
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.75em}
 
@@ -25,30 +27,79 @@ The train illustrates one way a reference frame can be non-inertial. Its origin 
 
 \section{The instantaneous axis of rotation}
 
-Consider a disk rolling without slipping down a stationary inclined plane,as shown in Fig.~\ref{fig:disk}. We can describe its motion as a translation of its center of mass combined with a rotation about its axle. The figure shows the center at $C_1$ at time $t_1$ and at $C_2$ at time $t_2$.
-
-At time $t_1$, the point of the disk touching the plane at $P_1$ has zero velocity. Using this point as a reference, we can write the velocity of any point $A$ of the disk as
+We can always represent a displacement in terms of a pure rotation about some axis. For example, consider a disk rolling without slipping down a stationary inclined plane,as shown in Fig.~\ref{fig:disk}. We can describe its motion as a translation of its center of mass combined with a rotation about its axle. The figure shows the center at $C_1$ at time $t_1$ and at $C_2$ at time $t_2$. At time $t_1$, the point of the disk touching the plane at $P_1$ has zero velocity. Using this point as a reference, we can write the velocity of any point $A$ of the disk as
 \[
     \vb{v}_A = \bm{\omega} \times
     \bigl(\vb{r}_A - \vb{r}_{P_1}\bigr).
 \]
-Thus, at this instant, the disk rotates clockwise about the line through $P_1$ perpendicular to the page. This line is called the \emph{instantaneous axis of rotation}.
+Thus, at this instant, the disk rotates clockwise about the line through $P_1$ perpendicular to the page. This line is called the \emph{instantaneous axis of rotation}. The velocity arrows in the figure follow directly from this description. The center $C_1$ is one radius from the instantaneous axis, and the rim point diametrically opposite $P_1$ is two radii from it. Both velocities point down the incline, so if the center has velocity $\vb{v}_C$, the opposite rim point has velocity $2\vb{v}_C$. As the disk rolls, successive points on its rim come into contact with the plane. At time $t_2$, the instantaneous axis passes through the new contact point $P_2$.
 
-The velocity arrows in the figure follow directly from this description. The center $C_1$ is one radius from the instantaneous axis, and the rim point diametrically opposite $P_1$ is two radii from it. Both velocities point down the incline, so if the center has velocity $\vb{v}_C$, the opposite rim point has velocity $2\vb{v}_C$.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.55\linewidth]{figures/rolling-disk.png}
+    \caption{A disk rolling without slipping down a stationary incline. At $t_1$, the point of the disk touching the incline at $P_1$ is instantaneously at rest. The disk rotates clockwise about an axis through $P_1$ perpendicular to the page. Its center moves downhill with velocity $\vb{v}_C$, and the diametrically opposite rim point moves with velocity $2\vb{v}_C$. At $t_2$, the instantaneous axis passes through the new contact point $P_2$.}
+    \label{fig:disk}
+\end{figure}
 
-As the disk rolls, successive points on its rim come into contact with the plane. At time $t_2$, the instantaneous axis passes through the new contact point $P_2$.
+\section{Rotating Coordinate Axes}
+We will consider two coordinate frames, one inertial (primed) and the other rotating (unprimed) as shown in Fig.~\ref{fig:rotating-reference-frame}. The origins of the two frames are at points $O'$ and $O$, and the position of a point $P$ is given by the vectors $\vb{r}'$ and $\vb{r}$ relative to these origins. The vector $\vb{R}$ points from $O'$ to $O$. Vector addition gives
+\begin{equation}
+    \vb{r}' = \vb{R} + \vb{r}.
+    \label{eq:position-vector-addition}
+\end{equation}
+where $\vb{r}'$ is measured in the inertial frame and $\vb{r}$ is measured in the rotating frame. 
 
-\section{Displacement as a combination of rotations}
+Now think about your body's motion on Earth for a moment. Even if you do not move with respect to the ground, you are rotating with respect to Earth's axis since you are bound to the surface of the Earth. If you start walking your motion is a combination of your rotation with the Earth and your motion relative to the ground. The same is true for any point on the surface of the Earth. In the following, we will formulate this mathematically in a more general frame.
 
-We can always represent a displacement in terms of a pure rotation about some axis called \emph{the instantaneous axis of rotation}. For example, the instantaneous motion of a disk rolling down an inclined plane can be described as a pure rotation about the point of contact between the disk and plane as shown in Fig.~\ref{fig:disk}. Therefore, the total motion of the disk can be described as a combination of a translation of the axis of rotation and instantaneous rotations about the axis.  
+Consider that the vector $\vb{r}$, pointing from the origin of the rotating frame to a point $P$, is fixed in the rotating frame but unprimed frame itself is rotating with respect to the primed frame. Therefore, the vector $\vb{r}$ is changing with respect to the primed frame because the unprimed frame is rotating. How do we express the differential of $\vb{r}$ in the primed frame? Fig.~\ref{fig:instantaneous-rotation} describes this situation. Assume that primed coordinates are rotating about $x_3$ at a given instant. Let this axis correspond to $\dd \bm{\theta}$ in Fig.~\ref{fig:instantaneous-rotation}, which is the instantaneous axis of rotation. Hence, the differential of $\vb{r}$ in the primed frame is given by
+\[
+    (\dd{\vb{r}})_\text{fixed} = \dd{\bm{\theta}} \times \vb{r}.
+\]
+We put the sub script ``fixed'' to indicate that the differential is taken in the primed frame. Otherwise, the differential would be taken in the unprimed frame. From the point of view of the unprimed frame, the vector $\vb{r}$ is fixed, so its differential in the unprimed frame is zero. The time rate of change of $\vb{r}$ in the primed frame is then
+\[
+    \left(\frac{\dd{\vb{r}}}{\dd{t}}\right)_\text{fixed} = \bm{\omega} \times \vb{r},
+\]
+where $\vb{\omega} = \dd{\bm{\theta}}/\dd{t}$ is the angular velocity of the unprimed frame with respect to the primed frame. If the point $P$ is moving in the unprimed frame, then $\vb{r}$ is not fixed in that frame, and we must add the time rate of change of $\vb{r}$ in the unprimed frame to get the total time rate of change of $\vb{r}$ in the primed frame:
+\begin{equation}
+    \left(\frac{\dd{\vb{r}}}{\dd{t}}\right)_\text{fixed} = \left(\frac{\dd{\vb{r}}}{\dd{t}}\right)_\text{rotating} + \bm{\omega} \times \vb{r}.
+    \label{eq:time-rate-of-change-of-r}
+\end{equation}
+Eq.~\eqref{eq:time-rate-of-change-of-r} is a general result that relates the time rate of change of a vector in a rotating frame to its time rate of change in an inertial frame. It is valid for any vector, not just position vectors. In particular, it applies to the velocity and acceleration vectors as well:
+\begin{equation}
+    \left(\frac{\dd{\vb{Q}}}{\dd{t}}\right)_\text{fixed} = \left(\frac{\dd{\vb{Q}}}{\dd{t}}\right)_\text{rotating} + \bm{\omega} \times \vb{Q}.
+    \label{eq:time-rate-of-change-of-Q}
+\end{equation}
+where $\vb{Q}$ is any vector quantity. For example, if we consider angular acceleration $\dot{\bm{\omega}}$, we can write
+\[
+    \left(\frac{\dd{\bm{\omega}}}{\dd{t}}\right)_\text{fixed} = \left(\frac{\dd{\bm{\omega}}}{\dd{t}}\right)_\text{rotating} + \bm{\omega} \times \bm{\omega} \implies \left(\frac{\dd{\bm{\omega}}}{\dd{t}}\right)_\text{fixed} = \left(\frac{\dd{\bm{\omega}}}{\dd{t}}\right)_\text{rotating}.
+\]
+Therefore, the angular acceleration is the same in both frames. This is because the angular velocity vector is always parallel to itself, so the cross product of $\bm{\omega}$ with itself is zero.
+
+By using Eq.~\eqref{eq:position-vector-addition} and Eq.~\eqref{eq:time-rate-of-change-of-r}, we can express the velocity of a point in the fixed coordinate frame as
+\[
+     \left(\frac{\dd{\vb{r}'}}{\dd{t}}\right)_\text{fixed} = \left(\frac{\dd{\vb{R}}}{\dd{t}}\right)_\text{fixed} + \left(\frac{\dd{\vb{r}}}{\dd{t}}\right)_\text{fixed} = \left(\frac{\dd{\vb{R}}}{\dd{t}}\right)_\text{fixed} + \left(\frac{\dd{\vb{r}}}{\dd{t}}\right)_\text{rotating} + \bm{\omega} \times \vb{r}.
+\]
+In a compact form, we can write
+\begin{equation}
+    \boxed{\vb{v}_\text{f} = \vb{V} + \vb{v}_\text{r} + \bm{\omega} \times \vb{r}}
+    \label{eq:velocity-in-fixed-frame}
+\end{equation}
+where
+\begin{itemize}
+    \item $\vb{v}_\text{f} \coloneqq \left(\frac{\dd{\vb{r}'}}{\dd{t}}\right)_\text{fixed}$ is the velocity of the point in the fixed frame,
+    \item $\vb{V} \coloneqq \left(\frac{\dd{\vb{R}}}{\dd{t}}\right)_\text{fixed}$ is the velocity of the origin of the rotating frame with respect to the fixed frame,
+    \item $\vb{v}_\text{r} \coloneqq \left(\frac{\dd{\vb{r}}}{\dd{t}}\right)_\text{rotating}$ is the velocity of the point in the rotating frame.
+    \item $\bm{\omega} \times \vb{r}$ is the velocity of the point due to the rotation of the rotating frame.
+\end{itemize}
+
+
 
 
 \begin{figure}[htbp]
     \centering
-
     % Image row: align the lower edges of the two PNGs.
-    \begin{minipage}[b]{0.56\linewidth}
-        \includegraphics[width=\linewidth]{figures/rolling-disk.png}
+    \begin{minipage}[b]{0.46\linewidth}
+        \includegraphics[width=\linewidth]{figures/rotating-reference-frame.png}
     \end{minipage}\hfill%
     \begin{minipage}[b]{0.40\linewidth}
         \includegraphics[width=\linewidth]{figures/instantaneous-rotation.png}
@@ -56,12 +107,12 @@ We can always represent a displacement in terms of a pure rotation about some ax
     \par\nointerlineskip
 
     % Caption row: both captions start at the same height.
-    \begin{minipage}[t]{0.56\linewidth}
+    \begin{minipage}[t]{0.46\linewidth}
         \vspace{0pt}
-        \caption{A disk rolling without slipping down a stationary incline. At $t_1$, the point of the disk touching the incline at $P_1$ is instantaneously at rest. The disk rotates clockwise about an axis through $P_1$ perpendicular to the page. Its center moves downhill with velocity $\vb{v}_C$, and the diametrically opposite rim point moves with velocity $2\vb{v}_C$. At $t_2$, the instantaneous axis passes through the new contact point $P_2$.}
-        \label{fig:disk}
+        \caption{Position of a point $P$ relative to two coordinate frames with origins $O'$ and $O$. The vector $\vb{R}$ points from $O'$ to $O$, while $\vb{r}$ and $\vb{r}'$ point from $O$ and $O'$ to $P$, respectively. Vector addition gives $\vb{r}' = \vb{R} + \vb{r}$ for any relative orientation of the two frames.}
+        \label{fig:rotating-reference-frame}
     \end{minipage}\hfill%
-    \begin{minipage}[t]{0.40\linewidth}
+    \begin{minipage}[t]{0.45\linewidth}
         \vspace{0pt}
         \caption{Infinitesimal rotation about an axis through $O$.
         The projection of $\vb{r}$ onto the shaded plane perpendicular
@@ -76,77 +127,1259 @@ We can always represent a displacement in terms of a pure rotation about some ax
     \end{minipage}
 \end{figure}
 
-\begin{figure}
+
+\section{Newton's Second Law in a Non-Inertial Frame}
+As we said before, Newton's laws of motion are valid only in inertial reference frames. However, we can still use them in non-inertial reference frames by introducing additional terms called \emph{inertial forces} or \emph{fictitious forces}. These terms account for the acceleration and rotation of the reference frame. In this section, we will derive the expressions for the centrifugal and Coriolis forces.  
+
+Now, we will describe Newton's second law in the context of non-inertial reference frames. It involves acceleration in a inertial reference frame and considering the definitions we put forward in the previous section, we can write the acceleration of a point in the fixed frame by using Eq.~\eqref{eq:velocity-in-fixed-frame} as
+\begin{equation}
+    \vb{a}_\text{f} = \left(\frac{\dd{\vb{v}_\text{f}}}{\dd{t}}\right)_\text{fixed} = \left(\frac{\dd{\vb{V}}}{\dd{t}}\right)_\text{fixed} + \left(\frac{\dd{\vb{v}_\text{r}}}{\dd{t}}\right)_\text{fixed} + \left[\frac{\dd{}}{\dd{t}}\left(\bm{\omega} \times \vb{r}\right)\right]_\text{fixed}
+    \label{eq:acceleration-in-fixed-frame}
+\end{equation}
+Let us denote the first term in the summation as $\ddot{\vb{R}}_\text{f}$, which is the acceleration of the origin of the rotating frame with respect to the fixed frame. By using Eq.~\eqref{eq:time-rate-of-change-of-Q}, the second term can be expressed in terms of the rotating frame as
+\[
+    \left(\frac{\dd{\vb{v}_\text{r}}}{\dd{t}}\right)_\text{fixed} = \left(\frac{\dd{\vb{v}_\text{r}}}{\dd{t}}\right)_\text{rotating} + \bm{\omega} \times \vb{v}_\text{r} = \vb{a}_\text{r} + \bm{\omega} \times \vb{v}_\text{r}
+\]
+where we will denote $\left(\dv{\vb{v}_\text{r}}{t}\right)_\text{rotating}$ in the summation as $\vb{a}_\text{r}$, which is the acceleration of the point in the rotating frame. The last term can be written as
+\[
+    \left[\frac{\dd{}}{\dd{t}}\left(\bm{\omega} \times \vb{r}\right)\right]_\text{fixed} = \left(\frac{\dd{\bm{\omega}}}{\dd{t}}\right)_\text{fixed} \times \vb{r} + \bm{\omega} \times \left(\frac{\dd{\vb{r}}}{\dd{t}}\right)_\text{fixed}.
+\]
+The angular acceleration of the rotating frame is the same in both frames, so we can write $\left(\dv{\bm{\omega}}{t}\right)_\text{fixed} = \left(\dv{\bm{\omega}}{t}\right)_\text{rotating} = \dot{\bm{\omega}}$. We already know how $\left(\dv{\vb{r}}{t}\right)_\text{fixed}$ can be expressed in terms of the rotating frame as given in Eq.~\eqref{eq:time-rate-of-change-of-r}, so we can write
+\[
+    \left[\frac{\dd{}}{\dd{t}}\left(\bm{\omega} \times \vb{r}\right)\right]_\text{fixed} = \dot{\bm{\omega}} \times \vb{r} + \bm{\omega} \times \left(\vb{v}_\text{r} + \bm{\omega} \times \vb{r}\right) = \dot{\bm{\omega}} \times \vb{r} + \bm{\omega} \times \vb{v}_\text{r} + \bm{\omega} \times \left(\bm{\omega} \times \vb{r}\right).
+\]
+Putting all these together, we can express the acceleration of a point in the fixed frame given in Eq.~\eqref{eq:acceleration-in-fixed-frame} as
+\begin{equation}
+    \vb{a}_\text{f} = \ddot{\vb{R}}_\text{f} + \vb{a}_\text{r} + 2\bm{\omega} \times \vb{v}_\text{r} + \dot{\bm{\omega}} \times \vb{r} + \bm{\omega} \times \left(\bm{\omega} \times \vb{r}\right).
+    \label{eq:acceleration-in-fixed-frame-final}
+\end{equation}
+Now we can write Newton's second law in the fixed frame as
+\[
+    \vb{F} = m\vb{a}_\text{f} = m\left(\ddot{\vb{R}}_\text{f} + \vb{a}_\text{r} + 2\bm{\omega} \times \vb{v}_\text{r} + \dot{\bm{\omega}} \times \vb{r} + \bm{\omega} \times \left(\bm{\omega} \times \vb{r}\right)\right).
+\]
+If we want to write Newton's second law in the rotating frame, we can rearrange the terms as
+\begin{equation}
+    \boxed{
+    m\vb{a}_\text{r} = \vb{F} - m\ddot{\vb{R}}_\text{f} - m\dot{\bm{\omega}} \times \vb{r} - 2m\bm{\omega} \times \vb{v}_\text{r} - m\bm{\omega} \times \left(\bm{\omega} \times \vb{r}\right)}.
+\end{equation}
+This result was first published by G. G. Coriolis in 1835 about composition of acceleration for water wheels. On the left-hand side, we have the acceleration of the point in the rotating frame multiplied by the mass of the point returning the force acting on a particle in the rotating frame. The first term, $\mathbf{F}$, on the right-hand side is the real force acting on the point, while the other terms are the fictitious forces that arise due to the acceleration and rotation of the reference frame:
+\begin{itemize}
+    \item $-m\ddot{\vb{R}}_\text{f}$ is the fictitious force due to the acceleration of the origin of the rotating frame with respect to the fixed frame.
+    \item $-m\dot{\bm{\omega}} \times \vb{r}$ is the fictitious force due to the angular acceleration of the rotating frame.
+    \item $-2m\bm{\omega} \times \vb{v}_\text{r}$ is the Coriolis force, which arises due to the rotation of the reference frame.
+    \item $-m\bm{\omega} \times \left(\bm{\omega} \times \vb{r}\right)$ is the centrifugal force, which arises due to the rotation of the reference frame.
+\end{itemize}
+
+\section{Physical Interpretation of Fictitious Forces}
+
+The centrifugal and Coriolis forces are not forces in the usual physical sense. Unlike gravitational, electromagnetic, or contact forces, they do not arise from physical interactions between bodies. Instead, they arise as a consequence of describing motion in a non-inertial reference frame. Their introduction allows us to retain the familiar form of Newton's second law in a non-inertial reference frame:
+\[
+    \boxed{
+        \begin{aligned}
+            &\text{In an inertial frame:}\\[4pt]
+            &\vb{F}=m\vb{a}
+        \end{aligned}
+    }
+    \qquad
+    \longleftrightarrow
+    \qquad
+    \boxed{
+        \begin{aligned}
+            &\text{In a non-inertial frame:}\\[4pt]
+            &\vb{F}_{\mathrm{eff}}=m\vb{a}'
+        \end{aligned}
+    }
+\]
+where $\vb{F}$ is the net physical force acting on
+the particle, whereas $\vb{F}_{\mathrm{eff}}$ includes
+both physical and fictitious forces. For simplicity, consider a rotating reference frame
+whose origin has no translational acceleration and
+whose angular velocity $\vb{\omega}$ is constant.
+Under these conditions, the effective force is
+\begin{equation}
+    \vb{F}_{\mathrm{eff}}
+    =
+    \underbrace{\vb{F}}_{\text{physical forces}}
+    \underbrace{
+        -m\vb{\omega}\times
+        (\vb{\omega}\times\vb{r}')
+    }_{\text{centrifugal force}}
+    \underbrace{
+        -2m\vb{\omega}\times\vb{v}'
+    }_{\text{Coriolis force}}.
+\end{equation}
+
+Since $\vb{F}=m\vb{a}$ in the inertial reference
+frame, we may equivalently write
+\begin{equation}
+    m\vb{a}'
+    =
+    m\vb{a}
+    -m\vb{\omega}\times
+    (\vb{\omega}\times\vb{r}')
+    -2m\vb{\omega}\times\vb{v}'.
+\end{equation}
+
+From this perspective, the fictitious forces can be
+understood as correction terms that account for the
+difference between the acceleration measured in an
+inertial reference frame and that measured in a
+non-inertial reference frame.
+
+\subsubsection*{Example: Uniform Circular Motion}
+
+Consider a particle undergoing uniform circular motion
+about a fixed force center. Assume that the only
+physical force acting on the particle is an attractive
+central force.
+
+An observer in an inertial reference frame describes
+the motion using Newton's second law:
+\begin{equation}
+    \vb{F}
+    =m\vb{a}
+    =-m\omega^2r\vu{r}.
+\end{equation}
+
+The attractive central force produces the centripetal
+acceleration required to maintain the circular motion.
+
+Now consider an observer in a reference frame rotating
+with the same angular velocity as the particle, with
+its origin located at the force center.
+
+Relative to this rotating reference frame, the particle
+is at rest. Therefore,
+\begin{equation}
+    \vb{v}'=\vb{0},
+    \qquad
+    \vb{a}'=\vb{0}.
+\end{equation}
+
+Nevertheless, the physical force directed toward the
+center continues to act on the particle.
+
+If the observer were to apply Newton's second law
+without accounting for the rotation of the reference
+frame, the inward force would imply a nonzero
+acceleration, contradicting the observed state of rest.
+
+To retain the form of Newton's second law in the
+rotating reference frame, we must include the
+centrifugal force:
+\begin{equation}
+    \vb{F}_{\mathrm{cf}}
+    =-m\vb{\omega}\times
+    (\vb{\omega}\times\vb{r}')
+    =m\omega^2r\vu{r}.
+\end{equation}
+
+Since the particle is at rest in the rotating frame,
+the Coriolis force vanishes:
+\begin{equation}
+    \vb{F}_{\mathrm{cor}}
+    =-2m\vb{\omega}\times\vb{v}'
+    =\vb{0}.
+\end{equation}
+
+Consequently, the effective force acting on the
+particle in the rotating reference frame is
+\begin{align}
+    \vb{F}_{\mathrm{eff}}
+    &=\vb{F}+\vb{F}_{\mathrm{cf}}\\
+    &=-m\omega^2r\vu{r}
+    +m\omega^2r\vu{r}\\
+    &=\vb{0},
+\end{align}
+which is consistent with the observed acceleration
+$\vb{a}'=\vb{0}$.
+
+Notice that the centrifugal force does not represent
+an additional physical interaction acting on the
+particle. Its introduction is necessary solely because
+we have chosen to describe the motion in a rotating
+reference frame.
+
+The same interpretation applies to the Coriolis force.
+When a particle moves relative to a rotating reference
+frame, an additional velocity-dependent correction term
+is required to account for the rotation of the frame.
+
+Thus, fictitious forces are reference-frame-dependent
+quantities introduced to express the equations of motion
+in a non-inertial reference frame in the familiar form
+of Newton's second law.
+
+
+
+\section{Centrifugal Force}
+The fictitious force arising from the rotation of a reference frame, given by
+\begin{equation}
+    \boxed{
+        \vb{F}_{\mathrm{cf}}
+        =-m\bm{\omega}\times
+        (\bm{\omega}\times\vb{r}),
+    }
+    \label{eq:centrifugal_force}
+\end{equation}
+is called the \textit{centrifugal force}. Here,
+$\bm{\omega}$ is the angular velocity of the rotating
+reference frame, and $\vb{r}$ is the position vector
+of the particle relative to the origin of this frame. To understand the direction and magnitude of the
+centrifugal force, let us decompose the position
+vector into two components:
+\begin{equation}
+    \vb{r}=\vb{r}_{\parallel}+\vb{r}_{\perp},
+\end{equation}
+where $\vb{r}_{\parallel}$ and $\vb{r}_{\perp}$
+are the components parallel and perpendicular to
+the axis of rotation, respectively. Since $\vb{r}_{\parallel}$ is parallel to
+$\bm{\omega}$, we have
+\begin{equation}
+    \bm{\omega}\times\vb{r}_{\parallel}=\vb{0}.
+\end{equation}
+
+Consequently,
+\begin{equation}
+    \bm{\omega}\times\vb{r}
+    =\bm{\omega}\times\vb{r}_{\perp}.
+\end{equation}
+
+The vector $\bm{\omega}\times\vb{r}$ is tangent to a circle centered on the axis of rotation and passing through the particle. Taking its cross product with $\bm{\omega}$ produces a vector pointing toward the axis of rotation. The negative sign in Eq.~\eqref{eq:centrifugal_force} reverses this direction. Therefore, the centrifugal force always points
+radially outward, away from the axis of rotation,
+as illustrated in Fig.~\ref{fig:centrifugal_force_general}.
+
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/rotating-reference-frame.png}
-    \caption{Position of a point $P$ relative to two coordinate frames with origins $O'$ and $O$. The vector $\vb{R}$ points from $O'$ to $O$, while $\vb{r}$ and $\vb{r}'$ point from $O$ and $O'$ to $P$, respectively. Vector addition gives $\vb{r}' = \vb{R} + \vb{r}$ for any relative orientation of the two frames.}
-    \label{fig:another-figure}
+    \includegraphics[width=0.75\textwidth]
+    {figures/centrifugal_force_general.png}
+    \caption{Geometrical representation of the
+    centrifugal force in three dimensions.
+    The vector $\vb{r}_{\perp}$ is the component
+    of the position vector perpendicular to the
+    rotation axis. The centrifugal force points
+    along $\vb{r}_{\perp}$, away from the axis
+    of rotation.}
+    \label{fig:centrifugal_force_general}
 \end{figure}
 
-\section{Rotating Coordinate Axes}
-
-We now allow the unprimed axes to rotate with angular velocity
-$\bm{\omega}$ relative to the inertial frame. Consider a point $P$
-fixed in the rotating frame. Its coordinates $x_1$, $x_2$, and $x_3$
-are constant. Its position vector relative to $O$, however, changes
-direction as seen from the inertial frame. To describe this change,
-we write
+Now, let us determine the magnitude of the centrifugal force. Since we know that $\bm{\omega}$ is perpendicular to $\bm{\omega}\times \vb{r}$. Therefore, we can write
 \[
-    \vb{r} = \sum_{i=1}^{3} x_i \hat{\vb{e}}_i,
-\]
-where $\hat{\vb{e}}_i$ is the unit vector along the rotating $x_i$ axis.
-Although the coordinates of $P$ are constant, the unit vectors rotate.
-
-During a time interval $\dd{t}$, the axes undergo an infinitesimal
-rotation $\dd{\bm{\theta}} = \bm{\omega}\,\dd{t}$. The same rotation
-rule that we used for the position vector applies to each unit vector:
-\[
-    \dd{\hat{\vb{e}}_i}
-    = \dd{\bm{\theta}} \times \hat{\vb{e}}_i.
-\]
-Dividing by $\dd{t}$ gives the rate of change of each rotating unit
-vector as seen from the inertial frame,
-\[
-    \left(\dv{\hat{\vb{e}}_i}{t}\right)_{\mathrm{in}}
-    = \bm{\omega} \times \hat{\vb{e}}_i.
+|\bm{\omega}\times(\bm{\omega}\times\vb{r})| = |\bm{\omega}|\,|\bm{\omega}\times\vb{r}|\sin 90^\circ = \omega|\bm{\omega}\times\vb{r}| = \omega \omega r \sin \alpha = \omega^2 r_{\perp}.
 \]
 
-Now suppose that $P$ also moves relative to the rotating axes.
-Both its coordinates and the unit vectors can then change with time.
-Applying the product rule gives
-\begin{align*}
-    \left(\dv{\vb{r}}{t}\right)_{\mathrm{in}}
-    &= \sum_{i=1}^{3} \dot{x}_i \hat{\vb{e}}_i
-     + \sum_{i=1}^{3} x_i
-       \left(\dv{\hat{\vb{e}}_i}{t}\right)_{\mathrm{in}} \\[2pt]
-    &= \left(\dv{\vb{r}}{t}\right)_{\mathrm{rot}}
-     + \bm{\omega} \times \vb{r}.
-\end{align*}
-The first term is the velocity measured by an observer in the rotating
-frame. The second is the contribution from the rotation of the axes.
-For a point fixed in that frame, only the second term remains.
-
-The same argument applies to any vector $\vb{A}$. We therefore obtain
-\[
+The magnitude of the centrifugal force is therefore
+\begin{equation}
     \boxed{
-    \left(\dv{\vb{A}}{t}\right)_{\mathrm{in}}
+        F_{\mathrm{cf}}=m\omega^2r \sin\alpha = m\omega^2r_{\perp},
+    }
+\end{equation}
+where $r_{\perp}=|\vb{r}_{\perp}|$ is the perpendicular distance of the particle from the axis of rotation. Note that the magnitude of the centrifugal force depends on the distance from the axis of rotation, rather than the distance from the origin of the rotating reference frame.
+
+
+\subsubsection*{Special Case: Position Vector Perpendicular
+to the Rotation Axis}
+
+When the position vector of the particle is
+perpendicular to the angular velocity vector,
+\[
+    \vb{\omega}\cdot\vb{r}=0,
+\]
+we have $\vb{r}_{\perp}=\vb{r}$. In this case, the vector triple product reduces to
+\begin{equation}
+    \vb{\omega}\times
+    (\vb{\omega}\times\vb{r})
+    =-\omega^2\vb{r}.
+\end{equation}
+
+Therefore, the centrifugal force takes the
+particularly simple form
+\begin{equation}
+    \boxed{
+        \vb{F}_{\mathrm{cf}}
+        =m\omega^2\vb{r}
+        =m\omega^2r\vu{r}.
+    }
+\end{equation}
+
+Its magnitude can also be obtained directly by
+considering the two successive cross products.
+Since $\vb{\omega}$ and $\vb{r}$ are perpendicular,
+\begin{equation}
+    |\vb{\omega}\times\vb{r}|=\omega r.
+\end{equation}
+
+Furthermore, $\vb{\omega}\times\vb{r}$ is itself
+perpendicular to $\vb{\omega}$. Consequently,
+\begin{align}
+    |\vb{\omega}\times
+    (\vb{\omega}\times\vb{r})|
+    &=\omega|\vb{\omega}\times\vb{r}|\\
+    &=\omega^2r.
+\end{align}
+
+Thus,
+\begin{equation}
+    F_{\mathrm{cf}}=m\omega^2r.
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]
+    {figures/centrifugal_force_perpendicular.png}
+    \caption{Centrifugal force in the plane
+    perpendicular to the axis of rotation.
+    The angular velocity vector points out of the
+    page. The vector $\vb{\omega}\times\vb{r}$
+    is tangential, whereas the centrifugal force
+    points radially outward.}
+    \label{fig:centrifugal_force_perpendicular}
+\end{figure}
+
+Several important properties of the centrifugal force
+follow directly from the above expressions:
+
+\begin{itemize}
+    \item It acts perpendicular to the axis of rotation,
+    pointing away from it.
+
+    \item Its magnitude is proportional to the mass
+    of the particle.
+
+    \item Its magnitude increases linearly with the
+    perpendicular distance from the axis of rotation.
+
+    \item Its magnitude is proportional to the square
+    of the angular speed.
+
+    \item It vanishes for particles located on the
+    axis of rotation.
+
+    \item It is independent of the velocity of the
+    particle relative to the rotating reference frame.
+\end{itemize}
+
+It is important to distinguish the centrifugal force
+from the centripetal force. The centripetal force
+refers to the inward component of the net physical
+force responsible for circular motion in an inertial
+reference frame. The centrifugal force, on the other
+hand, is a fictitious force introduced when describing
+motion in a rotating reference frame.
+
+\section{Coriolis Force}
+
+Let us study the Coriolis force with and exapmle. Consider a horizontal circular turntable of radius
+$R$ rotating counterclockwise with a constant angular
+velocity
+\[
+    \vb{\omega}=\omega\vu{z}.
+\]
+
+Let $(x,y)$ denote the Cartesian coordinates of an
+inertial reference frame, and let $(x',y')$ denote
+those of a rotating reference frame attached to the
+turntable. The origins of both reference frames
+coincide with the center of the turntable, and their
+coordinate axes coincide at $t=0$.
+
+Suppose that a small ball of mass $m$ is launched
+from the center of the turntable with an initial
+velocity
+\begin{equation}
+    \vb{v}'_0=v_0\vu{y}'.
+\end{equation}
+
+Assume that the surface is frictionless and that
+air resistance is negligible. The gravitational
+force and the normal force cancel each other.
+Consequently, no net physical force acts on the
+ball after it is released.
+
+\paragraph{Description in the inertial reference frame.}
+
+Since the net physical force acting on the ball
+is zero, Newton's second law gives
+\[
+    m\vb{a}=\vb{0}.
+\]
+
+The ball therefore moves with a constant velocity
+along a straight line. Since it is launched from
+the center of the turntable, its initial velocity
+is the same in both reference frames:
+\[
+    \vb{v}_0=\vb{v}'_0=v_0\vu{y}.
+\]
+
+Its position in the inertial reference frame is
+therefore given by
+\begin{equation}
+    \boxed{
+        \vb{r}(t)=v_0t\vu{y}.
+    }
+\end{equation}
+
+However, an observer rotating with the turntable
+sees a curved trajectory rather than a straight
+line.
+
+\paragraph{Description in the rotating reference frame.}
+
+Since the origin of the rotating reference frame
+is fixed and its angular velocity is constant,
+the translational fictitious force and the Euler
+force both vanish.
+
+Furthermore, since $\vb{F}=\vb{0}$, the equation
+of motion in the rotating reference frame reduces to
+\begin{equation}
+    m\vb{a}'
     =
-    \left(\dv{\vb{A}}{t}\right)_{\mathrm{rot}}
-    + \bm{\omega} \times \vb{A}.
-    }
-\]
-Returning to $\vb{r}' = \vb{R} + \vb{r}$, we can now include both
-the translation of $O$ and the rotation of the axes. Let
-$\vb{V}_O$ be the velocity of $O$ in the inertial frame and
-$\vb{v}_{\mathrm{rel}}$ the velocity of $P$ measured in the rotating
-frame. The velocity of $P$ in the inertial frame is then
-\[
+    -m\vb{\omega}\times
+    (\vb{\omega}\times\vb{r}')
+    -2m\vb{\omega}\times\vb{v}'.
+\end{equation}
+
+Dividing both sides by the mass of the ball,
+we obtain
+\begin{equation}
     \boxed{
-    \vb{v}' = \vb{V}_O + \bm{\omega} \times \vb{r}
-              + \vb{v}_{\mathrm{rel}}.
+        \vb{a}'
+        =
+        \underbrace{
+            -\vb{\omega}\times
+            (\vb{\omega}\times\vb{r}')
+        }_{\text{centrifugal acceleration}}
+        \underbrace{
+            -2\vb{\omega}\times\vb{v}'
+        }_{\text{Coriolis acceleration}}.
     }
+    \label{eq:turntable_acceleration}
+\end{equation}
+
+Although no net physical force acts on the ball,
+its acceleration measured in the rotating
+reference frame is generally nonzero.
+
+\paragraph{Initial deflection of the ball.}
+
+At the moment the ball is released, its position
+and velocity are
+\[
+    \vb{r}'(0)=\vb{0},
+    \qquad
+    \vb{v}'(0)=v_0\vu{y}'.
 \]
 
+Since the ball is initially located on the
+rotation axis, the centrifugal acceleration
+vanishes:
+\begin{equation}
+    \vb{a}_{\mathrm{cf}}(0)=\vb{0}.
+\end{equation}
 
+The Coriolis acceleration, however, is nonzero:
+\begin{align}
+    \vb{a}_{\mathrm{cor}}(0)
+    &=-2\vb{\omega}\times\vb{v}'(0)\\
+    &=-2\omega v_0\vu{z}\times\vu{y}'\\
+    &=2\omega v_0\vu{x}'.
+\end{align}
+
+Therefore,
+\begin{equation}
+    \boxed{
+        \vb{a}'(0)=2\omega v_0\vu{x}'.
+    }
+\end{equation}
+
+Although the ball is initially thrown along the
+positive $y'$-direction, its initial acceleration
+is directed along the positive $x'$-direction.
+Consequently, the ball begins to deviate from
+its initial direction of motion.
+
+This initial deflection is entirely due to the
+Coriolis force.
+
+As the ball moves away from the center of the
+turntable, the centrifugal acceleration becomes
+nonzero. Its subsequent motion is therefore
+determined by both fictitious forces.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/coriolis_acceleration_vectors.png}
+    \caption{Motion of a ball observed from a
+    counterclockwise rotating turntable.
+    (a) At the moment of release, the centrifugal
+    acceleration vanishes, while the Coriolis
+    acceleration is perpendicular to the initial
+    velocity.
+    (b) At a later instant, both centrifugal and
+    Coriolis accelerations contribute to the motion.
+    The centrifugal acceleration points radially
+    outward, while the Coriolis acceleration remains
+    perpendicular to the instantaneous velocity.}
+    \label{fig:coriolis_acceleration_vectors}
+\end{figure}
+
+\paragraph{Cartesian components of the acceleration.}
+
+Let the position and velocity vectors in the
+rotating reference frame be written as
+\begin{align}
+    \vb{r}'&=x'\vu{x}'+y'\vu{y}',\\
+    \vb{v}'&=v'_x\vu{x}'+v'_y\vu{y}'.
+\end{align}
+
+We first calculate the centrifugal contribution:
+\begin{align}
+    \vb{\omega}\times\vb{r}'
+    &=\omega\vu{z}\times
+    (x'\vu{x}'+y'\vu{y}')\\
+    &=\omega x'\vu{y}'
+    -\omega y'\vu{x}'.
+\end{align}
+
+Taking the second cross product gives
+\begin{align}
+    \vb{\omega}\times
+    (\vb{\omega}\times\vb{r}')
+    &=\omega\vu{z}\times
+    (\omega x'\vu{y}'-\omega y'\vu{x}')\\
+    &=-\omega^2x'\vu{x}'
+    -\omega^2y'\vu{y}'.
+\end{align}
+
+Hence, the centrifugal acceleration is
+\begin{equation}
+    \boxed{
+        \vb{a}_{\mathrm{cf}}
+        =\omega^2x'\vu{x}'
+        +\omega^2y'\vu{y}'.
+    }
+\end{equation}
+
+Similarly, the Coriolis contribution becomes
+\begin{align}
+    \vb{a}_{\mathrm{cor}}
+    &=-2\vb{\omega}\times\vb{v}'\\
+    &=-2\omega\vu{z}\times
+    (v'_x\vu{x}'+v'_y\vu{y}')\\
+    &=2\omega v'_y\vu{x}'
+    -2\omega v'_x\vu{y}'.
+\end{align}
+
+Therefore,
+\begin{equation}
+    \boxed{
+        \vb{a}_{\mathrm{cor}}
+        =2\omega v'_y\vu{x}'
+        -2\omega v'_x\vu{y}'.
+    }
+\end{equation}
+
+Adding the centrifugal and Coriolis contributions,
+we obtain the total acceleration measured in the
+rotating reference frame:
+\begin{equation}
+    \boxed{
+        \begin{aligned}
+            \vb{a}'={}&
+            (\omega^2x'+2\omega v'_y)\vu{x}'\\
+            &+(\omega^2y'-2\omega v'_x)\vu{y}'.
+        \end{aligned}
+    }
+    \label{eq:turntable_acceleration_components}
+\end{equation}
+
+Using $v'_x=\dot{x}'$ and $v'_y=\dot{y}'$, the
+equations of motion can be expressed as two coupled
+second-order differential equations:
+\begin{equation}
+    \boxed{
+        \begin{aligned}
+            \ddot{x}'&=\omega^2x'+2\omega\dot{y}',\\
+            \ddot{y}'&=\omega^2y'-2\omega\dot{x}'.
+        \end{aligned}
+    }
+    \label{eq:turntable_equations_of_motion}
+\end{equation}
+
+These equations must be solved subject to the
+initial conditions
+\begin{align}
+    x'(0)&=0, & y'(0)&=0,\\
+    \dot{x}'(0)&=0, & \dot{y}'(0)&=v_0.
+\end{align}
+
+\paragraph{Numerical calculation of the trajectory.}
+
+The trajectory of the ball can be obtained by
+numerically integrating its equations of motion.
+
+The velocity and position at time $t$ are related
+to the acceleration through
+\begin{align}
+    \vb{v}'(t)
+    &=\vb{v}'_0+\int_0^t\vb{a}'(s)\,ds,\\
+    \vb{r}'(t)
+    &=\vb{r}'_0+\int_0^t\vb{v}'(s)\,ds.
+\end{align}
+
+For example, consider the following parameters:
+\begin{equation}
+    R=1\,\mathrm{m},
+    \qquad
+    \omega=1\,\mathrm{rad/s},
+    \qquad
+    v_0=1\,\mathrm{m/s}.
+\end{equation}
+
+The motion of the ball is shown in
+Fig.~\ref{fig:coriolis_trajectory_comparison}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]
+    {figures/coriolis_trajectory_comparison.png}
+    \caption{Comparison of the trajectory of a ball
+    in an inertial reference frame and in a reference
+    frame rotating with the turntable.
+    (a) In the inertial frame, the ball moves along
+    a straight line with constant velocity.
+    (b) In the rotating frame, the ball follows a
+    curved trajectory. The marked points correspond
+    to identical instants of time in both reference
+    frames.}
+    \label{fig:coriolis_trajectory_comparison}
+\end{figure}
+
+\paragraph{Analytical calculation of the trajectory.}
+
+Although the equations of motion can be integrated
+numerically, the trajectory in this particular
+example can also be obtained analytically by
+transforming the position vector from the inertial
+reference frame to the rotating reference frame.
+
+At time $t$, the rotating coordinate axes have
+rotated through an angle
+\[
+    \theta=\omega t.
+\]
+
+The coordinates of the ball in the two reference
+frames are therefore related by
+\begin{equation}
+    \begin{pmatrix}
+        x'\\y'
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        \cos(\omega t)&\sin(\omega t)\\
+        -\sin(\omega t)&\cos(\omega t)
+    \end{pmatrix}
+    \begin{pmatrix}
+        x\\y
+    \end{pmatrix}.
+\end{equation}
+
+Since the motion in the inertial reference frame
+is given by
+\[
+    x(t)=0,
+    \qquad
+    y(t)=v_0t,
+\]
+we immediately obtain
+\begin{equation}
+    \boxed{
+        \begin{aligned}
+            x'(t)&=v_0t\sin(\omega t),\\
+            y'(t)&=v_0t\cos(\omega t).
+        \end{aligned}
+    }
+    \label{eq:turntable_analytical_trajectory}
+\end{equation}
+
+These expressions describe the curved trajectory
+of the ball as observed from the rotating turntable.
+
+The distance of the ball from the center is
+\begin{align}
+    r'(t)
+    &=\sqrt{x'(t)^2+y'(t)^2}\\
+    &=v_0t.
+\end{align}
+
+Therefore, the ball reaches the edge of the
+turntable at
+\begin{equation}
+    \boxed{
+        t_{\mathrm{edge}}=\frac{R}{v_0}.
+    }
+\end{equation}
+
+For the numerical parameters considered above,
+this occurs at $t_{\mathrm{edge}}=1\,\mathrm{s}$.
+
+\paragraph{Physical interpretation.}
+
+This example illustrates how the same physical
+motion can appear very different when observed
+from different reference frames.
+
+In the inertial reference frame, the ball moves
+along a straight line because no net physical
+force acts on it. In the rotating reference frame,
+however, the ball follows a curved trajectory,
+which is described by introducing the centrifugal
+and Coriolis forces.
+
+An important property of the Coriolis force is
+that it is always perpendicular to the velocity
+measured in the rotating reference frame:
+\begin{align}
+    \vb{F}_{\mathrm{cor}}\cdot\vb{v}'
+    &=-2m(\vb{\omega}\times\vb{v}')
+    \cdot\vb{v}'\\
+    &=0.
+\end{align}
+
+Consequently, the Coriolis force does no work
+on the particle:
+\begin{equation}
+    \boxed{
+        \dv{W_{\mathrm{cor}}}{t}=0.
+    }
+\end{equation}
+
+It changes the direction of the velocity without
+directly changing its magnitude. Any change in
+the speed of the ball in this rotating reference
+frame is due to the centrifugal contribution.
+
+\section{Motion Relative to the Earth}
+
+In many practical problems, it is convenient to describe
+the motion of a particle with respect to a reference
+frame attached to the surface of the Earth. However,
+since the Earth rotates about its own axis, such a
+reference frame is non-inertial.
+
+In the following analysis, we neglect the tidal effects
+of the Sun and the Moon and approximate a nonrotating
+Earth-centered reference frame as inertial. We also
+assume that the angular velocity of the Earth is constant.
+
+Consider a rotating reference frame whose origin $O$
+is located at a fixed point on the surface of the Earth.
+Let $\vb{R}$ denote the position vector of this origin
+relative to the center of the Earth, and let $\vb{r}'$
+denote the position vector of a particle relative to
+the origin of the rotating frame.
+
+The position vector of the particle relative to the
+center of the Earth is therefore
+\begin{equation}
+    \vb{s}=\vb{R}+\vb{r}'.
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]
+    {figures/earth_rotating_reference_frame.png}
+    \caption{A reference frame attached to the surface
+    of the Earth. The position vector $\vb{R}$ specifies
+    the origin $O$ of the rotating frame relative to
+    the center of the Earth, while $\vb{r}'$ specifies
+    the position of the particle relative to $O$.}
+    \label{fig:earth_rotating_reference_frame}
+\end{figure}
+
+The angular velocity of the Earth has a magnitude of
+approximately
+\begin{equation}
+    \omega=\frac{2\pi}{T_{\mathrm{sid}}}
+    \approx 7.29\times 10^{-5}\,\mathrm{rad/s},
+\end{equation}
+where $T_{\mathrm{sid}}$ is the sidereal rotation
+period of the Earth.
+
+Since the angular velocity of the Earth changes
+negligibly over the time scales relevant to most
+mechanical problems, we may assume that
+\begin{equation}
+    \dot{\vb{\omega}}\approx\vb{0}.
+\end{equation}
+
+Consequently, the Euler force can be neglected.
+
+
+\subsubsection{Equation of Motion in the Earth-Fixed Frame}
+
+Let $\vb{S}$ denote the sum of all physical forces
+acting on a particle of mass $m$, excluding the
+gravitational force exerted by the Earth. These forces
+may include friction, tension, normal forces, and
+electromagnetic forces.
+
+The total physical force acting on the particle is
+then
+\begin{equation}
+    \vb{F}=\vb{S}+m\vb{g}_0,
+\end{equation}
+where $\vb{g}_0$ denotes the gravitational field
+generated by the Earth.
+
+Approximating the Earth as a spherically symmetric
+mass distribution, its gravitational field outside
+the Earth is given by
+\begin{equation}
+    \vb{g}_0
+    =-\frac{GM_E}{|\vb{R}+\vb{r}'|^3}
+    (\vb{R}+\vb{r}'),
+\end{equation}
+where $M_E$ is the mass of the Earth.
+
+For motion sufficiently close to the origin of the
+Earth-fixed frame, such that $r'\ll R$, we may use
+the approximation
+\begin{equation}
+    \vb{g}_0\approx
+    -\frac{GM_E}{R^2}\vu{R}.
+\end{equation}
+
+Recall that the equation of motion in a translating
+and rotating reference frame is given by
+\begin{align}
+    m\vb{a}'
+    &=\vb{F}
+    -m\ddot{\vb{R}}
+    -m\dot{\vb{\omega}}\times\vb{r}'
+    \notag\\
+    &\quad
+    -m\vb{\omega}\times
+    (\vb{\omega}\times\vb{r}')
+    -2m\vb{\omega}\times\vb{v}',
+\end{align}
+where $\vb{v}'$ and $\vb{a}'$ denote the velocity
+and acceleration of the particle measured in the
+rotating reference frame.
+
+Substituting the physical forces and neglecting the
+Euler force, we obtain
+\begin{align}
+    m\vb{a}'
+    &=\vb{S}+m\vb{g}_0
+    -m\ddot{\vb{R}}
+    \notag\\
+    &\quad
+    -m\vb{\omega}\times
+    (\vb{\omega}\times\vb{r}')
+    -2m\vb{\omega}\times\vb{v}'.
+    \label{eq:earth_rotating_frame_motion}
+\end{align}
+
+To simplify this equation, we first need to determine
+the acceleration $\ddot{\vb{R}}$ of the origin of
+the rotating reference frame.
+
+
+\paragraph{Acceleration of the origin of the rotating frame.}
+
+Recall that the time derivatives of an arbitrary
+vector $\vb{q}$ in an inertial and a rotating reference
+frame are related by
+\begin{equation}
+    \left(\dv{\vb{q}}{t}\right)_{\mathrm{in}}
+    =
+    \left(\dv{\vb{q}}{t}\right)_{\mathrm{rot}}
+    +\vb{\omega}\times\vb{q}.
+\end{equation}
+
+Since the origin $O$ is fixed relative to the surface
+of the Earth, the position vector $\vb{R}$ is constant
+when observed from the rotating reference frame:
+\begin{equation}
+    \left(\dv{\vb{R}}{t}\right)_{\mathrm{rot}}
+    =\vb{0}.
+\end{equation}
+
+Therefore, the velocity of the origin measured in
+the inertial reference frame is
+\begin{align}
+    \dot{\vb{R}}
+    &=
+    \underbrace{
+    \left(\dv{\vb{R}}{t}\right)_{\mathrm{rot}}
+    }_{\vb{0}}
+    +\vb{\omega}\times\vb{R}\\
+    &=\vb{\omega}\times\vb{R}.
+\end{align}
+
+Applying the same transformation rule to the velocity
+vector, we obtain
+\begin{equation}
+    \ddot{\vb{R}}
+    =
+    \left(\dv{\dot{\vb{R}}}{t}\right)_{\mathrm{rot}}
+    +\vb{\omega}\times\dot{\vb{R}}.
+\end{equation}
+
+Since both $\vb{\omega}$ and $\vb{R}$ are constant
+in the rotating reference frame, the vector
+$\dot{\vb{R}}=\vb{\omega}\times\vb{R}$ is also
+constant in that frame. Hence,
+\begin{equation}
+    \left(\dv{\dot{\vb{R}}}{t}\right)_{\mathrm{rot}}
+    =\vb{0}.
+\end{equation}
+
+It follows that
+\begin{equation}
+    \boxed{
+        \ddot{\vb{R}}
+        =\vb{\omega}\times
+        (\vb{\omega}\times\vb{R}).
+    }
+\end{equation}
+
+Substituting this expression into
+Eq.~\eqref{eq:earth_rotating_frame_motion}, we find
+\begin{align}
+    m\vb{a}'
+    &=\vb{S}+m\vb{g}_0
+    -m\vb{\omega}\times
+    (\vb{\omega}\times\vb{R})
+    \notag\\
+    &\quad
+    -m\vb{\omega}\times
+    (\vb{\omega}\times\vb{r}')
+    -2m\vb{\omega}\times\vb{v}'.
+\end{align}
+
+Combining the two terms involving the double cross
+product, we obtain
+\begin{equation}
+    \boxed{
+    m\vb{a}'
+    =\vb{S}+m\vb{g}_0
+    -m\vb{\omega}\times
+    \left[\vb{\omega}\times
+    (\vb{R}+\vb{r}')\right]
+    -2m\vb{\omega}\times\vb{v}'.
+    }
+    \label{eq:earth_motion_full}
+\end{equation}
+
+Notice that the translational fictitious force arising
+from the acceleration of the origin and the centrifugal
+force associated with $\vb{r}'$ combine to give the
+centrifugal force associated with the position of
+the particle relative to the center of the Earth.
+
+
+\subsection{Effective Gravitational Acceleration}
+
+The gravitational force and the centrifugal force
+in Eq.~\eqref{eq:earth_motion_full} can be combined
+into a single term by introducing the effective
+gravitational acceleration:
+\begin{equation}
+    \boxed{
+        \vb{g}
+        =\vb{g}_0
+        -\vb{\omega}\times
+        \left[\vb{\omega}\times
+        (\vb{R}+\vb{r}')\right].
+    }
+    \label{eq:effective_gravity_earth}
+\end{equation}
+
+Here, $\vb{g}_0$ represents the true gravitational
+field generated by the Earth, while $\vb{g}$ includes
+the centrifugal contribution arising from the rotation
+of the Earth.
+
+Using this definition, the equation of motion in the
+Earth-fixed reference frame takes the form
+\begin{equation}
+    \boxed{
+        m\vb{a}'
+        =\vb{S}+m\vb{g}
+        -2m\vb{\omega}\times\vb{v}'.
+    }
+    \label{eq:earth_motion_effective_gravity}
+\end{equation}
+
+Thus, once the centrifugal contribution has been
+incorporated into the effective gravitational field,
+the remaining rotational fictitious force is the
+Coriolis force.
+
+For motion within a sufficiently small region near
+the origin of the rotating frame, we have
+\[
+    |\vb{r}'|\ll|\vb{R}|.
+\]
+
+Consequently, the effective gravitational acceleration
+can be approximated by
+\begin{equation}
+    \boxed{
+        \vb{g}\approx\vb{g}_0
+        -\vb{\omega}\times
+        (\vb{\omega}\times\vb{R}).
+    }
+    \label{eq:effective_gravity_local}
+\end{equation}
+
+This is the gravitational acceleration that is
+measured by a stationary observer on the surface
+of the Earth, for example, using a simple pendulum.
+
+
+\subsubsection{Dependence of the Effective Gravity on Latitude}
+
+The centrifugal acceleration is given by
+\begin{equation}
+    \vb{a}_{\mathrm{cf}}
+    =-\vb{\omega}\times
+    (\vb{\omega}\times\vb{R}).
+\end{equation}
+
+As discussed previously, this vector points away
+from the axis of rotation and has magnitude
+\begin{equation}
+    a_{\mathrm{cf}}=\omega^2R_{\perp},
+\end{equation}
+where $R_{\perp}$ is the perpendicular distance
+from the rotation axis.
+
+Let $\lambda$ denote the geocentric latitude of
+a point on the surface of the Earth. Approximating
+the Earth as a sphere of radius $R_E$, we have
+\begin{equation}
+    R_{\perp}=R_E\cos\lambda.
+\end{equation}
+
+Therefore,
+\begin{equation}
+    \boxed{
+        a_{\mathrm{cf}}
+        =\omega^2R_E\cos\lambda.
+    }
+\end{equation}
+
+The centrifugal acceleration depends on latitude
+and is greatest at the equator and zero at the poles.
+
+\paragraph{At the equator.}
+
+At the equator, $\lambda=0$, so that
+\begin{equation}
+    a_{\mathrm{cf}}=\omega^2R_E.
+\end{equation}
+
+The centrifugal acceleration is directed radially
+outward, opposite to the gravitational field
+$\vb{g}_0$. Hence,
+\begin{equation}
+    \boxed{
+        g_{\mathrm{eq}}=g_0-\omega^2R_E.
+    }
+\end{equation}
+
+Using
+\[
+    R_E\approx6.37\times10^6\,\mathrm{m},
+    \qquad
+    \omega\approx7.29\times10^{-5}\,\mathrm{rad/s},
+\]
+we obtain
+\begin{equation}
+    \omega^2R_E\approx0.034\,\mathrm{m/s^2}.
+\end{equation}
+
+Thus, the rotation of the Earth reduces the effective
+gravitational acceleration at the equator by
+approximately $0.034\,\mathrm{m/s^2}$.
+
+\paragraph{At the poles.}
+
+At the poles, $\lambda=\pm90^\circ$. Since these
+points lie on the rotation axis,
+\begin{equation}
+    R_{\perp}=0.
+\end{equation}
+
+The centrifugal acceleration therefore vanishes,
+and we obtain
+\begin{equation}
+    \boxed{g_{\mathrm{p}}=g_0.}
+\end{equation}
+
+Within the spherical Earth approximation, the
+difference between the effective gravitational
+accelerations at the poles and at the equator is
+therefore
+\begin{equation}
+    g_{\mathrm{p}}-g_{\mathrm{eq}}
+    =\omega^2R_E
+    \approx0.034\,\mathrm{m/s^2}.
+\end{equation}
+
+
+\subsubsection{Oblateness of the Earth}
+
+The centrifugal force also plays an important role
+in determining the shape of the Earth.
+
+Although the Earth is predominantly composed of
+solid material, its interior can deform over
+sufficiently long geological time scales. Consequently,
+its equilibrium shape is influenced by its rotation.
+
+Since the centrifugal acceleration increases with
+the perpendicular distance from the rotation axis,
+the Earth develops an equatorial bulge and becomes
+slightly flattened at the poles.
+
+The resulting shape is approximately an oblate
+spheroid, whose equatorial radius $R_{\mathrm{eq}}$
+is greater than its polar radius $R_{\mathrm{p}}$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]
+    {figures/earth_centrifugal_oblateness.png}
+    \caption{The centrifugal acceleration points away
+    from the rotation axis and increases with the
+    perpendicular distance from it. The rotation of
+    the Earth contributes to its equatorial bulge.
+    The oblateness is exaggerated for clarity.}
+    \label{fig:earth_centrifugal_oblateness}
+\end{figure}
+
+The equatorial and polar radii of the Earth are
+approximately
+\begin{align}
+    R_{\mathrm{eq}}&\approx6378.1\,\mathrm{km},\\
+    R_{\mathrm{p}}&\approx6356.8\,\mathrm{km}.
+\end{align}
+
+Their difference is therefore approximately
+\begin{equation}
+    R_{\mathrm{eq}}-R_{\mathrm{p}}
+    \approx21.4\,\mathrm{km}.
+\end{equation}
+
+The oblateness of the Earth also affects its true
+gravitational field. Consequently, the variation
+of the effective gravitational acceleration with
+latitude is due to both the centrifugal contribution
+and the nonspherical mass distribution of the Earth.
+
+Typical values of the effective gravitational
+acceleration at sea level are
+\begin{align}
+    g_{\mathrm{eq}}&\approx9.780\,\mathrm{m/s^2},\\
+    g_{\mathrm{p}}&\approx9.832\,\mathrm{m/s^2}.
+\end{align}
+
+The difference is therefore
+\begin{equation}
+    \boxed{
+        g_{\mathrm{p}}-g_{\mathrm{eq}}
+        \approx0.052\,\mathrm{m/s^2}.
+    }
+\end{equation}
+
+Notice that this difference is larger than the value
+predicted by considering only the centrifugal
+contribution for a spherical Earth.
+
+
+\subsubsection{Direction of the Effective Gravitational Field}
+
+Another consequence of the rotation of the Earth
+is that the effective gravitational field does not,
+in general, point directly toward the center of
+the Earth.
+
+Within the spherical Earth approximation, the true
+gravitational field is directed toward the center:
+\begin{equation}
+    \vb{g}_0=-g_0\vu{R}.
+\end{equation}
+
+The centrifugal acceleration, on the other hand,
+points away from the rotation axis:
+\begin{equation}
+    \vb{a}_{\mathrm{cf}}
+    =-\vb{\omega}\times
+    (\vb{\omega}\times\vb{R}).
+\end{equation}
+
+The effective gravitational field is the vector sum
+of these two contributions:
+\begin{equation}
+    \boxed{
+        \vb{g}=\vb{g}_0+\vb{a}_{\mathrm{cf}}.
+    }
+\end{equation}
+
+Except at the equator and the poles, these two vectors
+are not collinear. Consequently, the direction of
+the effective gravitational field differs slightly
+from the radial direction.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.80\textwidth]
+    {figures/earth_effective_gravity_direction.png}
+    \caption{The effective gravitational field
+    $\vb{g}$ is the vector sum of the true gravitational
+    field $\vb{g}_0$ and the centrifugal acceleration.
+    At intermediate latitudes, the resulting vector
+    does not point directly toward the center of the
+    Earth. The centrifugal contribution is exaggerated
+    for clarity.}
+    \label{fig:earth_effective_gravity_direction}
+\end{figure}
+
+Consider, for example, a plumb bob suspended from
+a fixed point on the surface of the Earth. Since the
+plumb bob is at rest relative to the rotating
+reference frame, its velocity is zero:
+\begin{equation}
+    \vb{v}'=\vb{0}.
+\end{equation}
+
+Therefore, no Coriolis force acts on it. Its
+equilibrium condition is given by
+\begin{equation}
+    \vb{T}+m\vb{g}=\vb{0},
+\end{equation}
+where $\vb{T}$ denotes the tension in the string.
+
+Consequently, the string aligns with the direction
+of the effective gravitational field rather than
+with the direction toward the center of the Earth.
+
+The direction indicated by a plumb line defines
+the local vertical direction. Thus, the local
+vertical and the geocentric radial direction do
+not, in general, coincide.
+
+Throughout this analysis, we have neglected local
+variations in the gravitational field caused by
+altitude, geological structures, and nonuniformities
+in the mass distribution of the Earth.
 
 \end{document}

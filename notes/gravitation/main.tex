@@ -5,6 +5,8 @@
 \usepackage{amsmath}
 \usepackage{mathtools}
 \usepackage{graphicx}
+\usepackage{physics}
+\usepackage{bm}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.75em}
@@ -17,6 +19,323 @@
 \begin{document}
 \maketitle
 
+
+In 1687, Isaac Newton published the law of universal gravitation. According to this law, every particle of matter attracts every other particle with a force whose magnitude is directly proportional to the product of their masses and inversely proportional to the square of the distance between them. Consider two point particles of masses $M$ and $m$. Let $\vb{r}$ denote the position vector of the particle of mass $m$ relative to the particle of mass $M$. The gravitational force exerted by $M$ on $m$ is given by
+\begin{equation}
+    \vb{F}=-G\frac{Mm}{r^2}\vu{r},
+    \label{eq:newton_gravitational_law}
+\end{equation}
+where $r=|\vb{r}|$, $\vu{r}=\vb{r}/r$, and $G$ is the universal gravitational constant. The negative sign indicates that the gravitational force is attractive, pointing in the direction opposite to $\vb{r}$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/gravitational_force.png}
+    \caption{Gravitational force exerted by a point particle of mass
+    $M$ on a point particle of mass $m$. The force points toward the
+    source of the gravitational interaction.}
+    \label{fig:gravitational_force}
+\end{figure}
+
+The universal gravitational constant has the approximate value
+\[
+    G\approx 6.674\times10^{-11}\,\mathrm{N\,m^2/kg^2}.
+\]
+In 1798, Henry Cavendish performed a torsion-balance experiment to
+measure the mean density of the Earth. His measurements also made
+it possible to determine the value of the gravitational constant $G$.
+
+\section{The Principle of Superposition}
+
+Suppose that a particle of mass $m$ interacts gravitationally with
+$N$ point particles of masses $M_1,M_2,\ldots,M_N$. The total
+force acting on the particle is the vector sum of the individual
+forces:
+\begin{equation}
+    \boxed{\vb{F}_{\mathrm{tot}}=\sum_{i=1}^{N}\vb{F}_i.}
+\end{equation}
+This is known as the \textit{principle of superposition}. Each
+individual gravitational interaction contributes independently to
+the total gravitational force.
+
+Let $\vb{r}$ denote the position vector of the particle of mass $m$
+and let $\vb{r}_i$ denote the position vector of the $i$th source
+particle. The relative position vector from the $i$th source
+particle to the particle of mass $m$ is $\vb{r}-\vb{r}_i$.
+Using Newton's law of universal gravitation, we obtain
+\begin{equation}
+    \boxed{
+        \vb{F}_{\mathrm{tot}}(\vb{r})
+        =-Gm\sum_{i=1}^{N}M_i
+        \frac{\vb{r}-\vb{r}_i}{|\vb{r}-\vb{r}_i|^3}.
+    }
+    \label{eq:gravitational_superposition}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{figures/gravitational_superposition.png}
+    \caption{Gravitational forces exerted by three point particles on
+    a particle of mass $m$. The total gravitational force is obtained
+    by vectorially adding the individual forces.}
+    \label{fig:gravitational_superposition}
+\end{figure}
+
+The principle of superposition allows us to extend Newton's law of
+universal gravitation from point particles to extended bodies by
+treating them as collections of infinitesimal mass elements.
+
+\subsection{Gravitational Force Due to a Continuous Mass Distribution}
+
+Consider an extended body occupying a volume $V$, with a mass
+density $\rho(\vb{r}')$. Here, $\vb{r}'$ denotes the position vector
+of an infinitesimal volume element $dV'$ within the body. The mass
+contained in this volume element is
+\begin{equation}
+    dm'=\rho(\vb{r}')\,dV'.
+\end{equation}
+Let a point particle of mass $m$ be located at position $\vb{r}$.
+The relative position vector from the infinitesimal mass element
+to the particle is given by
+\begin{equation}
+    \vb{s}=\vb{r}-\vb{r}'.
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/continuous_mass_distribution.png}
+    \caption{Gravitational interaction between an infinitesimal mass
+    element $dm'=\rho(\vb{r}')\,dV'$ of an extended body and a point
+    particle of mass $m$.}
+    \label{fig:continuous_mass_distribution}
+\end{figure}
+
+According to Newton's gravitational law, the infinitesimal force
+exerted by the mass element $dm'$ on the particle of mass $m$ is
+\begin{equation}
+    d\vb{F}=-G\frac{m\,dm'}{s^2}\vu{s},
+\end{equation}
+where $s=|\vb{s}|$ and $\vu{s}=\vb{s}/s$. Substituting the
+expression for the infinitesimal mass element gives
+\begin{equation}
+    d\vb{F}=-Gm\frac{\rho(\vb{r}')}{s^2}\vu{s}\,dV'.
+\end{equation}
+According to the principle of superposition, the total gravitational
+force is obtained by integrating these infinitesimal contributions
+over the entire volume of the body:
+\begin{equation}
+    \boxed{
+        \vb{F}=-Gm\int_V\frac{\rho(\vb{r}')}{s^2}\vu{s}\,dV'.
+    }
+\end{equation}
+Since
+\begin{equation*}
+    \frac{\vu{s}}{s^2}
+    =\frac{\vb{r}-\vb{r}'}{|\vb{r}-\vb{r}'|^3},
+\end{equation*}
+the gravitational force at position $\vb{r}$ can be expressed more
+explicitly as
+\begin{equation}
+    \boxed{
+        \vb{F}(\vb{r})=-Gm\int_V\rho(\vb{r}')
+        \frac{\vb{r}-\vb{r}'}{|\vb{r}-\vb{r}'|^3}\,dV'.
+    }
+    \label{eq:continuous_gravitational_force}
+\end{equation}
+This expression describes the gravitational force exerted by a
+continuous mass distribution on a point particle.
+
+\section{The Gravitational Field}
+
+Rather than describing the gravitational interaction in terms of the
+force acting on a particular particle, it is often more convenient
+to introduce the concept of a \textit{gravitational field}.
+
+The gravitational field at a point in space is defined as the
+gravitational force per unit mass acting on a test particle placed
+at that point:
+\begin{equation}
+    \boxed{\vb{g}(\vb{r})=\frac{\vb{F}(\vb{r})}{m}.}
+    \label{eq:gravitational_field_definition}
+\end{equation}
+Consequently, the gravitational force acting on a particle of mass
+$m$ at position $\vb{r}$ is given by
+\begin{equation}
+    \boxed{\vb{F}(\vb{r})=m\vb{g}(\vb{r}).}
+\end{equation}
+
+The gravitational field is a vector field that assigns a vector
+$\vb{g}(\vb{r})$ to every point in space where the field is defined.
+Its value is determined by the source mass distribution and is
+independent of the mass of the test particle.
+
+The SI unit of the gravitational field is
+\begin{equation*}
+    [\vb{g}]=\frac{\mathrm{N}}{\mathrm{kg}}
+    =\frac{\mathrm{m}}{\mathrm{s}^2}.
+\end{equation*}
+Thus, the gravitational field has the dimensions of acceleration.
+Indeed, if gravity is the only force acting on a particle,
+Newton's second law gives
+\begin{equation*}
+    m\vb{a}=m\vb{g},
+\end{equation*}
+and hence
+\begin{equation}
+    \boxed{\vb{a}=\vb{g}.}
+\end{equation}
+Therefore, in an inertial frame, the gravitational field at a given
+position is equal to the acceleration that a freely falling particle
+would experience at that position.
+
+\subsection{Gravitational Field of a Point Particle}
+
+Consider a point particle of mass $M$ located at the origin of a
+coordinate system. According to Newton's law, the gravitational
+force acting on a test particle of mass $m$ at position $\vb{r}$ is
+\begin{equation*}
+    \vb{F}(\vb{r})=-G\frac{Mm}{r^2}\vu{r}.
+\end{equation*}
+Dividing by the mass of the test particle, we obtain the gravitational
+field generated by the source particle:
+\begin{equation}
+    \boxed{\vb{g}(\vb{r})=-G\frac{M}{r^2}\vu{r}.}
+    \label{eq:point_mass_gravitational_field}
+\end{equation}
+The gravitational field of a point particle is spherically symmetric.
+Its magnitude,
+\begin{equation}
+    g(r)=\frac{GM}{r^2},
+\end{equation}
+depends only on the radial distance from the source particle, while
+its direction is always toward the source.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.52\textwidth]{figures/point_mass_gravitational_field.png}
+    \caption{Two-dimensional representation of the gravitational
+    vector field generated by a point particle of mass $M$. The
+    field vectors point radially inward, and their magnitudes
+    decrease with increasing distance from the source.}
+    \label{fig:point_mass_gravitational_field}
+\end{figure}
+
+\subsection{Gravitational Field of a Continuous Mass Distribution}
+
+The principle of superposition also applies to gravitational fields.
+For a collection of $N$ point particles, the total gravitational
+field is given by
+\begin{equation}
+    \vb{g}(\vb{r})=\sum_{i=1}^{N}\vb{g}_i(\vb{r}).
+\end{equation}
+For a continuous mass distribution, the summation is replaced by an
+integral. Dividing Eq.~\eqref{eq:continuous_gravitational_force}
+by the mass of the test particle, we obtain
+\begin{equation}
+    \boxed{
+        \vb{g}(\vb{r})=-G\int_V\rho(\vb{r}')
+        \frac{\vb{r}-\vb{r}'}{|\vb{r}-\vb{r}'|^3}\,dV'.
+    }
+    \label{eq:continuous_gravitational_field}
+\end{equation}
+Equivalently, using the relative position vector
+$\vb{s}=\vb{r}-\vb{r}'$, we may write
+\begin{equation}
+    \vb{g}(\vb{r})=-G\int_V
+    \frac{\rho(\vb{r}')}{s^2}\vu{s}\,dV'.
+\end{equation}
+Once the gravitational field generated by a mass distribution is
+known, the gravitational force acting on a particle placed at any
+position can be obtained directly from $\vb{F}=m\vb{g}$.
+
+\subsection{Gravitational Acceleration Near the Surface of the Earth}
+
+Approximating the Earth as a spherically symmetric mass distribution,
+its gravitational field outside the Earth is identical to that of a
+point particle of the same mass located at its center.
+Therefore, the magnitude of the gravitational field at an altitude
+$h$ above the surface of the Earth is given by
+\begin{equation}
+    g(h)=\frac{GM_E}{(R_E+h)^2},
+\end{equation}
+where $M_E$ and $R_E$ denote the mass and radius of the Earth,
+respectively.
+
+Near the surface of the Earth, where $h\ll R_E$, the variation of the
+gravitational field with altitude can be neglected. Consequently,
+\begin{equation}
+    g(h)\approx\frac{GM_E}{R_E^2}.
+\end{equation}
+Neglecting the rotation of the Earth and local variations in its mass
+distribution, the gravitational acceleration near its surface is
+approximately
+\begin{equation}
+    \boxed{g\approx9.81\,\mathrm{m/s^2}.}
+\end{equation}
+Over sufficiently small spatial regions, the gravitational field
+near the surface of the Earth can therefore be treated as a uniform
+vector field. Choosing the positive $z$-direction to point vertically
+upward, we may write
+\begin{equation}
+    \vb{g}=-g\vu{z}.
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.93\textwidth]{figures/earth_gravitational_field.png}
+    \caption{The gravitational field of the Earth is approximately
+    radial on large spatial scales. Within a sufficiently small
+    region near its surface, however, the field can be approximated
+    as uniform.}
+    \label{fig:earth_gravitational_field}
+\end{figure}
+
+\subsection{Measurement of Gravitational Acceleration Using a Simple Pendulum}
+
+One of the simplest methods for determining the local gravitational
+acceleration is to measure the period of oscillation of a simple
+pendulum. Consider a pendulum consisting of a point particle of
+mass $m$ suspended from a fixed point by a massless, inextensible
+string of length $\ell$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.40\textwidth]{figures/pendulum_gravitational_acceleration.png}
+    \caption{A simple pendulum of length $\ell$, displaced by an angle
+    $\theta$ from its vertical equilibrium position.}
+    \label{fig:pendulum_gravitational_acceleration}
+\end{figure}
+
+The equation of motion of the pendulum is
+\begin{equation}
+    \ddot{\theta}+\frac{g}{\ell}\sin\theta=0.
+\end{equation}
+For sufficiently small angular displacements, we may use the
+approximation $\sin\theta\approx\theta$. The equation of motion
+then reduces to
+\begin{equation}
+    \ddot{\theta}+\frac{g}{\ell}\theta=0,
+\end{equation}
+which is the equation of a simple harmonic oscillator with angular
+frequency
+\begin{equation}
+    \omega=\sqrt{\frac{g}{\ell}}.
+\end{equation}
+Since the period of oscillation is related to the angular frequency
+by $T=2\pi/\omega$, we obtain
+\begin{equation}
+    \boxed{T=2\pi\sqrt{\frac{\ell}{g}}.}
+\end{equation}
+Solving for the gravitational acceleration gives
+\begin{equation}
+    \boxed{g=\frac{4\pi^2\ell}{T^2}.}
+\end{equation}
+Therefore, by measuring the length of the pendulum and its period of
+oscillation, one can experimentally determine the local gravitational
+acceleration. The validity of this expression requires sufficiently
+small oscillation amplitudes and negligible damping. In a laboratory
+fixed to the rotating Earth, the measured value corresponds to the
+local effective gravitational acceleration, including the centrifugal
+contribution.
 
 
 
