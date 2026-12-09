@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Foucault pendulum · Prague</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#202e30;font:16px/1.5 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:28px 4vw}header{border-top:3px solid #263d40;padding:18px 0}small,.label{font:600 11px/1.5 monospace;letter-spacing:.12em;text-transform:uppercase;color:#506569}h1{font:normal clamp(38px,6vw,68px)/1.08 Georgia,serif;letter-spacing:-.05em;margin:8px 0}header p{margin:0;color:#516061}.panel{display:grid;grid-template-columns: minmax(0,1.8fr) minmax(230px,1fr);background:#fffdf6;border:1px solid #c9cfc5}.plate{background:#152c32;color:#e3e9da;padding:15px;min-width:0}.plate .label{color:#c3d6c9}.plate header{border:0;display:flex;justify-content:space-between;padding:0 4px}canvas{width:100%;display:block;aspect-ratio:1}.legend{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;font-size:12px}.ink{color:#edb877}.guide{color:#93c7c3}aside{padding:24px;display:flex;flex-direction:column;gap:18px}h2{font:normal 26px Georgia;margin:0}output{display:block;font:normal 28px/1.35 monospace;font-variant-numeric:tabular-nums}button,select{font:inherit;padding:8px 12px;border:1px solid #aeb9ad;background:#faf9f2;color:#233c3f;border-radius:4px;cursor:pointer}select{width:100%;margin-top:5px}.actions{display:flex;gap:8px}.actions button{flex:1}#play{background:#21474a;color:white}hr{width:100%;border:0;border-top:1px solid #ced2c9;margin:0}.tools{display:grid;gap:8px}.metrics{display:flex;gap:25px;flex-wrap:wrap;margin:18px 0}.metrics b{display:block;font:normal 24px Georgia}details{border-top:1px solid #aeb9ad;padding:12px 0}summary{cursor:pointer;font-weight:600}details p{max-width:76ch}button:focus-visible,select:focus-visible{outline:3px solid #c27e2d}@media(max-width:680px){.panel{grid-template-columns:1fr}aside{gap:12px;padding:18px}main{padding:15px}.metrics{gap:15px}.plate{padding:10px}}
+main{max-width:1450px}.panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(225px,.58fr)}.space{border-left:1px solid #476066;background:#193238}.space select{width:auto;margin:0 0 0 6px;padding:3px 6px;font-size:12px}.space .legend{align-items:center}.space .note{font-size:12px;color:#c3d6c9;text-align:center;margin:8px 0}
+@media(max-width:950px){.panel{grid-template-columns:repeat(2,minmax(0,1fr))}aside{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}aside hr{display:none}aside h2{grid-column:1/-1}}
+@media(max-width:680px){.panel{grid-template-columns:1fr}.space{border-left:0;border-top:1px solid #476066}aside{display:flex;align-items:stretch}}
+</style>
+<main><header><small>Rotating frames &nbsp;/&nbsp; Prague · 50.08° N</small><h1>Foucault pendulum</h1><p>Watch the tip draw its path on a floor fixed to the rotating Earth.</p></header>
+<section class="panel"><div class="plate"><header><span class="label">Floor projection</span><span class="label">View from above</span></header><canvas id="floor" width="800" height="800" aria-label="Animated compass plot of the pendulum’s horizontal position, with north up and east right"></canvas><div class="legend"><span class="ink">━ Tip trace</span><span class="guide">┄ Swing axis</span><span>● Pendulum tip</span></div></div>
+<div class="plate space"><header><span class="label">Pendulum in 3D</span><span class="label">Oblique view</span></header><canvas id="scene" width="800" height="800" aria-label="Oblique three-dimensional view of the suspension, moving bob and its floor trace"></canvas><div class="legend"><label>View from <select id="camera"><option value="35">Southeast</option><option value="-45">Southwest</option><option value="135">Northeast</option></select></label></div><p class="note">Vertical distances compressed to show the swing.</p></div>
+<aside><h2>Experiment controls</h2><div><span class="label">Simulated time · h:m:s</span><output id="clock" aria-live="off"></output></div><div><span class="label">Clockwise precession</span><output id="angle" aria-live="off"></output></div><hr><label for="speed">Playback speed<select id="speed"><option value="1">1× · real time</option><option value="10">10×</option><option value="60">60× · 1 minute per second</option><option value="600">600× · 10 minutes per second</option><option value="3600">3600× · 1 hour per second</option></select></label><div class="actions"><button id="play">Pause</button><button id="restart">Restart</button></div><hr><div class="tools"><label><input id="axis" type="checkbox" checked> Show swing axis</label><button id="clear">Clear floor trace</button></div></aside></section>
+<div class="metrics"><div><small>Suspension length</small><b>25 m</b></div><div><small>Swing period</small><b id="period"></b></div><div><small>Precession rate</small><b id="rate"></b></div><div><small>Full 360° turn</small><b id="day"></b></div></div>
+<details open><summary>Reading the trace</summary><p>The bob starts at rest 1.5 m north of the center. At 1×, follow one complete swing. Switch to 600× to watch successive swings lay down a widening fan. At high speeds the bob can appear to jump between frames, but the trace includes the intervening swings.</p><p>The dashed diameter follows the slowly turning swing axis. After 180° it lies along its original line again. The angle readout counts the total clockwise rotation since release.</p></details>
+<details><summary>Equations and assumptions</summary><p>With eastward displacement <i>x</i>, northward displacement <i>y</i>, and latitude λ, the linearized horizontal equations are ẍ = −(g/L)x + 2fẏ and ÿ = −(g/L)y − 2fẋ, where f = Ω sin λ. The simulation evaluates their analytic solution with zero initial velocity. The floor trace is the vertical projection of the bob.</p><p>The model uses g = 9.81 m/s² and a sidereal day of 86,164.1 seconds. It assumes small swings, an ideal frictionless suspension and constant amplitude. The swing angle at release is about 3.4°. Switching tabs pauses the simulation until you return.</p></details></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const tau=2*Math.PI,f=tau/86164.1*Math.sin(50.08*Math.PI/180),w=Math.sqrt(9.81/25+f*f),T=tau/w;
+const canvas=el('floor'),ctx=canvas.getContext('2d'),layer=document.createElement('canvas');
+layer.width=layer.height=800;const pen=layer.getContext('2d'),c=400,r=304;
+let t=0,last=null,running=true,speed=1;
+function point(s){const a=f*s,b=w*s,q=Math.cos(b),v=f/w*Math.sin(b);
+return [c+r*(q*Math.sin(a)-v*Math.cos(a)),c-r*(q*Math.cos(a)+v*Math.sin(a))]}
+function trace(start,end){const n=Math.ceil((end-start)/(T/28));if(!n)return;
+pen.beginPath();pen.moveTo(...point(start));for(let i=1;i<=n;i++)pen.lineTo(...point(start+(end-start)*i/n));pen.strokeStyle='#e7ae6d';pen.lineWidth=1;pen.stroke()}
+function line(x,y,u,v){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()}
+const space=el('scene').getContext('2d');
+function drawScene(px,py){
+  const yaw=Number(el('camera').value)*Math.PI/180;
+  const sin=Math.sin(yaw),cos=Math.cos(yaw);
+  // Orthographic camera. Distances in meters; only the vertical scale is compressed.
+  function project(east,north,height=0){
+    return [400+161*(east*cos+north*sin),608+62*(east*sin-north*cos)-20*height];
+  }
+  function segment(a,b,color,width=1){
+    space.beginPath();space.moveTo(...a);space.lineTo(...b);
+    space.strokeStyle=color;space.lineWidth=width;space.stroke();
+  }
+  function disk(pos,radius,fill){
+    space.beginPath();space.arc(...pos,radius,0,tau);space.fillStyle=fill;space.fill();
+  }
+  space.clearRect(0,0,800,800);
+  const center=project(0,0);
+  for(const radius of [1.75,1.5,1,.5]){
+    space.beginPath();space.ellipse(...center,161*radius,62*radius,0,0,tau);
+    if(radius===1.75){space.fillStyle='#213e42';space.fill()}
+    space.strokeStyle='#4c6a6d';space.lineWidth=1.5;space.stroke();
+  }
+  segment(project(-1.75,0),project(1.75,0),'#4c6a6d');
+  segment(project(0,-1.75),project(0,1.75),'#4c6a6d');
+  space.font='18px monospace';space.textAlign='center';space.textBaseline='middle';space.fillStyle='#d5dfd1';
+  for(const [label,x,y] of [['N',0,2],['S',0,-2],['W',-2,0],['E',2,0]])space.fillText(label,...project(x,y));
+  // Map the existing north-up trace texture directly onto the 3D floor.
+  const k=1.5/r;
+  space.save();space.translate(...center);space.transform(161*cos*k,62*sin*k,-161*sin*k,62*cos*k,0,0);
+  space.drawImage(layer,-c,-c);space.restore();
+  if(el('axis').checked){
+    const east=1.5*Math.sin(t*f),north=1.5*Math.cos(t*f);
+    space.setLineDash([6,7]);segment(project(-east,-north),project(east,north),'#a1dad3',2);space.setLineDash([]);
+  }
+  const east=(px-c)*k,north=(c-py)*k;
+  const length=25,pivotHeight=25.8;
+  const height=pivotHeight-Math.sqrt(length**2-east**2-north**2);
+  const foot=project(east,north),bob=project(east,north,height),pivot=project(0,0,pivotHeight);
+  disk(foot,5,'#efb77d');segment(foot,bob,'#dfa86c',2);
+  segment([pivot[0]-56,pivot[1]-5],[pivot[0]+56,pivot[1]-5],'#809396',6);
+  segment(pivot,bob,'#d7e4dc',2.4);disk(pivot,6,'#a8bdb8');
+  const ball=space.createRadialGradient(bob[0]-4,bob[1]-5,1,...bob,13);
+  ball.addColorStop(0,'#fff6d8');ball.addColorStop(.4,'#e1ba7b');ball.addColorStop(1,'#875d35');disk(bob,13,ball);
+}
+el('camera').onchange=draw;
+function draw(){ctx.clearRect(0,0,800,800);ctx.strokeStyle='#426069';ctx.lineWidth=1;for(let i=1;i<=3;i++){ctx.beginPath();ctx.arc(c,c,r*i/3,0,tau);ctx.stroke()}
+for(let i=0;i<72;i++){const a=i*tau/72,l=i%6===0?13:5;line(c+(r+8)*Math.sin(a),c-(r+8)*Math.cos(a),c+(r+8+l)*Math.sin(a),c-(r+8+l)*Math.cos(a))}
+line(c-r,c,c+r,c);line(c,c-r,c,c+r);ctx.font='20px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#d5dfd1';[['N',c,47],['E',753,c],['S',c,753],['W',47,c]].forEach(([s,x,y])=>ctx.fillText(s,x,y));
+ctx.font='15px monospace';ctx.fillText('0.5 m',c+r/3,c+19);ctx.drawImage(layer,0,0);
+if(el('axis').checked){const a=t*f,x=(r+5)*Math.sin(a),y=(r+5)*Math.cos(a);ctx.strokeStyle='#a1dad3';ctx.lineWidth=2;ctx.setLineDash([6,7]);line(c-x,c+y,c+x,c-y);ctx.setLineDash([])}
+const [x,y]=point(t);drawScene(x,y);ctx.beginPath();ctx.arc(x,y,7.5,0,tau);ctx.fillStyle='#fff5dc';ctx.fill();ctx.strokeStyle='#182a30';ctx.lineWidth=2;ctx.stroke();
+const secs=Math.floor(t);el('clock').value=[Math.floor(secs/3600),Math.floor(secs/60)%60,secs%60].map(v=>String(v).padStart(2,'0')).join(':');el('angle').value=(t*f*180/Math.PI).toFixed(2)+'°'}
+function advance(now){if(last!==null&&running&&!document.hidden){const end=t+Math.max(0,now-last)*speed/1000;trace(t,end);t=end}last=now}
+function frame(now){advance(now);draw();requestAnimationFrame(frame)}
+el('speed').onchange=()=>{advance(performance.now());speed=Number(el('speed').value)};
+el('play').onclick=()=>{advance(performance.now());running=!running;el('play').textContent=running?'Pause':'Resume';draw()};
+el('restart').onclick=()=>{t=0;last=performance.now();pen.clearRect(0,0,800,800);draw()};
+el('clear').onclick=()=>{advance(performance.now());pen.clearRect(0,0,800,800);draw()};
+el('axis').onchange=draw;document.addEventListener('visibilitychange',()=>last=null);
+el('period').textContent=T.toFixed(2)+' s';el('rate').textContent=(f*3600*180/Math.PI).toFixed(2)+'°/h';el('day').textContent=(tau/f/3600).toFixed(2)+' h';draw();requestAnimationFrame(frame);
+</script></html>

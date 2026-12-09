@@ -11,13 +11,70 @@
 \usepackage{tabularx}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{caption}
 \pgfplotsset{compat=1.18}
 
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+\definecolor{optionalcolor}{HTML}{60758A}
+
+\newcounter{optionalreading}
+
+\NewDocumentEnvironment{optionalreading}{m}
+{
+    \stepcounter{optionalreading}
+    \edef\optionalid{optional-end-\arabic{optionalreading}}
+
+    \begin{tcolorbox}[
+        enhanced,
+        breakable,
+        frame hidden,
+        interior hidden,
+        borderline west={1pt}{0pt}{optionalcolor},
+        sharp corners,
+        boxrule=0pt,
+        boxsep=0pt,
+        left=12pt,
+        right=0pt,
+        top=5pt,
+        bottom=5pt,
+        before skip=12pt,
+        after skip=12pt
+    ]
+
+    \noindent
+    {\footnotesize\sffamily\bfseries
+        \color{optionalcolor} OPTIONAL READING}
+    \hfill
+    \hyperlink{\optionalid}{
+        \footnotesize\sffamily
+        \textcolor{optionalcolor}{
+            Skip to main text $\downarrow$
+        }
+    }
+
+    \par\smallskip
+    \noindent{\large\bfseries #1}
+    \par\medskip
+}
+{
+    \par\medskip
+    \noindent\hfill
+    \hypertarget{\optionalid}{
+        \footnotesize\sffamily
+        \textcolor{optionalcolor}{
+            End of optional reading
+            \enspace\rule{0.7ex}{0.7ex}
+        }
+    }
+
+    \end{tcolorbox}
+}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.75em}
-
 
 \title{Chapter 7: Motion in a Non-Inertial Reference Frame}
 \author{İskender Yalçınkaya, PhD}
@@ -299,7 +356,7 @@ The right-hand rule can now be applied directly. Whenever the force is nonzero, 
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.65\textwidth]
+    \includegraphics[width=0.55\textwidth]
     {figures/centrifugal_force_perpendicular.png}
     \caption{Centrifugal force in the plane
     perpendicular to the axis of rotation.
@@ -377,7 +434,7 @@ electromagnetic forces.
 
 \begin{figure}[h!]
     \centering
-    \includegraphics[width=0.59\linewidth]{figures/earth_rotating_reference_frame.png}
+    \includegraphics[width=0.49\linewidth]{figures/earth_rotating_reference_frame.png}
     \caption{The primed frame has its origin $O'$ a Earth's center and is treated as inertial. The unprimed frame is fixed to Earth, with its origin $O$ on the surface. The two sets of axes are parallel at the instant shown. The vector $\vb{R}$ points from $O'$ to $O$, and $\vb{r}$ points from $O$ to the particle $P$. The particle's position relative to Earth's center is therefore $\vb{r}'=\vb{R}+\vb{r}$.}
     \label{fig:earth_rotating_reference_frame}
 \end{figure}
@@ -475,11 +532,10 @@ Note that if we consider the motion near the surface of the Earth, we have $|\vb
     -2m\bm{\omega}\times\vb{v}_\text{r}.
 \end{equation}
 
-\subsection{Oblateness of the Earth}
+\section{Oblateness of the Earth}
 
-The centrifugal force also plays an important role in determining the shape of the Earth. Although the Earth is predominantly composed of solid material, its interior can deform over sufficiently long geological time scales. Consequently, its equilibrium shape is influenced by its rotation. Since the centrifugal acceleration increases with the perpendicular distance from the rotation axis, the Earth develops an equatorial bulge and becomes slightly flattened at the poles. The resulting shape is approximately an oblate spheroid, whose equatorial radius $R_{\mathrm{eq}}$ is greater than its polar radius $R_{\mathrm{p}}$.
-
-\begin{figure}[htbp]
+The centrifugal force also plays an important role in determining the shape of the Earth. Although the Earth is predominantly composed of solid material, its interior can deform over sufficiently long geological time scales. Consequently, its equilibrium shape is influenced by its rotation. Since the centrifugal acceleration increases with the perpendicular distance from the rotation axis, the Earth develops an equatorial bulge and becomes slightly flattened at the poles as shown in Figure~\ref{fig:earth_centrifugal_oblateness}. The resulting shape is approximately an oblate spheroid, whose equatorial radius $R_{\mathrm{eq}}$ is greater than its polar radius $R_{\mathrm{p}}$.
+\begin{figure}[h!]
     \centering
     \includegraphics[width=0.75\textwidth]
     {figures/earth_centrifugal_oblateness.png}
@@ -488,55 +544,45 @@ The centrifugal force also plays an important role in determining the shape of t
     perpendicular distance from it because according to $-\bm{\omega}\times(\bm{\omega}\times\vb{R})$. The rotation of the Earth contributes to its equatorial bulge. The oblateness is exaggerated for clarity.}
     \label{fig:earth_centrifugal_oblateness}
 \end{figure}
+The equatorial and polar radii of the Earth and their difference are approximately
+\[
+\left.
+\begin{aligned}
+    R_{\mathrm{eq}} &\approx 6378.1\,\mathrm{km} \\
+    R_{\mathrm{p}}  &\approx 6356.8\,\mathrm{km}
+\end{aligned}
+\right\}
+\quad R_{\mathrm{eq}} - R_{\mathrm{p}} \approx 21.4\,\mathrm{km}.
+\]
 
-The equatorial and polar radii of the Earth are
-approximately
-\begin{align}
-    R_{\mathrm{eq}}&\approx6378.1\,\mathrm{km},\\
-    R_{\mathrm{p}}&\approx6356.8\,\mathrm{km}.
-\end{align}
-
-Their difference is therefore approximately
+The oblateness of the Earth also affects its true gravitational field. Consequently, the variation of the effective gravitational acceleration with latitude is due to both the centrifugal contribution and the nonspherical mass distribution of the Earth. Typical values of the effective gravitational acceleration at sea level and their difference are
 \begin{equation}
-    R_{\mathrm{eq}}-R_{\mathrm{p}}
-    \approx21.4\,\mathrm{km}.
+    \left.
+    \begin{aligned}
+        g_{\mathrm{eq}} &\approx 9.780\,\mathrm{m/s^2} \\
+        g_{\mathrm{p}}  &\approx 9.832\,\mathrm{m/s^2}
+    \end{aligned}
+    \right\}
+    \quad g_{\mathrm{p}} - g_{\mathrm{eq}} \approx 0.052\,\mathrm{m/s^2}.
 \end{equation}
 
-The oblateness of the Earth also affects its true
-gravitational field. Consequently, the variation
-of the effective gravitational acceleration with
-latitude is due to both the centrifugal contribution
-and the nonspherical mass distribution of the Earth.
 
-Typical values of the effective gravitational
-acceleration at sea level are
-\begin{align}
-    g_{\mathrm{eq}}&\approx9.780\,\mathrm{m/s^2},\\
-    g_{\mathrm{p}}&\approx9.832\,\mathrm{m/s^2}.
-\end{align}
-
-The difference is therefore
-\begin{equation}
-        g_{\mathrm{p}}-g_{\mathrm{eq}}
-        \approx0.052\,\mathrm{m/s^2}.
-\end{equation}
-
-\subsection{Direction of the Effective Gravitational Field}
+\section{Direction of the Effective Gravitational Field}
 
 Another consequence of the rotation of the Earth is that the effective gravitational field does not, in general, point directly toward the center of the Earth. Within the spherical Earth approximation, the true gravitational field is directed toward the center:
-\begin{equation}
+\[
     \vb{g}_0=-g_0\vu{R}.
-\end{equation}
+\]
 The centrifugal acceleration, on the other hand, points away from the rotation axis:
-\begin{equation}
+\[
     \vb{a}_{\mathrm{cf}}
     =-\bm{\omega}\times
     (\bm{\omega}\times\vb{R}).
-\end{equation}
+\]
 The effective gravitational field is the vector sum of these two contributions:
-\begin{equation}
+\[
         \vb{g}=\vb{g}_0+\vb{a}_{\mathrm{cf}}.
-\end{equation}
+\]
 
 \begin{figure}[htbp]
     \centering
@@ -552,22 +598,16 @@ The effective gravitational field is the vector sum of these two contributions:
     \label{fig:earth_effective_gravity_direction}
 \end{figure}
 
-Except at the equator and the poles, these two vectors are not collinear. Consequently, the direction of the effective gravitational field differs slightly from the radial direction. Consider, for example, a plumb bob suspended from a fixed point on the surface of the Earth. Since the plumb bob is at rest relative to the rotating reference frame, its velocity is zero:
-\begin{equation}
-    \vb{v}'=\vb{0}.
-\end{equation}
-Therefore, no Coriolis force acts on it. Its
+Except at the equator and the poles, these two vectors are not collinear. Consequently, the direction of the effective gravitational field differs slightly from the radial direction. Consider, for example, a plumb bob suspended from a fixed point on the surface of the Earth. Since the plumb bob is at rest relative to the rotating reference frame, its velocity is zero: $\vb{v}'=\vb{0}$. Therefore, no Coriolis force acts on it. Its
 equilibrium condition is given by
-\begin{equation}
+\[
     \vb{T}+m\vb{g}=\vb{0},
-\end{equation}
-where $\vb{T}$ denotes the tension in the string. Consequently, the string aligns with the direction of the effective gravitational field rather than with the direction toward the center of the Earth. The direction indicated by a plumb line defines the local vertical direction. Thus, the local vertical and the geocentric radial direction do not, in general, coincide.
-
-Throughout this analysis, we have neglected local variations in the gravitational field caused by altitude, geological structures, and nonuniformities in the mass distribution of the Earth.
+\]
+where $\vb{T}$ denotes the tension in the string. Consequently, the string aligns with the direction of the effective gravitational field rather than with the direction toward the center of the Earth. The direction indicated by a plumb line defines the local vertical direction. Thus, the local vertical and the geocentric radial direction do not, in general, coincide. Throughout this analysis, we have neglected local variations in the gravitational field caused by altitude, geological structures, and nonuniformities in the mass distribution of the Earth.
 
 
 
-\subsection{Effects of the Coriolis Force on the surface of the Earth}
+\section{Coriolis Force on the surface of the Earth}
 
 The Coriolis force plays an important role in the motion of bodies relative to the surface of the Earth, particularly when the motion takes place over large distances or long periods of time. Recall that the Coriolis force acting on a particle of mass $m$ moving with velocity $\vb{v}_\text{r}$ relative to the Earth is given by
 \begin{equation}
@@ -581,67 +621,118 @@ three mutually perpendicular unit vectors $\vu{e}_x$, $\vu{e}_y$, and $\vu{e}_z$
 vertical direction coincides with the radial direction
 from the center of the Earth.
 
-
-Let $\lambda$ denote the latitude of the point under
-consideration, with $\lambda>0$ in the Northern
-Hemisphere and $\lambda<0$ in the Southern Hemisphere as shown in Fig.~\ref{fig:earth_local_coordinates}. The Earth's angular velocity vector can be decomposed into components along the local vertical and horizontal directions:
+Let $\lambda$ denote the latitude of the point under consideration, with $\lambda>0$ in the Northern Hemisphere and $\lambda<0$ in the Southern Hemisphere, as shown in Fig.~\ref{fig:earth_local_coordinates}. In the local frame, $\vu{x}$ points south, $\vu{y}$ points east, and $\vu{z}$ points vertically upward. Earth's angular velocity lies in the plane spanned by $\vu{x}$ and $\vu{z}$, so its eastward component is zero. Its decomposition into local components is therefore
 \begin{equation}
-    \bm{\omega} = - \omega\cos\lambda\,\vu{e}_x + \omega\sin\lambda\,\vu{e}_z,
+    \bm{\omega}
+    = -\omega\cos\lambda\,\vu{x}
+      +\omega\sin\lambda\,\vu{z}.
+    \label{eq:earth_angular_velocity_local_components}
 \end{equation}
- where the $\vu{e}_y$ component is zero since $\bm \omega \perp \vu{e}_y$. 
-\begin{figure}[htbp]
+
+
+\begin{optionalreading}{Finite and Infinitesimal Rotations}
+Now, let us take a short break before we proceed, and think of what it means to resolve a single angular velocity along two axes. Consider a point on a rotating body, with position vector $\vb{r}$ relative to a fixed point on the rotation axis. Its instantaneous
+velocity is
+\[
+    \vb{v}
+    = \bm{\omega}\times\vb{r}
+    = (\omega_x\vu{x})\times\vb{r}
+      +(\omega_z\vu{z})\times\vb{r}.
+\]
+The two terms are simultaneous contributions to the velocity of the same point. Their sum is exact, and since vector addition is commutative, we may add them in either order. Does the same reasoning apply when we perform two successive rotations? Suppose we rotate a book through an angle $\theta_x$ about the $x$-axis and then through an angle $\theta_z$ about the $z$-axis, keeping both axes fixed in the room. If the combined rotation could be represented simply by the vector sum $\theta_x\vu{x}+\theta_z\vu{z}$, reversing the order would necessarily give the same final orientation. We can test this prediction by taking $\theta_x=\theta_z=90^\circ$.
+
+\begin{center}
+    \includegraphics[width=0.95\linewidth]{figures/book_rotations_xz.pdf}
+    \captionof{figure}{Two successive $90^\circ$ rotations of a book about fixed
+    axes through its center. Both rotations follow the right-hand rule.
+    The teal arrow is the outward normal to the front cover and initially
+    points along $+\vu{y}$. In the top row, the rotation about $x$ takes
+    the normal to $+\vu{z}$, where it stays during the rotation about $z$.
+    In the bottom row, the rotation about $z$ takes the normal to
+    $-\vu{x}$, where it stays during the rotation about $x$.}
+    \label{fig:book_rotations_xz}
+\end{center}
+
+Figure~\ref{fig:book_rotations_xz} shows that the two final
+orientations are different. The first rotation changes the orientation
+on which the second rotation acts. In general, finite rotations about
+different axes do not commute.
+
+What changes when the rotation angles are small? During a short time
+interval $\Delta t$, the angular velocity components give small angles
+$\Delta\theta_x=\omega_x\Delta t$ and
+$\Delta\theta_z=\omega_z\Delta t$ to first order. If we perform these
+two small rotations successively, the leading difference between the
+two orders is proportional to $\Delta\theta_x\Delta\theta_z$ and is
+therefore of order $(\Delta t)^2$. To first order in $\Delta t$, the
+two orders give the same change in orientation, represented by the
+rotation vector
+\begin{equation}
+    \Delta\bm{\theta}
+    = \Delta\theta_x\,\vu{x}+\Delta\theta_z\,\vu{z}
+    = \bm{\omega}\,\Delta t
+    \qquad \text{(to first order).}
+\end{equation}
+Thus, the decomposition of $\bm{\omega}$ in
+Eq.~\eqref{eq:earth_angular_velocity_local_components} is exact.
+It is the description of two \emph{successive rotations} by a vector
+sum that requires the infinitesimal limit.
+\end{optionalreading}
+
+\begin{figure}[h!]
     \centering
-    \begin{minipage}[c]{0.49\textwidth}
+    \begin{minipage}[c]{0.43\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{figures/local_earth_coordinate_geometry.png}
+        \includegraphics[width=\linewidth]{figures/earth_local_coordinate_frame.pdf}
     \end{minipage}
     \hfill
-    \begin{minipage}[c]{0.48\textwidth}
+    \begin{minipage}[c]{0.45\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{figures/earth_local_coordinate_frame.png}
+        \includegraphics[width=\linewidth]{figures/local_earth_coordinate_geometry.pdf}
     \end{minipage}
-    \caption{Geometry of the rotating Earth and the local coordinate
-    system attached to a point on its surface.}
+    \caption{(a) Local coordinate frame at latitude $\lambda$ on a spherical Earth. The shaded $xy$-plane is tangent to the surface, with $\vu{x}$ pointing south and $\vu{y}$ east. The local vertical $\vu{z}$ points radially outward. The teal arrow shows a horizontal velocity $\vb{v}_{\mathrm{r}}=v_x\vu{x}+v_y\vu{y}$ relative to Earth. (b) At northern latitude $\lambda$, Earth's angular velocity $\bm{\omega}$ makes an angle $90^\circ-\lambda$ with the local vertical $\vu{z}$. Its vertical component is therefore $\omega_z=\omega\cos(90^\circ-\lambda)=\omega\sin\lambda$. The horizontal projection points north, opposite to $\vu{x}$, so $\omega_x=-\omega\cos\lambda$.}
     \label{fig:earth_local_coordinates}
 \end{figure}
 
-In the Northern hemisphere, the angular velocity vector $\bm{\omega}$ has a positive component $+\omega_z$ along the local vertical direction, while in the Southern hemisphere, it has a negative component $-\omega_z$. If the particle is projected in a horizontal direction (in local coordinates it is the surface of the Earth) with a velocity $\vb{v}_\text{r}$, and the motion stays in the horizontal plane, then the Coriolis force $-2m\bm{\omega}\times\vb{v}_\text{r}$ will have a component in that plane of $2m\omega_z v_r$ directed to the right of the motion in the Northern hemisphere (see Fig.~\ref{fig:coriolis_earth_local_components}) and to the left of the motion in the Southern hemisphere. 
+In the Northern hemisphere, the angular velocity vector $\bm{\omega}$ has a positive component $+\omega_z$ along the local vertical direction, while in the Southern hemisphere, it has a negative component $-\omega_z$. If the particle is projected in a horizontal direction (in local coordinates it is the surface of the Earth) with a velocity $\vb{v}_\text{r}$, and the motion stays in the horizontal plane, then the Coriolis force $-2m\bm{\omega}\times\vb{v}_\text{r}$ will have a component in that plane of $2m\omega_z v_r$ directed to the right of the motion in the Northern hemisphere (see Fig.~\ref{fig:horizontal_coriolis_deflection}) and to the left of the motion in the Southern hemisphere. 
 
-\begin{figure}[htbp]
+\begin{figure}[h!]
     \centering
-    \includegraphics[width=0.5\textwidth]
-    {figures/coriolis-deflection.png}
-    \caption{Deflection of a particle moving in a horizontal plane on the surface of the Earth due to the Coriolis force in the Northern Hemisphere.}
-    \label{fig:coriolis_earth_local_components}
+    \includegraphics[width=0.62\linewidth]{figures/horizontal_coriolis_deflection_labeled.pdf}
+    \caption{Horizontal Coriolis deflection in the Northern Hemisphere.
+    The shaded plane is the local horizontal plane, and $\hat{z}$ points
+    vertically upward. The teal arrow shows the initial velocity
+    $\vb{v}_{\mathrm{r}}$. Since $\omega_z=\omega\sin\lambda>0$, the
+    horizontal Coriolis force
+    $\vb{F}_{\mathrm{cor},h}=-2m\omega_z\,\hat{z}\times\vb{v}_{\mathrm{r}}$
+    points to the particle's right as viewed from above. The curved path
+    shows the resulting deflection when this is the only horizontal force.}
+    \label{fig:horizontal_coriolis_deflection}
 \end{figure}
 
 
 If the particle is constrained to move in a horizontal plane, its velocity relative to the rotating reference frame can be expressed as
-\begin{equation}
+\[
     \vb{v}_{\mathrm{r}}
-    =v_x\vu{e}_x+v_y\vu{e}_y.
-\end{equation}
+    =v_x\vu{x}+v_y\vu{y}.
+\]
 The Coriolis force then becomes
-\begin{align}
+\begin{align*}
     \vb{F}_{\mathrm{cor}}
     &= -2m\bm{\omega}\times\vb{v}_{\mathrm{r}} \nonumber\\
-    &= -2m\left(-\omega\cos\lambda\,\vu{e}_x
-    +\omega\sin\lambda\,\vu{e}_z\right)
-    \times\left(v_x\vu{e}_x+v_y\vu{e}_y\right) \nonumber\\
-    &= 2m\omega v_y\sin\lambda\,\vu{e}_x
-    -2m\omega v_x\sin\lambda\,\vu{e}_y
-    +2m\omega v_y\cos\lambda\,\vu{e}_z.
-\end{align}
+    &= -2m\left(-\omega\cos\lambda\,\vu{x}
+    +\omega\sin\lambda\,\vu{z}\right)
+    \times\left(v_x\vu{x}+v_y\vu{y}\right) \nonumber\\
+    &= 2m\omega v_y\sin\lambda\,\vu{x}
+    -2m\omega v_x\sin\lambda\,\vu{y}
+    +2m\omega v_y\cos\lambda\,\vu{z}.
+\end{align*}
 
-Notice that even though the particle moves in a horizontal plane, the Coriolis force generally has a nonzero vertical component. Since the particle is constrained to remain in the horizontal plane, this component is compensated by an adjustment of the constraint force. For example, if the particle moves on a horizontal surface, the vertical component of the Coriolis force changes the normal force exerted by the surface.
-
-Therefore, the component of the Coriolis force responsible for the horizontal deflection of the particle is
+Notice that even though the particle moves in a horizontal plane, the Coriolis force generally has a nonzero vertical component. Since the particle is constrained to remain in the horizontal plane, this component is compensated by an adjustment of the constraint force. For example, if the particle moves on a horizontal surface, the vertical component of the Coriolis force changes the normal force exerted by the surface. Therefore, the component of the Coriolis force responsible for the horizontal deflection of the particle is
 \begin{equation}
-    \boxed{
         \vb{F}_{\mathrm{cor}}^{\mathrm{hor}}
         =2m\omega\sin\lambda
-        \left(v_y\vu{e}_x-v_x\vu{e}_y\right).
-    }
+        \left(v_y\vu{x}-v_x\vu{y}\right).
     \label{eq:horizontal_coriolis_force}
 \end{equation}
 Its magnitude is given by
@@ -676,27 +767,17 @@ Thus, the horizontal Coriolis force is always perpendicular to the direction of 
 Here, the terms right and left refer to the directions as seen by an observer looking along the particle's instantaneous direction of motion. The deflection becomes stronger as the particle's relative speed increases or as the particle moves farther from the equator.
 
 
-
-\subsection{Coriolis Force and Atmospheric Circulation}
+\section{Coriolis Force and Atmospheric Circulation}
 
 One of the most noticeable large-scale effects of the Coriolis force is its influence on atmospheric motion. Differences in atmospheric pressure give rise to a pressure-gradient force, which accelerates air from regions of higher pressure toward regions of lower pressure. However, since this motion takes place in a rotating reference frame attached to the Earth, moving air masses also experience the Coriolis force.
 
-Consider a low-pressure region in the Northern Hemisphere. As air begins to move toward the low-pressure center, the Coriolis force tends to deflect its motion toward the right. This deflection favors counterclockwise circulation around the low-pressure center.
+Consider a low-pressure region in the Northern Hemisphere. As air begins to move toward the low-pressure center, the Coriolis force tends to deflect its motion toward the right. This deflection favors counterclockwise circulation around the low-pressure center. In the Southern Hemisphere, the direction of the Coriolis force is reversed. Consequently, air masses moving toward a low-pressure region are deflected toward the left, favoring clockwise circulation.
 
-In the Southern Hemisphere, the direction of the
-Coriolis force is reversed. Consequently, air masses
-moving toward a low-pressure region are deflected
-toward the left, favoring clockwise circulation.
-
-\begin{figure}[htbp]
+\begin{figure}[h!]
     \centering
-    \includegraphics[width=0.5\textwidth]
-    {figures/coriolis_cyclonic_circulation.png}
-    \caption{Schematic representation of near-surface
-    atmospheric circulation around low-pressure
-    regions. The dashed circles represent isobars,
-    and $L$ denotes the low-pressure center.
-    Cyclonic circulation is counterclockwise in the Northern Hemisphere and clockwise in the Southern Hemisphere.}
+    \includegraphics[width=0.99\linewidth]
+        {figures/cyclonic_circulation_forces.png}
+    \caption{Air parcels released from rest on three isobars (dashed circles) around a low-pressure center $L$, viewed from above with north at the top. Filled dots mark the parcel positions in the end of the simulation. In each panel, the highlighted parcel starts at the open circle due east of $L$. Teal arrowheads indicate its direction of motion. At two points along its path, the blue arrow points toward $L$ and shows the pressure-gradient force. The red arrow shows the horizontal Coriolis force, directed to the right of the instantaneous velocity in the Northern Hemisphere and to the left in the Southern Hemisphere. Both forces are drawn to the same scale.}
     \label{fig:coriolis_cyclonic_circulation}
 \end{figure}
 
@@ -736,8 +817,6 @@ At $t=0$, a small ball of mass $m$ is launched from the center with velocity $\v
     the rotating frame.
 
     \emph{Hint.} Introduce the complex variable $u(t)=x(t)+i\,y(t)$.
-
-    \item[(d)] For $R=1\,\mathrm{m}$, $\omega=1\,\mathrm{rad/s}$, and $v_0=1\,\mathrm{m/s}$, integrate the rotating-frame equations numerically. Plot the trajectory in each frame and mark the ball's position at the same instants. When does the ball reach the edge? Does this time depend on $\omega$?
 
     \item[(e)] Determine the speed of the ball as measured in the rotating frame. Which fictitious force does work on the ball?
 \end{enumerate}
@@ -849,120 +928,7 @@ laboratory position onto these axes gives
 \]
 which agrees with Eq.~\eqref{eq:rotating_trajectory}.
 
-\paragraph{4. Numerical trajectory and time to reach the edge.}
-For numerical integration, write Eq.~\eqref{eq:turntable_eom} as a
-first-order system:
-\[
-    \vb{s}=
-    \begin{pmatrix}x\\y\\v_x\\v_y\end{pmatrix},
-    \qquad
-    \dot{\vb{s}}=\vb{f}(\vb{s})=
-    \begin{pmatrix}
-        v_x\\v_y\\
-        \omega^2x+2\omega v_y\\
-        \omega^2y-2\omega v_x
-    \end{pmatrix},
-    \qquad
-    \vb{s}(0)=
-    \begin{pmatrix}0\\0\\0\\v_0\end{pmatrix}.
-\]
-For example, one can advance the state in steps of
-$h=0.01\,\mathrm{s}$ with the midpoint method:
-\[
-    \vb{s}_{n+1}
-    =\vb{s}_n+h\,\vb{f}\!\left(
-        \vb{s}_n+\frac{h}{2}\vb{f}(\vb{s}_n)
-    \right).
-\]
-Figure~\ref{fig:turntable_paths} compares the two trajectories. The
-markers are spaced equally in time, so corresponding points show where
-each observer sees the ball at the same instant.
 
-\begin{figure}[htbp]
-    \centering
-    \pgfplotsset{
-        turntable plot/.style={
-            width=0.46\textwidth,
-            height=0.46\textwidth,
-            axis equal image,
-            xmin=-1.12,xmax=1.12,
-            ymin=-1.12,ymax=1.12,
-            axis lines=middle,
-            xtick={-1,1},ytick={-1,1},
-            tick label style={font=\small},
-            title style={font=\small},
-            clip=false
-        }
-    }
-    \begin{tikzpicture}
-        \begin{axis}[
-            turntable plot,
-            title={Laboratory frame},
-            xlabel={$x'$ (m)},ylabel={$y'$ (m)}
-        ]
-            \addplot[gray,dashed,domain=0:360,samples=121]
-                ({cos(x)},{sin(x)});
-            \addplot[blue,thick] coordinates {(0,0) (0,1)};
-            \addplot[blue,only marks,mark=*,mark size=1.7pt]
-                coordinates {(0,0) (0,0.25) (0,0.50) (0,0.75) (0,1)};
-        \end{axis}
-    \end{tikzpicture}
-    \hfill
-    \begin{tikzpicture}
-        \begin{axis}[
-            turntable plot,
-            title={Rotating frame},
-            xlabel={$x$ (m)},ylabel={$y$ (m)}
-        ]
-            \addplot[gray,dashed,domain=0:360,samples=121]
-                ({cos(x)},{sin(x)});
-            \addplot[blue,thick,domain=0:1,samples=101]
-                ({x*sin(deg(x))},{x*cos(deg(x))});
-            % Integrate the rotating-frame equations by the midpoint
-            % method. Here t is in seconds, and all values are in SI.
-            \pgfmathsetmacro{\rx}{0}
-            \pgfmathsetmacro{\ry}{0}
-            \pgfmathsetmacro{\vx}{0}
-            \pgfmathsetmacro{\vy}{1}
-            \def\trajectorypoints{(0,0)}
-            \pgfplotsinvokeforeach{1,...,100}{
-                \pgfmathsetmacro{\mx}{\rx+0.005*\vx}
-                \pgfmathsetmacro{\my}{\ry+0.005*\vy}
-                \pgfmathsetmacro{\mvx}{\vx+0.005*(\rx+2*\vy)}
-                \pgfmathsetmacro{\mvy}{\vy+0.005*(\ry-2*\vx)}
-                \pgfmathsetmacro{\rx}{\rx+0.01*\mvx}
-                \pgfmathsetmacro{\ry}{\ry+0.01*\mvy}
-                \pgfmathsetmacro{\vx}{\vx+0.01*(\mx+2*\mvy)}
-                \pgfmathsetmacro{\vy}{\vy+0.01*(\my-2*\mvx)}
-                \ifnum\numexpr(#1/25)*25\relax=#1\relax
-                    \edef\trajectorypoints{\trajectorypoints\space(\rx,\ry)}
-                \fi
-            }
-            \edef\plotmarkers{%
-                \noexpand\addplot[blue,only marks,mark=*,mark size=1.7pt]
-                coordinates {\trajectorypoints};}
-            \plotmarkers
-        \end{axis}
-    \end{tikzpicture}
-    \caption{The dashed circle is the rim of the turntable. The solid
-    curves show the analytical trajectories, and the dots mark intervals
-    of $0.25\,\mathrm{s}$ starting at release. In the rotating frame,
-    the dots are obtained by numerical integration.}
-    \label{fig:turntable_paths}
-\end{figure}
-
-In either frame, the distance from the center is
-\[
-    r(t)=\sqrt{x(t)^2+y(t)^2}=v_0t.
-\]
-Setting $r=R$ gives
-\begin{equation}
-    \boxed{t_{\mathrm{edge}}=\frac{R}{v_0}.}
-\end{equation}
-For the stated parameters, $t_{\mathrm{edge}}=1\,\mathrm{s}$.
-This time is independent of $\omega$. The turntable's rotation changes
-the coordinates assigned to the ball, while its distance from the
-center is the same in both frames.
 
 \paragraph{5. Speed and work in the rotating frame.}
 The Coriolis force is perpendicular to the velocity measured in the
@@ -991,6 +957,380 @@ the radial speed $\dot r=v_0$ is constant. The additional contribution
 comes from the angular motion relative to the turntable: the ball's
 polar angle decreases at rate $\omega$, giving a tangential velocity
 component $-\omega r$.
+
+\subsection{Coriolis Deflection of a Ball Thrown Vertically Upward}
+
+A ball is thrown vertically upward with speed $u$ at latitude $\lambda$. If Earth did not rotate, the ball would rise and fall along the same vertical line. Taking Earth's rotation into account, find the horizontal distance between the launch point and the landing point, and determine the direction of the deflection. Neglect air resistance and take the
+local effective gravitational acceleration $g$ to be constant.
+
+\medskip
+\textbf{Solution.}
+Choose the launch point as the origin. As before, let $\vu{e}_x$ point south, $\vu{e}_y$ east, and $\vu{e}_z$ vertically upward. In this basis,
+Earth's angular velocity is
+\[
+    \bm{\omega}
+    = -\omega\cos\lambda\,\vu{e}_x
+      +\omega\sin\lambda\,\vu{e}_z.
+\]
+
+\paragraph{The zeroth-order trajectory.}
+We begin by ignoring the Coriolis force. The ball then moves along the
+vertical line through the launch point, with
+\[
+    z_0(t)=ut-\frac{1}{2}gt^2,
+    \qquad
+    \vb{v}_0(t)=(u-gt)\vu{e}_z.
+\]
+The subscript $0$ denotes the \emph{zeroth-order} solution. At this stage, the horizontal displacement is zero.
+
+\paragraph{What does first order mean?}
+We now use $\vb{v}_0$ in the Coriolis force to find the small change in the motion caused by Earth's rotation. Since the Coriolis force is proportional to $\omega$, the resulting velocity change $\delta\vb{v}_1$ is also proportional to $\omega$. The displacement produced by this velocity change is called the \emph{first-order deflection}. To see where higher-order terms come from, substitute the corrected velocity $\vb{v}_0+\delta\vb{v}_1$ into the Coriolis acceleration:
+\begin{equation}
+    -2\bm{\omega}\times
+    \left(\vb{v}_0+\delta\vb{v}_1\right)
+    =
+    \underbrace{-2\bm{\omega}\times\vb{v}_0}
+        _{\text{proportional to }\omega}
+    \;-\;
+    \underbrace{2\bm{\omega}\times\delta\vb{v}_1}
+        _{\text{proportional to }\omega^2}.
+\end{equation}
+The second term contains two factors of $\omega$, since $\delta\vb{v}_1$ already contains one. For a short flight, during which Earth rotates through a small angle ($\omega T\ll 1$), we keep only the first-order term.
+
+\paragraph{The horizontal deflection.}
+Using $\vu{e}_x\times\vu{e}_z=-\vu{e}_y$, we obtain
+\begin{equation}
+    \vb{a}_{\mathrm{cor}}
+    \simeq -2\bm{\omega}\times\vb{v}_0
+    = -2\omega\cos\lambda\,(u-gt)\,\vu{e}_y.
+\end{equation}
+Since $u-gt=\dot z_0(t)$, the eastward component of the acceleration is
+\begin{equation}
+    \ddot y=-2\omega\cos\lambda\,\dot z_0(t).
+\end{equation}
+Integrating once and using $\dot y(0)=0$ and $z_0(0)=0$, we find
+\begin{equation}
+    \dot y(t)=-2\omega\cos\lambda\,z_0(t).
+\end{equation}
+This equation explains the direction of the deflection. Away from the poles, $\dot y$ is negative as long as the ball is above its launch height. Thus the ball moves westward during both ascent and descent. On the way down, the Coriolis acceleration points east and gradually reduces the westward velocity to zero at landing. Integrating again with $y(0)=0$ gives the signed horizontal displacement
+at time $t$:
+\begin{equation}
+    y(t)
+    = -\omega\cos\lambda
+      \left(ut^2-\frac{gt^3}{3}\right).
+\end{equation}
+The first-order Coriolis acceleration is horizontal, so the ball returns
+to its launch height at $T=2u/g$ to this accuracy. Substituting this
+time into $y(t)$ yields
+\begin{equation}
+    \boxed{
+        y(T)\simeq -\frac{4\omega u^3\cos\lambda}{3g^2}.
+    }
+\end{equation}
+The minus sign indicates that the ball lands \emph{west} of the launch
+point in both hemispheres. For a given launch speed and $g$, the
+deflection is largest at the equator and vanishes at the poles.
+
+\subsection{An Air Parcel Released Near a Low-Pressure Center}
+
+
+Consider an air parcel moving in a local horizontal plane at latitude $\lambda$. Place the origin at a low-pressure center $L$, with the $x$-axis pointing east and the $y$-axis pointing north. Assume that
+the air density $\rho$ is constant and that the pressure field is
+\begin{equation}
+    p(x,y)=p_L+\frac{1}{2}\rho k(x^2+y^2),
+    \qquad k>0.
+\end{equation}
+In addition to the pressure-gradient force and the Coriolis force, the parcel experiences a drag force $-m\gamma\vb{v}$, where $\gamma>0$ and $\vb{v}$ is its velocity relative to Earth. At $t=0$, the parcel is released from rest a distance $R$ due east of $L$. Determine its initial direction of motion, find its first sideways displacement, and obtain its trajectory in the horizontal plane.
+
+\paragraph{Step 1. Find the horizontal acceleration.}
+The isobars are circles centered on $L$, since the pressure depends
+only on $x^2+y^2$. The acceleration due to the pressure gradient is
+\begin{equation}
+    \vb{a}_{\mathrm{p}}
+    =-\frac{1}{\rho}\grad{p}
+    =-k\left(x\vu{e}_x+y\vu{e}_y\right)
+    =-k\vb{r}.
+\end{equation}
+Thus, the pressure field produces a restoring force proportional to
+the parcel's distance from $L$, just as a spring does.
+
+Let $\vu{e}_z$ point vertically upward. For horizontal motion, the
+horizontal part of the Coriolis acceleration depends on the vertical
+component $\omega\sin\lambda$ of Earth's angular velocity. Defining
+$f=2\omega\sin\lambda$, we obtain
+\begin{align}
+    \vb{a}_{\mathrm{cor},h}
+    &=-f\vu{e}_z\times
+      \left(\dot{x}\vu{e}_x+\dot{y}\vu{e}_y\right) \\
+    &=f\dot{y}\vu{e}_x-f\dot{x}\vu{e}_y.
+\end{align}
+Adding the drag acceleration $-\gamma\vb{v}$ gives
+\begin{equation}
+    \boxed{
+    \begin{aligned}
+        \ddot{x}&=-kx-\gamma\dot{x}+f\dot{y},\\
+        \ddot{y}&=-ky-\gamma\dot{y}-f\dot{x}.
+    \end{aligned}}
+    \label{eq:air_parcel_horizontal_motion}
+\end{equation}
+
+\paragraph{Step 2. Determine how the motion begins.}
+The initial conditions are
+\begin{equation}
+    x(0)=R,\qquad y(0)=0,\qquad
+    \dot{x}(0)=\dot{y}(0)=0.
+\end{equation}
+At release, both the Coriolis force and the drag force vanish because
+the parcel is at rest. Equation~\eqref{eq:air_parcel_horizontal_motion}
+therefore gives
+\begin{equation}
+    \ddot{x}(0)=-kR,\qquad \ddot{y}(0)=0.
+\end{equation}
+The parcel starts moving directly west, toward $L$. Its initial
+acceleration is the same in both hemispheres.
+
+\paragraph{Step 3. Find the first sideways displacement.}
+The initial northward acceleration is zero, but it changes as the
+parcel gains westward velocity. To see how quickly it changes,
+differentiate the $y$-equation once and evaluate it at $t=0$:
+\begin{equation}
+    \dddot{y}(0)
+    =-k\dot{y}(0)-\gamma\ddot{y}(0)-f\ddot{x}(0)
+    =fkR.
+\end{equation}
+The first nonzero terms in the Taylor expansions of the two
+displacements are therefore
+\begin{equation}
+    \boxed{
+    x(t)-R=-\frac{kR}{2}t^2+\mathcal{O}(t^3),
+    \qquad
+    y(t)=\frac{fkR}{6}t^3+\mathcal{O}(t^4).
+    }
+    \label{eq:air_parcel_initial_deflection}
+\end{equation}
+The inward displacement begins at order $t^2$, whereas the sideways
+displacement begins at order $t^3$. The extra power of $t$ has a
+physical origin: the pressure gradient must first give the parcel
+a velocity before the Coriolis force can deflect it.
+
+In the Northern Hemisphere, $f>0$ and hence $y(t)>0$ for small
+positive $t$. The westward-moving parcel bends northward, to its
+right. In the Southern Hemisphere, $f<0$ and the parcel bends
+southward, to its left.
+
+\paragraph{Step 4. Obtain the complete trajectory.}
+Introduce the complex coordinate $\zeta(t)=x(t)+iy(t)$. Adding
+$i$ times the $y$-equation to the $x$-equation gives
+\begin{equation}
+    \ddot{\zeta}+(\gamma+if)\dot{\zeta}+k\zeta=0,
+    \qquad
+    \zeta(0)=R,\qquad \dot{\zeta}(0)=0.
+\end{equation}
+This has the same mathematical form as the damped harmonic oscillator.
+Trying a solution $\zeta=e^{st}$ gives the characteristic equation
+\begin{equation}
+    s^2+(\gamma+if)s+k=0,
+\end{equation}
+whose roots are
+\begin{equation}
+    s_{\pm}
+    =\frac{-(\gamma+if)\pm\sqrt{(\gamma+if)^2-4k}}{2}.
+\end{equation}
+For distinct roots, write $\zeta(t)=A e^{s_+t}+B e^{s_-t}$.
+The initial position and velocity require
+\begin{equation}
+    A+B=R,\qquad s_+A+s_-B=0.
+\end{equation}
+Solving for $A$ and $B$ gives the trajectory
+\begin{equation}
+    \boxed{
+    \zeta(t)
+    =R\,\frac{s_+e^{s_-t}-s_-e^{s_+t}}{s_+-s_-},
+    \qquad
+    x(t)=\operatorname{Re}\zeta(t),\quad
+    y(t)=\operatorname{Im}\zeta(t).
+    }
+    \label{eq:air_parcel_exact_trajectory}
+\end{equation}
+
+\paragraph{Connection with the figure.}
+The highlighted path in Fig.~\ref{fig:coriolis_cyclonic_circulation}
+is obtained using the dimensionless values $R=1$, $k=0.8$,
+$\gamma=1.4$, and $|f|=1.8$, over the interval $0\leq t\leq 12$.
+Changing hemispheres reverses the sign of $f$. Since the initial
+conditions are real, this change replaces $\zeta(t)$ by its complex
+conjugate: $x(t)$ stays the same and $y(t)$ changes sign.
+Thus the two highlighted paths are mirror images. Viewed from above,
+the parcel circulates counterclockwise around $L$ in the Northern
+Hemisphere and clockwise in the Southern Hemisphere.
+
+\subsection{A plumb bob and a sliding puck on Earth}
+Earth's rotation affects a hanging plumb bob even when it is at rest. For a puck moving on a level surface, a second effect appears: its path bends sideways. We use the Earth-fixed frame for both problems.
+
+\subsubsection*{1. Deflection of a plumb bob}
+\paragraph{Problem.}
+A small bob hangs at rest from a light string of length $L$ at northern latitude $\lambda$. Model Earth as a uniform sphere of radius $R$ and mass $M$, rotating with angular speed $\omega$. Find the angle $\theta$ between the string and the inward radial direction. Estimate the lateral displacement for $L=2.0\,\mathrm{m}$ and $\lambda=45^\circ$. Take $L\ll R$ so that the gravitational and centrifugal fields can be evaluated at the support.
+
+\paragraph{Step 1. Resolve the centrifugal acceleration.}
+Let $\hat{x}$ point south and $\hat{z}$ radially outward. The distance from the support to Earth's rotation axis is $R\cos\lambda$. The centrifugal acceleration points away from this axis, as shown in Fig.~\ref{fig:plumb_bob_equatorward}. Its magnitude is $a_{\mathrm{cf}}=\omega^2R\cos\lambda$. Its southward and outward components are therefore
+\[
+ a_{\mathrm{cf},x}=a_{\mathrm{cf}}\sin\lambda
+ =\omega^2R\sin\lambda\cos\lambda,\qquad
+ a_{\mathrm{cf},z}=a_{\mathrm{cf}}\cos\lambda
+ =\omega^2R\cos^2\lambda.
+\]
+There is no Coriolis force because the bob is at rest relative to Earth.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.82\linewidth]{figures/plumb_bob.pdf}
+ \caption{Gravitation points toward Earth's center, whereas the centrifugal acceleration points away from its rotation axis (left). The string tilts toward the equator relative to the inward radial direction (right). The tilt is exaggerated.}
+ \label{fig:plumb_bob_equatorward}
+\end{figure}
+
+\paragraph{Step 2. Find the equilibrium direction.}
+Gravitation alone produces the acceleration $-g_0\hat{z}$, where $g_0=GM/R^2$. The tension balances $m\mathbf{g}_{\mathrm{eff}}$, so the string points from the support toward the bob along
+\[
+ \mathbf{g}_{\mathrm{eff}}
+ =a_{\mathrm{cf},x}\hat{x}-(g_0-a_{\mathrm{cf},z})\hat{z}.
+\]
+Taking the ratio of the southward and inward components gives
+\[
+ \boxed{\tan\theta=
+ \frac{\omega^2R\sin\lambda\cos\lambda}{g_0-\omega^2R\cos^2\lambda}.}
+\]
+
+\paragraph{Step 3. Estimate the lateral offset.}
+Use $R=6.37\times10^6\,\mathrm{m}$, $M=5.97\times10^{24}\,\mathrm{kg}$, $G=6.67\times10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}$, and $\omega=7.29\times10^{-5}\,\mathrm{s^{-1}}$. Then $g_0\simeq9.81\,\mathrm{m\,s^{-2}}$ and $\omega^2R/g_0\simeq0.00345$. To leading order in this small ratio, we may replace the denominator by $g_0$ and use $\tan\theta\simeq\theta$. Hence
+\[
+ \theta\simeq\frac{\omega^2R}{2g_0}\sin(2\lambda)
+ =\frac{\omega^2R^3}{2GM}\sin(2\lambda).
+\]
+At $45^\circ$, $\theta\simeq1.72\times10^{-3}\,\mathrm{rad}$. Since the string of length $L$ is the hypotenuse in Fig.~\ref{fig:plumb_bob_equatorward}, the lateral offset is
+\[
+ \boxed{d=L\sin\theta\simeq L\theta\simeq3.45\,\mathrm{mm}
+ \quad\text{toward the equator}.}
+\]
+The tilt vanishes at the equator, where the centrifugal acceleration is radial, and at the poles, where it is zero.
+
+\subsubsection*{2. Coriolis deflection of an eastward-moving puck}
+\paragraph{Problem.}
+A puck is launched due east at speed $v_0$ on a level, frictionless surface in the Northern Hemisphere. Let $\hat{x}$ point south, $\hat{y}$ east, and $\hat{z}$ vertically upward. Write the horizontal equations of motion and find the lateral displacement after $10\,\mathrm{s}$ for $v_0=100\,\mathrm{m\,s^{-1}}$ at latitude $\lambda=50^\circ$ (approximately Prague's latitude). Treat the surface as a local plane and the latitude as constant.
+
+\paragraph{Step 1. Write the equations of motion.}
+Here the level surface is perpendicular to effective gravity. The normal force enforces the vertical constraint. For a horizontal velocity $\mathbf{v}_{\mathrm r}=\dot{x}\hat{x}+\dot{y}\hat{y}$, only the vertical component $\omega\sin\lambda$ of Earth's angular velocity produces a horizontal Coriolis force. Writing $f=2\omega\sin\lambda$, we obtain
+\[
+ \mathbf{a}_{\mathrm{cor},h}
+ =-f\hat{z}\times\mathbf{v}_{\mathrm r}
+ =f\dot{y}\hat{x}-f\dot{x}\hat{y}.
+\]
+Thus
+\[
+ \boxed{\ddot{x}=f\dot{y},\qquad \ddot{y}=-f\dot{x},}
+ \qquad x(0)=y(0)=0,\quad \dot{x}(0)=0,\quad \dot{y}(0)=v_0.
+\]
+Initially $\ddot{x}=fv_0>0$: the eastward-moving puck starts to bend south, to its right.
+
+\paragraph{Step 2. Determine the trajectory.}
+Write $v_y=\dot{y}$. Differentiating $\dot{v}_y=-f\dot{x}$ and substituting $\ddot{x}=fv_y$ gives
+\[
+ \ddot{v}_y+f^2v_y=0.
+\]
+Since $v_y(0)=v_0$ and $\dot{v}_y(0)=0$, we have $\dot{y}=v_0\cos(ft)$. Integrating $\ddot{x}=fv_0\cos(ft)$ gives $\dot{x}=v_0\sin(ft)$. One further integration gives the exact trajectory in the local model,
+\[
+ \boxed{x(t)=\frac{v_0}{f}\bigl[1-\cos(ft)\bigr],\qquad
+ y(t)=\frac{v_0}{f}\sin(ft).}
+\]
+For $ft\ll1$, the eastward speed stays close to $v_0$ and the southward acceleration stays close to $fv_0$. Thus the leading displacements are
+\[
+ x(t)\simeq\tfrac12 fv_0t^2=\omega\sin\lambda\,v_0t^2,\qquad y(t)\simeq v_0t.
+\]
+
+\paragraph{Step 3. Evaluate the deflection.}
+At $50^\circ$, $f\simeq1.12\times10^{-4}\,\mathrm{s^{-1}}$, so $ft\simeq1.12\times10^{-3}$ after $10\,\mathrm{s}$. The short-time approximation is therefore sufficient. The puck travels about $1000\,\mathrm{m}$ east, while its southward displacement is
+\[
+ \boxed{x(10\,\mathrm{s})\simeq
+ (7.29\times10^{-5}\,\mathrm{s^{-1}})\sin(50^\circ)
+ (100\,\mathrm{m\,s^{-1}})(10\,\mathrm{s})^2
+ \simeq0.56\,\mathrm{m}.}
+\]
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.82\linewidth]{figures/eastward_puck.pdf}
+ \caption{Top view of the puck's path during the first $10\,\mathrm{s}$, with east to the right and south downward. The dashed line marks the path in the absence of the Coriolis force. Different axis scales make the small southward drift visible.}
+ \label{fig:eastward_puck_drift}
+\end{figure}
+
+
+\subsection{A Foucault pendulum in Prague}
+
+A pendulum of length $L=10.0\,\mathrm{m}$ is suspended from a pivot that allows it to swing freely in any horizontal direction. The bob is initially at its equilibrium position and is given a small eastward velocity $v_0=0.25\,\mathrm{m\,s^{-1}}$. A line on the floor marks the initial east--west swing direction. At latitude $\lambda=50^\circ$~N, approximately that of Prague, what angle will the swing direction make with this line after six hours? In which direction will it have turned, as viewed from above? Compare this slow turning with the period of one swing.
+
+Use $g=9.81\,\mathrm{m\,s^{-2}}$ and $\omega=7.292\times10^{-5}\,\mathrm{s^{-1}}$. Assume small oscillations, negligible damping, and an ideal pivot. Work in the Earth-fixed frame with $\hat{x}$ south, $\hat{y}$ east, and $\hat{z}$ upward along the local vertical.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.94\linewidth]{figures/foucault_pendulum.pdf}
+ \caption{(a) Side view at a displaced position, with the angle exaggerated. The horizontal component $T_h$ of the tension points toward equilibrium. (b) Top view in the Earth-fixed frame. The dashed line marks the initial swing direction and the teal line marks the swing direction six hours later. The curved arrow tracks the turning of that direction over many swings.}
+ \label{fig:foucault_pendulum_prague}
+\end{figure}
+
+\paragraph{Step 1. Find the horizontal restoring force.}
+Let $\mathbf{r}_h=x\hat{x}+y\hat{y}$ be the horizontal displacement from equilibrium. At small angles, the tension has magnitude $T\simeq mg$. Its horizontal component points back toward equilibrium. Since $|\mathbf{r}_h|=L\sin\theta$, this component is
+\[
+ \mathbf{T}_h=-\frac{T}{L}\mathbf{r}_h
+ \simeq -\frac{mg}{L}\mathbf{r}_h .
+\]
+Thus the natural angular frequency is $\omega_0=\sqrt{g/L}$. Here $g$ is the local effective gravitational acceleration, which already includes the steady centrifugal contribution.
+
+\paragraph{Step 2. Include Earth's rotation.}
+To first order in the swing amplitude the velocity is horizontal. The vertical component $\Omega=\omega\sin\lambda$ of Earth's angular velocity produces the horizontal Coriolis acceleration
+\[
+ \mathbf{a}_{\mathrm{cor},h}
+ =-2\Omega\hat{z}\times
+    (\dot{x}\hat{x}+\dot{y}\hat{y})
+ =2\Omega\dot{y}\hat{x}-2\Omega\dot{x}\hat{y}.
+\]
+Newton's second law therefore gives
+\[
+ \boxed{\ddot{x}=-\omega_0^2x+2\Omega\dot{y},\qquad
+        \ddot{y}=-\omega_0^2y-2\Omega\dot{x}.}
+\]
+Initially $x=y=\dot{x}=0$ and $\dot{y}=v_0$. Consequently $\ddot{x}(0)=2\Omega v_0>0$: the eastward-moving bob first bends south, to its right. We now calculate how that sideways deflection accumulates over many oscillations.
+
+\paragraph{Step 3. Separate the swing from the slow turning.}
+Introduce $q=x+iy$. Adding $i$ times the second equation to the first gives
+\[
+ \ddot{q}+2i\Omega\dot{q}+\omega_0^2q=0 .
+\]
+Write $q=e^{-i\Omega t}u(t)$. The exponential represents a clockwise rotation when $\Omega>0$. Substitution cancels the terms proportional to $\dot{u}$ and gives
+\[
+ \ddot{u}+\nu^2u=0,\qquad
+ \nu=\sqrt{\omega_0^2+\Omega^2}.
+\]
+The initial conditions become $u(0)=0$ and $\dot{u}(0)=iv_0$. Hence $u(t)=i(v_0/\nu)\sin(\nu t)$. Taking the real and imaginary parts of $q$ yields
+\[
+ \boxed{\mathbf{r}_h(t)=
+ \underbrace{\frac{v_0}{\nu}\sin(\nu t)}_{\text{back-and-forth swing}}
+ \underbrace{\bigl[\sin(\Omega t)\hat{x}+
+                   \cos(\Omega t)\hat{y}\bigr]}_{\text{slowly turning direction}}.}
+\]
+The scalar factor changes sign every half-swing, carrying the bob to the opposite side of the pivot. The unit vector in brackets turns much more slowly. It starts along $+\hat{y}$ (east) and turns toward $+\hat{x}$ (south). Thus the swing direction precesses clockwise in the Northern Hemisphere at angular speed $\omega\sin\lambda$. In the Southern Hemisphere, $\Omega$ changes sign and the precession is counterclockwise.
+
+\paragraph{Step 4. Compare the two time scales.}
+At $50^\circ$ N, $\Omega\simeq5.59\times10^{-5}\,\mathrm{s^{-1}}$, whereas $\omega_0\simeq0.990\,\mathrm{s^{-1}}$. Since $\Omega\ll\omega_0$, the period of one complete back-and-forth swing is
+\[
+ T_{\mathrm{swing}}=\frac{2\pi}{\nu}
+ \simeq 2\pi\sqrt{\frac{L}{g}}=6.34\,\mathrm{s}.
+\]
+The amplitude $v_0/\nu\simeq0.25\,\mathrm{m}$ is small compared with the $10.0\,\mathrm{m}$ length, consistent with the small-angle approximation. Over six hours the swing direction turns through
+\[
+ \boxed{\Delta\psi=(\omega\sin50^\circ)(6\times3600\,\mathrm{s})
+       \simeq1.21\,\mathrm{rad}=69.1^\circ
+       \quad\text{clockwise}.}
+\]
+A full $360^\circ$ precession takes $2\pi/|\Omega|\simeq31.2\,\mathrm{h}$. An unmarked swing line coincides with its original floor line already after half that time, because a line has the same orientation after a $180^\circ$ turn. To this accuracy, changing the pendulum length changes the swing period, while the precession rate depends only on Earth's rotation and the latitude.
+
 
 
 \end{document}
