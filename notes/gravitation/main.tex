@@ -37,45 +37,30 @@ where $r=|\vb{r}|$, $\vu{r}=\vb{r}/r$, and $G$ is the universal gravitational co
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.7\linewidth]{figures/gravitational_force_two_masses.pdf}
-    \caption{The separation vector $\vb{r}$ points from $M$ to $m$.
-    The gravitational force exerted by $M$ on $m$ points back toward $M$,
-    so $\vb{F}=-(GMm/r^2)\vu{r}$, where $r$ is the distance between
-    the two centers.}
+    \caption{The separation vector $\vb{r}$ points from $M$ to $m$. The gravitational force exerted by $M$ on $m$ points back toward $M$, so $\vb{F}=-(GMm/r^2)\vu{r}$, where $r$ is the distance between the two centers.}
     \label{fig:gravitational_force}
 \end{figure}
 The universal gravitational constant has the approximate value
 \[
     G\approx 6.674\times10^{-11}\,\mathrm{N\,m^2/kg^2}.
 \]
-In 1798, Henry Cavendish performed a torsion-balance experiment to
-measure the mean density of the Earth. His measurements also made
-it possible to determine the value of the gravitational constant $G$.
+In 1798, Henry Cavendish performed a torsion-balance experiment to measure the mean density of the Earth. His measurements also made it possible to determine the value of the gravitational constant $G$.
 
 \section{The Principle of Superposition}
 
-Suppose that a particle of mass $m$ interacts gravitationally with
-$N$ point particles of masses $M_1,M_2,\ldots,M_N$. The total
-force acting on the particle is the vector sum of the individual
+Suppose that a particle of mass $m$ interacts gravitationally with $N$ point particles of masses $M_1,M_2,\ldots,M_N$. The total force acting on the particle is the vector sum of the individual
 forces:
 \begin{equation}
     \vb{F}_{\mathrm{tot}}=\sum_{i=1}^{N}\vb{F}_i.
 \end{equation}
-This is known as the \textit{principle of superposition}. Each
-individual gravitational interaction contributes independently to
-the total gravitational force.
-
-Let $\vb{r}$ denote the position vector of the particle of mass $m$
-and let $\vb{r}_i$ denote the position vector of the $i$th source
-particle. The relative position vector from the $i$th source
-particle to the particle of mass $m$ is $\vb{r}-\vb{r}_i$.
-Using Newton's law of universal gravitation, we obtain
+This is known as the \textit{principle of superposition}. Each individual gravitational interaction contributes independently to the total gravitational force. Let $\vb{r}$ denote the position vector of the particle of mass $m$ and let $\vb{r}_i$ denote the position vector of the $i$th source particle. The relative position vector from the $i$th source particle to the particle of mass $m$ is $\vb{s}_i=\vb{r}-\vb{r}_i$. Using Newton's law of universal gravitation, we obtain
 \begin{equation}
         \vb{F}_{\mathrm{tot}}(\vb{r})
-        =-Gm\sum_{i=1}^{N}M_i
-        \frac{\vb{r}-\vb{r}_i}{|\vb{r}-\vb{r}_i|^3}.
+        =-Gm\sum_{i=1}^{N}
+        \frac{M_i}{s_i^2}\vu{s}_i.
     \label{eq:gravitational_superposition}
 \end{equation}
-
+where $s_i=|\vb{s}_i|$ and $\vu{s}_i=\vb{s}_i/s_i$. The total gravitational force is therefore the sum of the individual forces exerted by each source particle.
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/gravitational_superposition_panels.pdf}
@@ -94,56 +79,36 @@ treating them as collections of infinitesimal mass elements.
 \subsection{Gravitational Force Due to a Continuous Mass Distribution}
 
 Consider an extended body occupying a volume $V$, with a mass density $\rho(\vb{r}')$. Here, $\vb{r}'$ denotes the position vector of an infinitesimal volume element $dV'$ within the body. The mass contained in this volume element is
-\begin{equation}
+\[
     dm'=\rho(\vb{r}')\,dV'.
-\end{equation}
-Let a point particle of mass $m$ be located at position $\vb{r}$.
-The relative position vector from the infinitesimal mass element
-to the particle is given by
-\begin{equation}
+\]
+Let a point particle of mass $m$ be located at position $\vb{r}$. The relative position vector from the infinitesimal mass element to the particle is given by
+\[
     \vb{s}=\vb{r}-\vb{r}'.
-\end{equation}
-
+\]
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\textwidth]{figures/continuous_mass_distribution.png}
+    \includegraphics[width=0.75\textwidth]{figures/gravity_continuous_source.pdf}
     \caption{Gravitational interaction between an infinitesimal mass
     element $dm'=\rho(\vb{r}')\,dV'$ of an extended body and a point
     particle of mass $m$.}
     \label{fig:continuous_mass_distribution}
 \end{figure}
-
-According to Newton's gravitational law, the infinitesimal force
-exerted by the mass element $dm'$ on the particle of mass $m$ is
-\begin{equation}
+According to Newton's gravitational law, the infinitesimal force exerted by the mass element $dm'$ on the particle of mass $m$ is
+\[
     d\vb{F}=-G\frac{m\,dm'}{s^2}\vu{s},
-\end{equation}
+\]
 where $s=|\vb{s}|$ and $\vu{s}=\vb{s}/s$. Substituting the
 expression for the infinitesimal mass element gives
-\begin{equation}
+\[
     d\vb{F}=-Gm\frac{\rho(\vb{r}')}{s^2}\vu{s}\,dV'.
-\end{equation}
+\]
 According to the principle of superposition, the total gravitational
 force is obtained by integrating these infinitesimal contributions
 over the entire volume of the body:
 \begin{equation}
-    \boxed{
         \vb{F}=-Gm\int_V\frac{\rho(\vb{r}')}{s^2}\vu{s}\,dV'.
-    }
-\end{equation}
-Since
-\begin{equation*}
-    \frac{\vu{s}}{s^2}
-    =\frac{\vb{r}-\vb{r}'}{|\vb{r}-\vb{r}'|^3},
-\end{equation*}
-the gravitational force at position $\vb{r}$ can be expressed more
-explicitly as
-\begin{equation}
-    \boxed{
-        \vb{F}(\vb{r})=-Gm\int_V\rho(\vb{r}')
-        \frac{\vb{r}-\vb{r}'}{|\vb{r}-\vb{r}'|^3}\,dV'.
-    }
-    \label{eq:continuous_gravitational_force}
+        \label{eq:continuous_gravitational_force}
 \end{equation}
 This expression describes the gravitational force exerted by a
 continuous mass distribution on a point particle.
@@ -167,32 +132,25 @@ $\vb{g}(\vb{r})$ to every point in space where the field is defined. Its value i
     [\vb{g}]=\frac{\mathrm{N}}{\mathrm{kg}}
     =\frac{\mathrm{m}}{\mathrm{s}^2}.
 \end{equation*}
-Thus, the gravitational field has the dimensions of acceleration.
-Indeed, if gravity is the only force acting on a particle,
-Newton's second law gives
+Thus, the gravitational field has the dimensions of acceleration. Indeed, if gravity is the only force acting on a particle, Newton's second law gives
 \begin{equation*}
     m\vb{a}=m\vb{g},
 \end{equation*}
 and hence
 \begin{equation}
-    \boxed{\vb{a}=\vb{g}.}
+    \vb{a}=\vb{g}.
 \end{equation}
-Therefore, in an inertial frame, the gravitational field at a given
-position is equal to the acceleration that a freely falling particle
-would experience at that position.
+Therefore, in an inertial frame, the gravitational field at a given position is equal to the acceleration that a freely falling particle would experience at that position.
 
 \subsection{Gravitational Field of a Point Particle}
 
-Consider a point particle of mass $M$ located at the origin of a
-coordinate system. According to Newton's law, the gravitational
-force acting on a test particle of mass $m$ at position $\vb{r}$ is
+Consider a point particle of mass $M$ located at the origin of a coordinate system. According to Newton's law, the gravitational force acting on a test particle of mass $m$ at position $\vb{r}$ is
 \begin{equation*}
     \vb{F}(\vb{r})=-G\frac{Mm}{r^2}\vu{r}.
 \end{equation*}
-Dividing by the mass of the test particle, we obtain the gravitational
-field generated by the source particle:
+Dividing by the mass of the test particle, we obtain the gravitational field generated by the source particle:
 \begin{equation}
-    \boxed{\vb{g}(\vb{r})=-G\frac{M}{r^2}\vu{r}.}
+    \vb{g}(\vb{r})=-G\frac{M}{r^2}\vu{r}.
     \label{eq:point_mass_gravitational_field}
 \end{equation}
 The gravitational field of a point particle is spherically symmetric.
@@ -205,7 +163,7 @@ its direction is always toward the source.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.52\textwidth]{figures/point_mass_gravitational_field.png}
+    \includegraphics[width=0.42\textwidth]{figures/gravity_point_mass_field.pdf}
     \caption{Two-dimensional representation of the gravitational
     vector field generated by a point particle of mass $M$. The
     field vectors point radially inward, and their magnitudes
@@ -225,61 +183,36 @@ For a continuous mass distribution, the summation is replaced by an
 integral. Dividing Eq.~\eqref{eq:continuous_gravitational_force}
 by the mass of the test particle, we obtain
 \begin{equation}
-    \boxed{
-        \vb{g}(\vb{r})=-G\int_V\rho(\vb{r}')
-        \frac{\vb{r}-\vb{r}'}{|\vb{r}-\vb{r}'|^3}\,dV'.
-    }
-    \label{eq:continuous_gravitational_field}
-\end{equation}
-Equivalently, using the relative position vector
-$\vb{s}=\vb{r}-\vb{r}'$, we may write
-\begin{equation}
     \vb{g}(\vb{r})=-G\int_V
     \frac{\rho(\vb{r}')}{s^2}\vu{s}\,dV'.
 \end{equation}
 Once the gravitational field generated by a mass distribution is
 known, the gravitational force acting on a particle placed at any
-position can be obtained directly from $\vb{F}=m\vb{g}$.
+position can be obtained directly from $\vb{F}(\vb{r})=m\vb{g}(\vb{r})$.
 
 \subsection{Gravitational Acceleration Near the Surface of the Earth}
 
-Approximating the Earth as a spherically symmetric mass distribution,
-its gravitational field outside the Earth is identical to that of a
-point particle of the same mass located at its center.
-Therefore, the magnitude of the gravitational field at an altitude
-$h$ above the surface of the Earth is given by
+Approximating the Earth as a spherically symmetric mass distribution, its gravitational field outside the Earth is identical to that of a point particle of the same mass located at its center. Therefore, the magnitude of the gravitational field at an altitude $h$ above the surface of the Earth is given by
 \begin{equation}
     g(h)=\frac{GM_E}{(R_E+h)^2},
 \end{equation}
-where $M_E$ and $R_E$ denote the mass and radius of the Earth,
-respectively.
-
-Near the surface of the Earth, where $h\ll R_E$, the variation of the
-gravitational field with altitude can be neglected. Consequently,
+where $M_E$ and $R_E$ denote the mass and radius of the Earth, respectively. Near the surface of the Earth, where $h\ll R_E$, the variation of the gravitational field with altitude can be neglected. Consequently,
 \begin{equation}
     g(h)\approx\frac{GM_E}{R_E^2}.
 \end{equation}
-Neglecting the rotation of the Earth and local variations in its mass
-distribution, the gravitational acceleration near its surface is
-approximately
+Neglecting the rotation of the Earth and local variations in its mass distribution, the gravitational acceleration near its surface is approximately
 \begin{equation}
-    \boxed{g\approx9.81\,\mathrm{m/s^2}.}
+    g\approx9.81\,\mathrm{m/s^2}.
 \end{equation}
-Over sufficiently small spatial regions, the gravitational field
-near the surface of the Earth can therefore be treated as a uniform
-vector field. Choosing the positive $z$-direction to point vertically
-upward, we may write
+Over sufficiently small spatial regions, the gravitational field near the surface of the Earth can therefore be treated as a uniform vector field. Choosing the positive $z$-direction to point vertically upward, we may write
 \begin{equation}
     \vb{g}=-g\vu{z}.
 \end{equation}
 
-\begin{figure}[htbp]
+\begin{figure}[h!]
     \centering
-    \includegraphics[width=0.93\textwidth]{figures/earth_gravitational_field.png}
-    \caption{The gravitational field of the Earth is approximately
-    radial on large spatial scales. Within a sufficiently small
-    region near its surface, however, the field can be approximated
-    as uniform.}
+    \includegraphics[width=0.7\textwidth]{figures/earth_gravitational_field.pdf}
+    \caption{a) For a spherically symmetric Earth, the gravitational field points toward Earth's center and has the same magnitude at all points a given distance from the center. (b) Over a region whose height and horizontal extent are both small compared with Earth's radius, $\vb{g}$ is approximately uniform. The parallel arrows of equal length represent this local approximation.}
     \label{fig:earth_gravitational_field}
 \end{figure}
 
@@ -290,15 +223,12 @@ acceleration is to measure the period of oscillation of a simple
 pendulum. Consider a pendulum consisting of a point particle of
 mass $m$ suspended from a fixed point by a massless, inextensible
 string of length $\ell$.
-
-\begin{figure}[htbp]
+\begin{figure}[h!]
     \centering
-    \includegraphics[width=0.40\textwidth]{figures/pendulum_gravitational_acceleration.png}
-    \caption{A simple pendulum of length $\ell$, displaced by an angle
-    $\theta$ from its vertical equilibrium position.}
+    \includegraphics[width=0.30\textwidth]{figures/pendulum_gravitational_acceleration.pdf}
+    \caption{A pendulum bob of mass $m$ hangs from a string of length $\ell$ at an angle $\theta$ to the vertical. The tension $\vb{T}$ acts along the string toward the pivot, while the weight $m\vb{g}$ acts vertically downward.}
     \label{fig:pendulum_gravitational_acceleration}
 \end{figure}
-
 The equation of motion of the pendulum is
 \begin{equation}
     \ddot{\theta}+\frac{g}{\ell}\sin\theta=0.
@@ -317,23 +247,284 @@ frequency
 Since the period of oscillation is related to the angular frequency
 by $T=2\pi/\omega$, we obtain
 \begin{equation}
-    \boxed{T=2\pi\sqrt{\frac{\ell}{g}}.}
+    T=2\pi\sqrt{\frac{\ell}{g}}.
 \end{equation}
 Solving for the gravitational acceleration gives
 \begin{equation}
-    \boxed{g=\frac{4\pi^2\ell}{T^2}.}
+    g=\frac{4\pi^2\ell}{T^2}.
 \end{equation}
-Therefore, by measuring the length of the pendulum and its period of
-oscillation, one can experimentally determine the local gravitational
-acceleration. The validity of this expression requires sufficiently
-small oscillation amplitudes and negligible damping. In a laboratory
-fixed to the rotating Earth, the measured value corresponds to the
-local effective gravitational acceleration, including the centrifugal
-contribution.
+Therefore, by measuring the length of the pendulum and its period of oscillation, one can experimentally determine the local gravitational acceleration. The validity of this expression requires sufficiently small oscillation amplitudes and negligible damping. In a laboratory fixed to the rotating Earth, the measured value corresponds to the local effective gravitational acceleration, including the centrifugal contribution.
 
+\section{Gravitational Potential}
+
+Consider the work done by gravity as a test particle of mass $m$ moves from point 1 to point 2 in the field of a fixed point mass $M$. Since $\vb{F}=m\vb{g}$, the work done per unit mass is
+\begin{equation*}
+    \frac{W_{1\to2}}{m}=\int_1^2\vb{g}\cdot d\vb{r}.
+\end{equation*}
+The field in Eq.~\eqref{eq:point_mass_gravitational_field} points radially inward. Only the radial component $\vu{r}\cdot d\vb{r}=dr$ of each displacement contributes to the work. If the endpoints lie at distances $r_1$ and $r_2$ from $M$, we therefore obtain
+\begin{equation}
+    \int_1^2\vb{g}\cdot d\vb{r}
+    =-GM\int_{r_1}^{r_2}\frac{dr}{r^2}
+    =GM\left(\frac{1}{r_2}-\frac{1}{r_1}\right).
+\end{equation}
+The work per unit mass depends only on the endpoints of the path. In particular, for any closed path that avoids the source particle,
+\begin{equation*}
+    \oint\vb{g}\cdot d\vb{r}=0.
+\end{equation*}
+The gravitational field is therefore \emph{conservative}. We can introduce a scalar function $\phi(\vb{r})$, called the \emph{gravitational potential}, such that
+\begin{equation}
+    \boxed{\vb{g}=-\grad\phi.}
+    \label{eq:gravitation_potential_gradient}
+\end{equation}
+The minus sign means that the field points in the direction in which the potential decreases most rapidly. The work done by gravity per unit mass equals the decrease in potential,
+\begin{equation}
+    \frac{W_{1\to2}}{m}=\phi(\vb{r}_1)-\phi(\vb{r}_2).
+\end{equation}
+Thus $\phi$ is the gravitational potential energy per unit mass. Its SI unit is $\mathrm{J/kg}$, or equivalently $\mathrm{m^2/s^2}$.
+
+\subsection{Gravitational Potential of a Point Particle}
+
+To determine $\phi$ for a point mass at the origin, we use the spherical symmetry of its field. In spherical coordinates, with $\theta$ the polar angle and $\varphi$ the azimuthal angle, the gradient is
+\begin{equation*}
+    \grad\phi
+    =\frac{\partial\phi}{\partial r}\vu{r}
+    +\frac{1}{r}\frac{\partial\phi}{\partial\theta}\vu*{\theta}
+    +\frac{1}{r\sin\theta}\frac{\partial\phi}{\partial\varphi}\vu*{\varphi}.
+\end{equation*}
+Here the potential depends only on $r$, so both angular derivatives vanish. Comparing the radial component of $\vb{g}=-\grad\phi$ with the point-mass field gives
+\begin{equation*}
+    -\frac{d\phi}{dr}=-\frac{GM}{r^2},
+    \qquad
+    \phi(r)=-\frac{GM}{r}+C.
+\end{equation*}
+Adding a constant to the potential leaves its gradient unchanged. For an isolated point mass, we choose the potential to approach zero at infinity. This sets $C=0$ and gives
+\begin{equation}
+    \boxed{\phi(r)=-\frac{GM}{r}.}
+    \label{eq:gravitation_point_potential}
+\end{equation}
+With this choice, the potential is negative at every finite distance $r>0$. As a particle moves inward, its potential decreases and gravity does positive work on it.
+
+\subsection{Superposition of Gravitational Potentials}
+
+Suppose that $N$ fixed point particles generate gravitational potentials $\phi_1,\ldots,\phi_N$. Adding their fields and using the linearity of the gradient gives
+\begin{equation*}
+    \vb{g}_{\mathrm{tot}}
+    =\sum_{i=1}^{N}\vb{g}_i
+    =-\sum_{i=1}^{N}\grad\phi_i
+    =-\grad\left(\sum_{i=1}^{N}\phi_i\right).
+\end{equation*}
+The principle of superposition therefore applies to the potentials themselves. Choosing zero potential at infinity and using $s_i=|\vb{r}-\vb{r}_i|$ as before, we obtain
+\begin{equation}
+    \phi(\vb{r})=\sum_{i=1}^{N}\phi_i(\vb{r})
+    =-G\sum_{i=1}^{N}\frac{M_i}{s_i}.
+\end{equation}
+Each term is a scalar, so we can add the contributions directly without resolving them into vector components.
+
+For a continuous distribution, consider a mass element $dm'$ at $\vb{r}'$. Its contribution to the potential at $\vb{r}$ is $d\phi=-G\,dm'/s$, where $s=|\vb{r}-\vb{r}'|$ is the distance from that element to the observation point. Integrating over the source gives the following expressions for finite volume, surface, and line distributions:
+\begin{align}
+    \phi(\vb{r}) &=-G\int_V\frac{\rho(\vb{r}')}{s}\,dV'
+    &&\text{(volume distribution)},\\
+    \phi(\vb{r}) &=-G\int_S\frac{\sigma(\vb{r}')}{s}\,dA'
+    &&\text{(surface distribution)},\\
+    \phi(\vb{r}) &=-G\int_L\frac{\lambda(\vb{r}')}{s}\,d\ell'
+    &&\text{(line distribution)}.
+\end{align}
+Here $\rho$, $\sigma$, and $\lambda$ denote mass per unit volume, area, and length, respectively. Once the potential has been found, the gravitational field follows by taking its negative gradient with respect to the observation position $\vb{r}$.
+
+\subsection{Work Done by an External Agent}
+
+In the preceding discussion, we calculated the work done by gravity. Now suppose that an external agent slowly moves a test particle of mass $m$ in the field of a fixed source. For example, the agent might lift the particle by pulling on a string. If the acceleration is negligible, the applied force balances gravity. In this quasistatic limit, the applied force per unit mass is
+\begin{equation*}
+    \frac{\vb{F}_{\mathrm{ext}}}{m}=-\vb{g}.
+\end{equation*}
+During an infinitesimal displacement $d\vb{r}$, the work done by the agent per unit mass is therefore
+\begin{equation}
+    \frac{\delta W_{\mathrm{ext}}}{m}
+    =-\vb{g}\cdot d\vb{r}
+    =\grad\phi\cdot d\vb{r}
+    =d\phi.
+\end{equation}
+The last equality follows from the total differential of a scalar function. In Cartesian coordinates, $d\phi=\sum_{i=1}^{3}(\partial\phi/\partial x_i)\,dx_i$. Integrating from point 1 to point 2 gives
+\begin{equation}
+    \boxed{\frac{W_{\mathrm{ext},1\to2}}{m}
+    =\phi(\vb{r}_2)-\phi(\vb{r}_1).}
+\end{equation}
+Thus, the work done by the agent per unit mass equals the increase in gravitational potential. Gravity does an equal amount of work with the opposite sign.
+
+For a point mass $M$, substituting $\phi(r)=-GM/r$ gives
+\begin{equation*}
+    \frac{W_{\mathrm{ext},1\to2}}{m}
+    =GM\left(\frac{1}{r_1}-\frac{1}{r_2}\right).
+\end{equation*}
+If $r_2>r_1$, the agent does positive work in moving the particle farther from the source. In particular, to take the particle from a distance $r$ to infinity, the agent must supply an energy $GM/r$ per unit mass. This work increases the gravitational potential energy of the system.
+
+Reversing the motion gives a physical interpretation of the potential itself. With $\phi(\infty)=0$, the work per unit mass done by the agent in slowly bringing the particle from infinity to $r$ is
+\begin{equation}
+    \frac{W_{\mathrm{ext},\infty\to r}}{m}
+    =\phi(r)-\phi(\infty)=-\frac{GM}{r}.
+\end{equation}
+As the particle moves inward, gravity does positive work. By exerting an outward force during the inward displacement, the agent does negative work and removes the energy that the particle would otherwise gain as kinetic energy.
+
+\subsection{Gravitational Potential Energy}
+
+The gravitational potential energy $U$ of a particle of mass $m$ in a prescribed gravitational field is
+\begin{equation}
+    \boxed{U(\vb{r})=m\phi(\vb{r}).}
+\end{equation}
+For a particle of constant mass, the gravitational force follows directly from this relation,
+\begin{equation}
+    \vb{F}=m\vb{g}=-m\grad\phi,
+    \qquad
+    \boxed{\vb{F}=-\grad U.}
+\end{equation}
+For a point source, $U(r)=-GMm/r$. Both $\phi$ and $U$ increase as the separation increases. With zero potential at infinity, they are negative at every finite $r>0$ and approach zero from below as $r\to\infty$, as illustrated for $\phi$ in Figure~\ref{fig:point_mass_potential_curve}.
+
+\begin{figure}[htbp]
+    \centering
+    \setlength{\unitlength}{0.85mm}
+    \begin{picture}(87,49)
+        \put(7,40){\vector(1,0){74}}
+        \put(12,2){\vector(0,1){45}}
+        \put(3,44){$\phi(r)$}
+        \put(83,39){$r$}
+        \put(7,36){$0$}
+        \qbezier(16,3)(16.8,10.4)(18,15.33)
+        \qbezier(18,15.33)(20,23.56)(24,27.67)
+        \qbezier(24,27.67)(28,31.78)(36,33.83)
+        \qbezier(36,33.83)(44,35.89)(60,36.92)
+        \qbezier(60,36.92)(68,37.43)(80,37.82)
+    \end{picture}
+    \caption{Gravitational potential of a point mass. The slope is positive, so the radial field $g_r=-d\phi/dr$ points inward. As the curve flattens with increasing distance, the field becomes weaker.}
+    \label{fig:point_mass_potential_curve}
+\end{figure}
+
+\subsection{Gravitational Energy of an Extended Body}
+
+We often speak of the potential energy of the particle when the source of the field is fixed. More precisely, $U=m\phi$ describes the energy of the interaction between the particle and the source. In this sense, energy supplied by an agent that separates the two masses can be thought of as stored in their gravitational field.
+
+An extended body also has gravitational potential energy because its own mass elements attract one another. Imagine assembling the body by slowly bringing its elements together from rest at infinity. Gravity does positive work during assembly, and the body's \emph{gravitational self-energy} is negative relative to the dispersed state. The magnitude of this energy is the work that must be supplied against gravity to separate all the elements again and leave them at rest infinitely far apart.
+
+For example, when a cloud of interstellar gas contracts to form a star, its gravitational potential energy decreases. Part of the energy released heats the gas, and part escapes as electromagnetic radiation. In the problems considered here, we assume that the internal mass distribution of each body remains fixed. Its gravitational self-energy is then constant, even when its potential energy of interaction with another body changes.
 
 
 \section{Worked Examples}
+
+\subsection{Gravitational Potential of a Homogeneous Spherical Shell}
+
+A spherical shell of uniform volume density $\rho$ has inner radius $b$ and outer radius $a$, with $0<b<a$. Find the gravitational potential $\phi(R)$ at a distance $R$ from its center, taking $\phi(\infty)=0$. Hence determine the gravitational field outside the shell, in the empty cavity, and within the shell material.
+
+\textbf{Solution.} By spherical symmetry, the potential depends only on $R$. Choose the polar axis to pass through the observation point $P$. Let $r'$ be the distance from the center $O$ to a source element and let $s$ be the distance from that element to $P$. The distinction matters because $r'$ determines the volume element, whereas $s$ appears in the potential.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/shell_integration_geometry.pdf}
+    \caption{Integration geometry for a homogeneous spherical shell of inner
+    radius $b$ and outer radius $a$.
+    (a) The observation point $P$ lies on the polar axis at distance $R$
+    from the center $O$. A mass element $dm'$ has radial coordinate $r'$
+    and polar angle $\theta'$. Its distance $s$ from $P$ satisfies
+    $s^2=R^2+r'^2-2Rr'\cos\theta'$.
+    (b) When $P$ lies within the shell material, the dashed sphere through
+    $P$ divides the radial integral into two parts, $b<r'<R$ and $R<r'<a$.}
+    \label{fig:thick_shell_geometry}
+\end{figure}
+
+In spherical coordinates, $dm'=\rho\,r'^2\sin\theta'\,dr'\,d\theta'\,d\varphi'$. From Figure~\ref{fig:thick_shell_geometry}(a), the law of cosines gives
+\[
+ s^2=R^2+r'^2-2Rr'\cos\theta'.
+\]
+Since $s$ is independent of the azimuthal angle $\varphi'$, integration over that angle gives a factor $2\pi$. The potential becomes
+\[
+ \phi(R)=-G\int\frac{dm'}{s}
+ =-2\pi G\rho\int_b^a r'^2\,dr'\int_0^\pi\frac{\sin\theta'}{s}\,d\theta'.
+\]
+To perform the angular integral, hold $R>0$ and $r'$ fixed and differentiate the cosine relation. This gives $s\,ds=Rr'\sin\theta'\,d\theta'$. As $\theta'$ increases from $0$ to $\pi$, the distance $s$ increases from $|R-r'|$ to $R+r'$. Hence
+\begin{equation}
+ \phi(R)=-\frac{2\pi G\rho}{R}\int_b^a r'\,dr'
+          \int_{|R-r'|}^{R+r'}ds
+        =-\frac{2\pi G\rho}{R}\int_b^a r'\bigl(R+r'-|R-r'|\bigr)\,dr'.
+ \label{eq:thick_shell_radial_integral}
+\end{equation}
+The three cases arise from the lower limit $|R-r'|$.
+
+\paragraph{Outside the shell ($R\geq a$).}
+Every source layer has $r'\leq R$, so $|R-r'|=R-r'$. The bracket in Eq.~\eqref{eq:thick_shell_radial_integral} reduces to $2r'$. Therefore
+\[
+ \phi(R)=-\frac{4\pi G\rho}{R}\int_b^a r'^2\,dr'
+        =-\frac{4\pi G\rho}{3R}(a^3-b^3).
+\]
+Since $M=(4\pi\rho/3)(a^3-b^3)$ is the total mass, the exterior potential is that of a point mass at the center,
+\[
+ \boxed{\phi(R)=-\frac{GM}{R}.}
+\]
+
+\paragraph{In the cavity ($0\leq R\leq b$).}
+Now $r'\geq R$ for every layer, so $|R-r'|=r'-R$. The bracket reduces to $2R$, which cancels the factor $1/R$. Thus
+\[
+ \boxed{\phi(R)=-4\pi G\rho\int_b^a r'\,dr'
+              =-2\pi G\rho(a^2-b^2).}
+\]
+The potential has the same value everywhere in the cavity, including at the center by continuity. A particle can therefore move between any two points in the cavity with zero work done by gravity.
+
+\paragraph{Within the shell material ($b<R<a$).}
+The sign of $R-r'$ now changes within the integration range. Split the shell at the sphere through $P$, as in Figure~\ref{fig:thick_shell_geometry}(b). For the inner part, $P$ is exterior to every source layer. For the outer part, $P$ is in the cavity of every layer. Their contributions are
+\begin{align*}
+ \phi_{\mathrm{inner}}(R)
+ &=-\frac{4\pi G\rho}{R}\int_b^R r'^2\,dr'
+   =-\frac{4\pi G\rho}{3R}(R^3-b^3),\\
+ \phi_{\mathrm{outer}}(R)
+ &=-4\pi G\rho\int_R^a r'\,dr'
+   =-2\pi G\rho(a^2-R^2).
+\end{align*}
+Adding them gives
+\[
+ \boxed{\phi(R)=-4\pi G\rho
+ \left(\frac{a^2}{2}-\frac{b^3}{3R}-\frac{R^2}{6}\right).}
+\]
+At $R=b$, this expression gives the constant cavity potential. At $R=a$, it gives $-GM/a$, in agreement with the exterior result.
+
+\paragraph{Gravitational field.}
+By spherical symmetry, $\mathbf{g}=g_R\hat{\mathbf r}$, where $\hat{\mathbf r}$ points radially outward. Differentiating the potential in each region gives
+\[
+ \boxed{g_R(R)=-\frac{d\phi}{dR}=
+ \begin{cases}
+  0, & 0\leq R\leq b,\\[3pt]
+  -\dfrac{4\pi G\rho}{3}\left(R-\dfrac{b^3}{R^2}\right), & b<R<a,\\[7pt]
+  -\dfrac{GM}{R^2}, & R\geq a.
+ \end{cases}}
+\]
+Within the material, the middle expression can be written as $-GM_{\mathrm{enc}}(R)/R^2$, where $M_{\mathrm{enc}}(R)=(4\pi\rho/3)(R^3-b^3)$. Each layer exterior to $P$ contributes a constant potential throughout its cavity and therefore produces zero field at $P$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.15cm,y=1.35cm,>=stealth,font=\small]
+% x=R/a; both curves below use b/a=1/2.
+\begin{scope}[yshift=2.65cm]
+\fill[gray!13] (.5,0) rectangle (1,1.56);
+\draw[->] (0,0)--(2.85,0) node[right] {$R$};
+\draw[->] (0,0)--(0,1.7) node[above] {$-\phi$};
+\draw[dashed,gray] (0,1)--(1,1);
+\node[left] at (0,1) {$GM/a$};
+\draw[very thick,teal!70!black] (0,{9/7})--(.5,{9/7})
+ plot[domain=.5:1,samples=60] (\x,{(1.5-.125/\x-.5*\x*\x)/.875})
+ plot[domain=1:2.7,samples=70] (\x,{1/\x});
+\foreach \x/\lab in {0/0,.5/b,1/a}
+ \draw (\x,0)--++(0,-.045) node[below] {$\lab$};
+\end{scope}
+\fill[gray!13] (.5,0) rectangle (1,1.12);
+\draw[->] (0,0)--(2.85,0) node[right] {$R$};
+\draw[->] (0,0)--(0,1.27) node[above] {$|\mathbf g|$};
+\draw[dashed,gray] (0,1)--(1,1);
+\node[left] at (0,1) {$GM/a^2$};
+\draw[very thick,teal!70!black] (0,0)--(.5,0)
+ plot[domain=.5:1,samples=60] (\x,{(\x-.125/(\x*\x))/.875})
+ plot[domain=1:2.7,samples=70] (\x,{1/(\x*\x)});
+\foreach \x/\lab in {0/0,.5/b,1/a}
+ \draw (\x,0)--++(0,-.045) node[below] {$\lab$};
+\end{tikzpicture}
+\caption{Radial profiles for $b=a/2$. The shaded interval is the shell material. The upper panel shows $-\phi$, which is positive and constant in the cavity. The field magnitude rises from zero at $b$ to $GM/a^2$ at $a$. Outside the shell, the two curves decrease as $1/R$ and $1/R^2$, respectively.}
+\label{fig:thick_shell_profiles}
+\end{figure}
 
 \subsection{Newton's Discovery of the Inverse-Square Law}
 
@@ -503,5 +694,205 @@ a period $T$.
     gravitational attraction that causes objects to fall
     toward Earth's surface.
 \end{enumerate}
+
+\subsection{Gravitational Field of a Homogeneous Solid Sphere}
+
+A solid sphere of radius $R$ has uniform mass density $\rho$. Find the gravitational field at a distance $r$ from its center, both inside and outside the sphere. At what distance is the field strongest?
+
+\textbf{Solution.} Imagine dividing the sphere into thin concentric shells. By the shell theorem, each shell produces zero field at points inside it. At exterior points, it produces the same field as a point mass at its center. Thus, for an observation point $P$ at distance $r>0$, only the mass $M_{\mathrm{enc}}(r)$ enclosed within radius $r$ contributes to the field:
+\begin{equation*}
+    \mathbf{g}(\mathbf{r})=-\frac{G M_{\mathrm{enc}}(r)}{r^2}\hat{\mathbf r}.
+\end{equation*}
+Here $\hat{\mathbf r}$ points radially outward, so the minus sign indicates that the field points toward the center.
+
+\paragraph{Inside the sphere ($0<r<R$).}
+The enclosed mass occupies the sphere of radius $r$ shown in Figure~\ref{fig:solid_sphere_geometry}. Since the density is constant, this mass is
+\[
+    M_{\mathrm{enc}}(r)=\rho\,\frac{4\pi r^3}{3}.
+\]
+Substitution gives
+\[
+    \boxed{\mathbf{g}(\mathbf{r})=-\frac{G}{r^2}\left(\frac{4\pi}{3}\rho r^3\right)\hat{\mathbf r}
+    =-\frac{4\pi}{3}G\rho r\,\hat{\mathbf r}.}
+\]
+The enclosed mass grows as $r^3$. After division by $r^2$, the field magnitude therefore grows linearly with $r$. At the center, contributions from opposite directions cancel and $\mathbf{g}(\mathbf{0})=\mathbf{0}$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.36\linewidth]{figures/solid_sphere_geometry.pdf}
+    \caption{Cross section through the center $O$ and an interior observation point $P$. The outer circle is the surface of the solid sphere, of radius $R$. The dashed circle bounds the shaded sphere of radius $r=OP$, whose mass determines the field at $P$.}
+    \label{fig:solid_sphere_geometry}
+\end{figure}
+
+\paragraph{Outside the sphere ($r\geq R$).}
+The enclosed mass is now the total mass $M=(4\pi/3)\rho R^3$. Hence
+\[
+    \boxed{\mathbf{g}(\mathbf{r})=-\frac{GM}{r^2}\hat{\mathbf r}
+    =-\frac{4\pi}{3}G\rho\,\frac{R^3}{r^2}\hat{\mathbf r}.}
+\]
+As $r$ increases beyond the surface, the enclosed mass stays constant and the field magnitude decreases as $1/r^2$.
+
+\paragraph{Field at the surface.}
+The interior and exterior expressions agree at $r=R$. Since the field magnitude increases up to the surface and decreases beyond it, its maximum value is
+\[
+    |\mathbf{g}(R)|=\frac{4\pi}{3}G\rho R=\frac{GM}{R^2}.
+\]
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.70\linewidth]{figures/solid_sphere_field.pdf}
+    \caption{Magnitude of the gravitational field as a function of distance from the center. The straight interior branch meets the exterior inverse-square curve at the surface, $r=R$.}
+    \label{fig:solid_sphere_field}
+\end{figure}
+
+\subsection{Planetary Orbits and Galaxy Rotation Curves}
+
+ How does the orbital speed of a planet depend on its distance from the Sun? Many spiral galaxies have outer regions in which stars and gas move on nearly circular orbits with approximately the same speed over a wide range of radii. What does this tell us about the distribution of mass?
+
+\paragraph{A planet orbiting the Sun.}
+The Sun contains about $99.8\%$ of the mass of the solar system. Treat the Sun as a fixed point mass $M_\odot$ and approximate the orbit of a planet of mass $m$ by a circle of radius $R$. Gravity supplies the inward force required for circular motion, so
+\[
+    \frac{GM_\odot m}{R^2}=\frac{mv^2}{R}
+    \qquad\Longrightarrow\qquad
+    \boxed{v(R)=\sqrt{\frac{GM_\odot}{R}}\propto R^{-1/2}.}
+\]
+For example, a planet in a circular orbit four times as far from the Sun moves at half the speed. This decrease in circular speed with orbital radius is called a \emph{Keplerian decline}.
+
+\paragraph{A star orbiting in a spiral galaxy.}
+A spiral galaxy such as the Milky Way has a central bulge and an extended disk containing stars and gas. The Milky Way's stellar disk is roughly $10^5$ light-years across. For an orbit far beyond most of a galaxy's mass, we would again expect approximately $v\propto R^{-1/2}$. The question is whether the observed orbits reach a region where this fixed-mass approximation applies.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.55\linewidth]{figures/spiral_galaxy_geometry.pdf}
+    \caption{Schematic face-on view of a spiral galaxy. The bulge occupies the central region, and the spiral arms lie in the extended disk. The indicated diameter gives the approximate scale of the Milky Way's stellar disk.}
+    \label{fig:orbital_galaxy_geometry}
+\end{figure}
+
+A plot of circular speed against radius is called a \emph{rotation curve}. In many spiral galaxies the speed first rises and then stays approximately constant over a substantial range of outer radii, as illustrated in Figure~\ref{fig:orbital_galaxy_curve}. For two stars in this flat region, doubling the orbital radius leaves the orbital speed nearly unchanged. The more distant star consequently takes about twice as long to complete an orbit.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.65\linewidth]{figures/galaxy_rotation_curve.pdf}
+    \caption{Schematic rotation curve. The solid line illustrates a commonly observed outer plateau. The dashed curve shows the Keplerian decline expected if essentially all the gravitating mass lay well inside the orbit. Its normalization is chosen for comparison.}
+    \label{fig:orbital_galaxy_curve}
+\end{figure}
+
+\paragraph{What mass distribution gives a flat rotation curve?}
+To estimate the mass required, approximate the total gravitating matter by a spherically symmetric distribution. The shell theorem then gives
+\[
+    \frac{G M_{\mathrm{enc}}(R)}{R^2}=\frac{v^2(R)}{R},
+    \qquad
+    M_{\mathrm{enc}}(R)=\frac{R\,v^2(R)}{G}.
+\]
+In the region where $v(R)\simeq v_0$ is nearly constant, we obtain
+\[
+    \boxed{M_{\mathrm{enc}}(R)\simeq\frac{v_0^2}{G}\,R.}
+\]
+Thus, doubling the radius within the flat region approximately doubles the inferred enclosed mass. This inference uses spherical symmetry. A detailed calculation includes the gravitational field of the flattened stellar and gas disk separately.
+
+When the observed stars and gas cannot supply the gravity required by the measured speeds, an extended \emph{dark matter halo} provides the standard explanation. The rotation curve constrains the mass distribution of the galaxy over the measured radii. The estimate that dark matter accounts for about $85\%$ of the matter in the universe comes from independent cosmological observations.
+
+\subsection{Gravitational Force on the Axis of a Uniform Disk}
+
+A thin uniform disk has mass $M$ and radius $a$. Find the gravitational force on a particle of mass $m$ located on the symmetry axis at a height $z>0$ above the disk.
+
+\textbf{Solution.} Place the disk in the plane $z=0$, with its center at the origin. Its surface mass density is $\sigma=M/(\pi a^2)$. Divide the disk into concentric rings. A ring of radius $x$ and infinitesimal width $dx$ has area $dA=2\pi x\,dx$ and mass $dm=\sigma\,2\pi x\,dx$. Every point on this ring is at the same distance $r=\sqrt{z^2+x^2}$ from the particle. We can therefore write the potential of the entire ring in a single step,
+\[
+    d\phi=-G\frac{dm}{r}
+    =-2\pi G\sigma\,\frac{x\,dx}{\sqrt{z^2+x^2}}.
+\]
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.56\linewidth]{figures/disk_annulus.pdf}
+    \caption{Geometry of the disk and the test mass. The shaded annulus has radius $x$ and width $dx$, exaggerated for visibility. The ring radius $x$ and the axial distance $z$ are the legs of a right triangle with hypotenuse $r$.}
+    \label{fig:disk_axial_annulus}
+\end{figure}
+
+Taking the potential to vanish at infinity, we add the contributions from $x=0$ to $x=a$. With $u=z^2+x^2$ and $du=2x\,dx$, this gives
+\begin{align*}
+    \phi(z)
+    &=-2\pi G\sigma\int_0^a\frac{x\,dx}{\sqrt{z^2+x^2}}
+      =-\pi G\sigma\int_{z^2}^{z^2+a^2}u^{-1/2}\,du\\
+    &=-2\pi G\sigma\left(\sqrt{z^2+a^2}-z\right).
+\end{align*}
+In the last step we used $\sqrt{z^2}=z$ because the particle is above the disk.
+
+For every mass element on a ring, the diametrically opposite element produces an equal and opposite force component parallel to the disk. Only the axial components add. We can therefore find the field from the derivative of the on-axis potential,
+\[
+    g_z=-\frac{d\phi}{dz}
+       =2\pi G\sigma\left(\frac{z}{\sqrt{z^2+a^2}}-1\right).
+\]
+Multiplying by $m$ and substituting $\sigma=M/(\pi a^2)$ gives the force in terms of the specified masses and radius,
+\[
+    \boxed{\mathbf F
+       =-\frac{2GMm}{a^2}
+       \left(1-\frac{z}{\sqrt{z^2+a^2}}\right)\hat{\mathbf z},
+       \qquad z>0.}
+\]
+Since $\sqrt{z^2+a^2}>z$, the force points downward, toward the disk. At the mirror point below the disk, the force has the same magnitude and points upward.
+
+\subsection{Escape Speed from a Planet}
+
+A particle of mass $m$ is launched radially outward from the surface of an isolated, nonrotating, spherically symmetric planet of mass $M$ and radius $R$. Assume $m\ll M$ and neglect atmospheric resistance. After launch, only the planet's gravity acts on the particle.
+\begin{enumerate}
+    \item[(a)] Find the minimum initial speed that allows the particle to escape.
+    \item[(b)] Evaluate this speed for a launch from Earth's surface.
+\end{enumerate}
+
+\paragraph{(a) Escape speed from the surface.}
+Let $r$ be the distance from the planet's center. Choosing the gravitational potential energy to vanish at infinity gives $U(r)=-GMm/r$ for $r\geq R$. As the particle moves outward, its potential energy increases and its kinetic energy decreases. At the minimum speed for escape, the particle can reach arbitrarily large distances, with its speed approaching zero as $r\to\infty$. Its total mechanical energy is therefore zero.
+
+By conservation of energy, the total energy must also be zero at launch. Writing $v_{\mathrm{esc}}$ for the initial speed at this threshold, we obtain
+\[
+    \frac{1}{2}m v_{\mathrm{esc}}^2-\frac{GMm}{R}=0
+    \qquad\Longrightarrow\qquad
+    \boxed{v_{\mathrm{esc}}=\sqrt{\frac{2GM}{R}}.}
+\]
+The particle's mass cancels because both its kinetic energy and the energy needed to escape are proportional to $m$. A smaller launch speed gives negative total energy, so the particle turns back at a finite radius.
+
+\paragraph{(b) Numerical value for Earth.}
+Using Earth's mean radius $R_E=6371\,\mathrm{km}$ and gravitational parameter $GM_E=3.9860\times10^5\,\mathrm{km^3/s^2}$ gives
+\[
+    v_{\mathrm{esc},E}
+    =\sqrt{\frac{2(3.9860\times10^5\,\mathrm{km^3/s^2})}
+                 {6371\,\mathrm{km}}}
+    \approx \boxed{11.2\,\mathrm{km/s}}.
+\]
+This is the initial speed required at Earth's surface in the idealized case of an unpowered flight under Earth's gravity alone.
+
+\subsection{Falling Through a Planet}
+
+Imagine a straight, narrow tunnel passing through the center of a spherical planet of mass $M$, radius $R$, and uniform density. You step into the tunnel from rest at one end. Assume that the planet does not rotate, that the tunnel is evacuated, and that the mass removed in digging it is negligible.
+\begin{enumerate}
+    \item[(a)] What kind of motion do you undergo, and what is its period?
+    \item[(b)] Estimate this period for an idealized Earth with uniform density. How long would it take to reach the opposite surface?
+\end{enumerate}
+
+\paragraph{(a) Equation of motion and period.}
+Choose a coordinate $x$ along the tunnel, with the origin at the planet's center and $x=R$ at the entrance. The distance from the center is $r=|x|$. By the shell theorem, the spherical layers outside radius $r$ exert zero net force on you. Since the density is uniform, the mass enclosed within radius $r$ is
+\[
+    M_{\mathrm{enc}}(r)=M\left(\frac{r}{R}\right)^3.
+\]
+Thus the magnitude of the gravitational acceleration is $GM_{\mathrm{enc}}(r)/r^2=GMr/R^3$ for $r>0$. Its direction is always toward the center. In terms of the signed coordinate $x$, the equation of motion on both sides of the center is therefore
+\[
+    \ddot{x}=-\frac{GM}{R^3}x.
+\]
+The acceleration is proportional to the displacement and points in the opposite direction. This is \emph{simple harmonic motion}, with angular frequency and period
+\[
+    \omega=\sqrt{\frac{GM}{R^3}},
+    \qquad
+    \boxed{T=2\pi\sqrt{\frac{R^3}{GM}}.}
+\]
+The initial conditions $x(0)=R$ and $\dot{x}(0)=0$ give $x(t)=R\cos(\omega t)$. At $t=T/4$ you pass through the center at your greatest speed. At $t=T/2$ you reach the opposite surface, $x=-R$, momentarily at rest. Gravity then draws you back, and at $t=T$ you return to your starting point.
+
+\paragraph{(b) Numerical estimate for Earth.}
+Using Earth's mean radius $R_E=6371\,\mathrm{km}$ and gravitational parameter $GM_E=3.9860\times10^5\,\mathrm{km^3/s^2}$ gives
+\[
+    T=2\pi\sqrt{\frac{(6371\,\mathrm{km})^3}
+                           {3.9860\times10^5\,\mathrm{km^3/s^2}}}
+      \approx 5.06\times10^3\,\mathrm{s}
+      \approx \boxed{84.3\,\mathrm{min}}.
+\]
+The trip to the opposite surface takes half a period, approximately $42.2\,\mathrm{min}$. These times refer to the uniform-density model. Earth's density varies with depth, so its interior gravitational acceleration does not obey the same linear law throughout.
 
 \end{document}
