@@ -19,23 +19,30 @@
 \begin{document}
 \maketitle
 
+In 1687, Isaac Newton published his law of universal gravitation.
+According to this law, every particle of matter attracts every other particle with a force whose magnitude is directly proportional to the product of their masses and inversely proportional to the square of the distance between them. To see why the word \emph{universal} matters, consider a stone released from rest near Earth's surface and the Moon in its orbit. Earth's gravity causes both to accelerate toward its center. The stone falls to the ground. The Moon has a tangential velocity, and Earth's attraction continuously bends its path into an orbit. In this sense, the Moon is also in free fall.
 
-In 1687, Isaac Newton published the law of universal gravitation. According to this law, every particle of matter attracts every other particle with a force whose magnitude is directly proportional to the product of their masses and inversely proportional to the square of the distance between them. Consider two point particles of masses $M$ and $m$. Let $\vb{r}$ denote the position vector of the particle of mass $m$ relative to the particle of mass $M$. The gravitational force exerted by $M$ on $m$ is given by
+In earlier chapters, we described free fall near Earth's surface by taking the gravitational acceleration $g$ to be constant. Newton's law now allows us to ask where this value comes from and how it changes with altitude. We begin with the force between two point particles and use the principle of superposition to add the contributions from the different parts of an extended body. This leads naturally to the gravitational field and explains why, over a sufficiently small region near Earth's surface, gravity can be treated as uniform.
+
+
+\section{Universal Gravitation}
+
+ Consider two point particles of masses $M$ and $m$ as shown in Figure \ref{fig:gravitational_force}. Let $\vb{r}$ denote the position vector of the particle of mass $m$ relative to the particle of mass $M$. The gravitational force exerted by $M$ on $m$ is given by
 \begin{equation}
     \vb{F}=-G\frac{Mm}{r^2}\vu{r},
     \label{eq:newton_gravitational_law}
 \end{equation}
-where $r=|\vb{r}|$, $\vu{r}=\vb{r}/r$, and $G$ is the universal gravitational constant. The negative sign indicates that the gravitational force is attractive, pointing in the direction opposite to $\vb{r}$.
+where $r=|\vb{r}|$, $\vu{r}=\vb{r}/r$, and $G$ is the universal gravitational constant. The negative sign indicates that the gravitational force is attractive, pointing in the direction opposite to $\vb{r}$. Note that this law is symmetric: the force exerted by $m$ on $M$ has the same magnitude but points in the opposite direction, in accordance with Newton's third law. Consequently, the gravitational force is a central force, it is only defined for point particles, and is always directed along the line joining the two particles.
 
-\begin{figure}[htbp]
+\begin{figure}[h!]
     \centering
-    \includegraphics[width=0.95\textwidth]{figures/gravitational_force.png}
-    \caption{Gravitational force exerted by a point particle of mass
-    $M$ on a point particle of mass $m$. The force points toward the
-    source of the gravitational interaction.}
+    \includegraphics[width=0.7\linewidth]{figures/gravitational_force_two_masses.pdf}
+    \caption{The separation vector $\vb{r}$ points from $M$ to $m$.
+    The gravitational force exerted by $M$ on $m$ points back toward $M$,
+    so $\vb{F}=-(GMm/r^2)\vu{r}$, where $r$ is the distance between
+    the two centers.}
     \label{fig:gravitational_force}
 \end{figure}
-
 The universal gravitational constant has the approximate value
 \[
     G\approx 6.674\times10^{-11}\,\mathrm{N\,m^2/kg^2}.
@@ -51,7 +58,7 @@ $N$ point particles of masses $M_1,M_2,\ldots,M_N$. The total
 force acting on the particle is the vector sum of the individual
 forces:
 \begin{equation}
-    \boxed{\vb{F}_{\mathrm{tot}}=\sum_{i=1}^{N}\vb{F}_i.}
+    \vb{F}_{\mathrm{tot}}=\sum_{i=1}^{N}\vb{F}_i.
 \end{equation}
 This is known as the \textit{principle of superposition}. Each
 individual gravitational interaction contributes independently to
@@ -63,33 +70,30 @@ particle. The relative position vector from the $i$th source
 particle to the particle of mass $m$ is $\vb{r}-\vb{r}_i$.
 Using Newton's law of universal gravitation, we obtain
 \begin{equation}
-    \boxed{
         \vb{F}_{\mathrm{tot}}(\vb{r})
         =-Gm\sum_{i=1}^{N}M_i
         \frac{\vb{r}-\vb{r}_i}{|\vb{r}-\vb{r}_i|^3}.
-    }
     \label{eq:gravitational_superposition}
 \end{equation}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.72\textwidth]{figures/gravitational_superposition.png}
-    \caption{Gravitational forces exerted by three point particles on
-    a particle of mass $m$. The total gravitational force is obtained
-    by vectorially adding the individual forces.}
+    \includegraphics[width=\linewidth]{figures/gravitational_superposition_panels.pdf}
+    \caption{Gravitational attraction and superposition.
+    (a) The separation vector $\vb{s}_i=\vb{r}-\vb{r}_i$ points
+    from the source $M_i$ to the particle $m$. The force $\vb{F}_i$
+    on $m$ points back toward $M_i$.
+    (b) For three source particles, the total force on $m$ is
+    $\vb{F}_{\mathrm{tot}}=\vb{F}_1+\vb{F}_2+\vb{F}_3$.}
     \label{fig:gravitational_superposition}
 \end{figure}
-
 The principle of superposition allows us to extend Newton's law of
 universal gravitation from point particles to extended bodies by
 treating them as collections of infinitesimal mass elements.
 
 \subsection{Gravitational Force Due to a Continuous Mass Distribution}
 
-Consider an extended body occupying a volume $V$, with a mass
-density $\rho(\vb{r}')$. Here, $\vb{r}'$ denotes the position vector
-of an infinitesimal volume element $dV'$ within the body. The mass
-contained in this volume element is
+Consider an extended body occupying a volume $V$, with a mass density $\rho(\vb{r}')$. Here, $\vb{r}'$ denotes the position vector of an infinitesimal volume element $dV'$ within the body. The mass contained in this volume element is
 \begin{equation}
     dm'=\rho(\vb{r}')\,dV'.
 \end{equation}
@@ -146,29 +150,19 @@ continuous mass distribution on a point particle.
 
 \section{The Gravitational Field}
 
-Rather than describing the gravitational interaction in terms of the
-force acting on a particular particle, it is often more convenient
-to introduce the concept of a \textit{gravitational field}.
-
-The gravitational field at a point in space is defined as the
-gravitational force per unit mass acting on a test particle placed
-at that point:
+Rather than describing the gravitational interaction in terms of the force acting on a particular particle, it is often more convenient to introduce the concept of a \textit{gravitational field}. The gravitational field at a point in space is defined as the gravitational force per unit mass acting on a test particle placed at that point:
 \begin{equation}
-    \boxed{\vb{g}(\vb{r})=\frac{\vb{F}(\vb{r})}{m}.}
+    \vb{g}(\vb{r})=\frac{\vb{F}(\vb{r})}{m}.
     \label{eq:gravitational_field_definition}
 \end{equation}
 Consequently, the gravitational force acting on a particle of mass
 $m$ at position $\vb{r}$ is given by
 \begin{equation}
-    \boxed{\vb{F}(\vb{r})=m\vb{g}(\vb{r}).}
+    \vb{F}(\vb{r})=m\vb{g}(\vb{r}).
 \end{equation}
 
 The gravitational field is a vector field that assigns a vector
-$\vb{g}(\vb{r})$ to every point in space where the field is defined.
-Its value is determined by the source mass distribution and is
-independent of the mass of the test particle.
-
-The SI unit of the gravitational field is
+$\vb{g}(\vb{r})$ to every point in space where the field is defined. Its value is determined by the source mass distribution and is independent of the mass of the test particle. The SI unit of the gravitational field is
 \begin{equation*}
     [\vb{g}]=\frac{\mathrm{N}}{\mathrm{kg}}
     =\frac{\mathrm{m}}{\mathrm{s}^2}.
