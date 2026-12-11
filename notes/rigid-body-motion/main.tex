@@ -7,6 +7,72 @@
 \usepackage{graphicx}
 \usepackage{physics}
 \usepackage{bm}
+\usepackage{pgfplots}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\pgfplotsset{compat=1.18}
+
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+
+\definecolor{optionalcolor}{HTML}{60758A}
+
+\newcounter{optionalreading}
+
+\NewDocumentEnvironment{optionalreading}{m}
+{
+    \stepcounter{optionalreading}
+    \edef\optionalid{optional-end-\arabic{optionalreading}}
+
+    \begin{tcolorbox}[
+        enhanced,
+        breakable,
+        frame hidden,
+        interior hidden,
+        borderline west={1pt}{0pt}{optionalcolor},
+        sharp corners,
+        boxrule=0pt,
+        boxsep=0pt,
+        left=12pt,
+        right=0pt,
+        top=5pt,
+        bottom=5pt,
+        before skip=12pt,
+        after skip=12pt
+    ]
+
+    \noindent
+    {\footnotesize\sffamily\bfseries
+        \color{optionalcolor} OPTIONAL READING}
+    \hfill
+    \hyperlink{\optionalid}{
+        \footnotesize\sffamily
+        \textcolor{optionalcolor}{
+            Skip to main text $\downarrow$
+        }
+    }
+
+    \par\smallskip
+    \noindent{\large\bfseries #1}
+    \par\medskip
+}
+{
+    \par\medskip
+    \noindent\hfill
+    \hypertarget{\optionalid}{
+        \footnotesize\sffamily
+        \textcolor{optionalcolor}{
+            End of optional reading
+            \enspace\rule{0.7ex}{0.7ex}
+        }
+    }
+
+    \end{tcolorbox}
+}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.75em}
@@ -19,5 +85,304 @@
 
 \begin{document}
 \maketitle
+
+A wheel rolling along a straight road has a center that moves in a straight line, yet a point on its rim follows a curved path. To describe both motions, we model the wheel as a \emph{rigid body}, a system of particles whose distances from one another remain constant. This constraint allows us to describe the motion of the entire body once we know how one point moves and how the body rotates.
+
+ In this chapter, we will explore the dynamics of rigid bodies, focusing on their kinetic energy and the equations of motion that govern their behavior. We begin by asking how much kinetic energy is associated with each part of the motion.
+
+\section{Rotational Kinetic energy and the Inertia Tensor}
+
+Consider a rigid body made up of $n$ particles with masses $m_1,\ldots,m_n$. If the body rotates with an instantaneous angular velocity $\bm{\omega}(t)$ about a point fixed in the rotating coordinate system and if this point moves with a linear velocity $\vb{V}$ with respect to an inertial frame, then the instantaneous velocity of the $\alpha$-th particle in the inertial frame is given by
+\[
+    \vb{v}_\alpha = \vb{V} + \vb{v}_r + \bm{\omega} \times \vb{r}_\alpha,
+\]
+However, since we consider a rigid body, the particles making up the body do not move relative to one another; they all rotate about the same axis with the same angular velocity. Also, their positions in the rotating frame are fixed, so $\vb{v}_r = 0$. Therefore, we can write
+\begin{equation}
+    \vb{v}_\alpha = \vb{V} + \bm{\omega} \times \vb{r}_\alpha.
+\end{equation} 
+From now on we will call rotating frame a \emph{body-fixed frame}. In this frame coordinate axis are stick to the rigid body and rotate with it. We can write the total energy of the rigid body as the sum of the kinetic energies of its constituent particles:
+\begin{align*}
+    K &= \sum_{\alpha=1}^{n} \frac{1}{2} m_\alpha \vb{v}_\alpha^2 \\
+    &= \sum_{\alpha=1}^{n} \frac{1}{2} m_\alpha \left( \vb{V} + \bm{\omega} \times \vb{r}_\alpha \right)^2 \\
+    &= \sum_{\alpha=1}^{n} \frac{1}{2} m_\alpha \left[ V^2 + 2 \vb{V} \cdot (\bm{\omega} \times \vb{r}_\alpha) + (\bm{\omega} \times \vb{r}_\alpha)^2 \right] \\
+    &= \frac{1}{2} M V^2
+    + \sum_{\alpha=1}^{n} m_\alpha \vb{V} \cdot (\bm{\omega} \times \vb{r}_\alpha)
+    + \sum_{\alpha=1}^{n} \frac{1}{2} m_\alpha (\bm{\omega} \times \vb{r}_\alpha)^2,
+\end{align*}
+where $M = \sum_{\alpha=1}^{n} m_\alpha$ is the total mass of the rigid body. This is a general expression for the kinetic energy and it is valid for any choice of origin in the rotating frame. But if we make the origin of the body-fixed frame coincide with the center of mass of the rigid body, then we have
+\[
+    M\vb{r}_{cm} = \sum_{\alpha=1}^{n} m_\alpha \vb{r}_\alpha = 0 \implies \vb{V} \cdot (\bm{\omega} \times \sum_{\alpha=1}^{n} m_\alpha \vb{r}_\alpha) = 0
+\]
+and the second term in the expression for $K$ vanishes. In other words, if we measure all the distances in body-fixed frame from the center of mass, $M\vb{r}_{cm}$ vanishes. Therefore, we can write
+\begin{equation}
+    K = \frac{1}{2} M V^2 + \sum_{\alpha=1}^{n} \frac{1}{2} m_\alpha (\bm{\omega} \times \vb{r}_\alpha)^2.
+\end{equation}
+Here, the first term is the kinetic energy associated with the translational motion of the center of mass, while the second term is the kinetic energy associated with the rotational motion about the center of mass. Therefore, choosing the center of mass as the origin of the body-fixed frame allows us to separate the kinetic energy into translational and rotational components:
+\[
+K = K_{trans} + K_{rot} 
+\]
+Now, let us focus on the second term, which is the kinetic energy associated with the rotational motion about the center of mass. Observe that to calculate $(\bm{\omega} \times \vb{r}_\alpha)^2$, we need to calculate the cross product of the angular velocity with the position vector of the $\alpha$-th particle. To calculate the rotational kinetic energy, we need to find the square of the magnitude of this cross product, and do the same for all the particles in the rigid body and consider the weighted sum of these squares with respect to the half masses of the particles. This is a tedious task, but we can make it a little bit more fun(!) by introducing the concept of the \emph{moment of inertia}. We will reexpress $K_{rot}$ by considering the following identity:
+\[
+    (\vb{A} \times \vb{B})^2 = A^2 B^2 - (\vb{A} \cdot \vb{B})^2,
+\]
+where $\vb{A}$ and $\vb{B}$ are any two vectors. 
+
+\begin{optionalreading}{Proof of the identity $(\vb{A} \times \vb{B})^2 = A^2 B^2 - (\vb{A} \cdot \vb{B})^2$}
+To prove the identity, we start with the definition of the cross product and dot product:
+\[
+    (\vb{A} \times \vb{B})^2 = |\vb{A} \times \vb{B}|^2 = (AB\sin\theta)^2 = A^2B^2\sin^2\theta,
+\]
+where $\theta$ is the angle between $\vb{A}$ and $\vb{B}$. On the other hand,
+\[
+    (\vb{A} \cdot \vb{B})^2 = (AB\cos\theta)^2 = A^2B^2\cos^2\theta.
+\]
+Adding these two equations, we get
+\[
+    (\vb{A} \times \vb{B})^2 + (\vb{A} \cdot \vb{B})^2 = A^2B^2(\sin^2\theta + \cos^2\theta) = A^2B^2.
+\]
+Rearranging, we obtain the desired identity:
+\[
+    (\vb{A} \times \vb{B})^2 = A^2B^2 - (\vb{A} \cdot \vb{B})^2.
+\]
+\end{optionalreading}
+
+By using this identity, we can rewrite the rotational kinetic energy as
+\begin{align*}
+    K_{rot} &= \sum_{\alpha=1}^{n} \frac{1}{2} m_\alpha (\bm{\omega} \times \vb{r}_\alpha)^2 \\
+    &= \sum_{\alpha=1}^{n} \frac{1}{2} m_\alpha \left[ \omega^2 r_\alpha^2 - (\bm{\omega} \cdot \vb{r}_\alpha)^2 \right].
+\end{align*}
+In this expression, we still have the vectors $\bm{\omega}$ and $\vb{r}_\alpha$, on their own, which makes it difficult to calculate the rotational kinetic energy. To operate with vectors, we express them in terms of their components along the coordinate axes. Therefore, we will express $K_{rot}$ by using the components $\omega_i$ and $r_{\alpha,i}$ of the vectors $\bm{\omega}$ and $\vb{r}_\alpha$ along the coordinate axes. Let us denote the components of $\vb{r}_\alpha$ and $\bm{\omega}$ in the body-fixed frame as
+\begin{align*}
+    \bm{\omega} &= (\omega_x, \omega_y, \omega_z) \coloneq (\omega_{1}, \omega_{2}, \omega_{3}) \\
+    \vb{r}_\alpha &= (x_\alpha, y_\alpha, z_\alpha) \coloneq (x_{\alpha,1}, x_{\alpha,2}, x_{\alpha,3})
+\end{align*}
+Therefore, we can write the rotational kinetic energy as
+\begin{align}
+    K_{rot} &= \sum_{\alpha} \frac{1}{2} m_\alpha \left[ (\omega_1^2 + \omega_2^2 + \omega_3^2)(x_{\alpha,1}^2 + x_{\alpha,2}^2 + x_{\alpha,3}^2) - (\omega_1 x_{\alpha,1} + \omega_2 x_{\alpha,2} + \omega_3 x_{\alpha,3})^2 \right] \\
+    &= \sum_{\alpha} \frac{1}{2} m_\alpha \left[\left( \sum_i \omega_i^2 \right) \left( \sum_k x_{\alpha,k}^2 \right) - \left( \sum_i \omega_i x_{\alpha,i} \right) \left( \sum_j \omega_j x_{\alpha,j} \right) \right]
+    \label{eq:rotational-kinetic-energy-components}
+\end{align}
+where I dropped the bounds of the summations on purpose for clarity; so you better keep in mind that $\alpha=1,2,\ldots,n$ referring to the particles, and $i,j,k=1,2,3$ referring to the coordinate axes. I will simplify this expression by making use of a mathematical tool called the \emph{Kronecker delta}, which is defined as
+\[
+    \delta_{ij} \coloneqq \begin{cases}
+        1 & \text{if } i = j \\
+        0 & \text{if } i \neq j
+    \end{cases}
+\]
+As we know each of subindex $i,j,k$ can take the values $1,2,3$, there are nine possible combinations of $i$ and $j$. If I arrange these combinations in a $3\times 3$ table, I can write the Kronecker delta as a matrix:
+\[
+    \delta_{ij} = \begin{bmatrix}
+        1 & 0 & 0 \\
+        0 & 1 & 0 \\
+        0 & 0 & 1
+    \end{bmatrix}
+\]
+By using this definition, I can now write
+\begin{align*}
+    \omega_i &= \sum_j \omega_j \delta_{ij} = \omega_1 \delta_{i1} + \omega_2 \delta_{i2} + \omega_3 \delta_{i3} \\
+    \sum_i \omega_i^2 &= \sum_{i,j} \omega_i \omega_j \delta_{ij} \\
+    \left( \sum_i \omega_i x_{\alpha,i} \right) \left( \sum_j \omega_j x_{\alpha,j} \right) 
+    &= \sum_{i,j} \omega_i \omega_j  x_{\alpha,i} x_{\alpha,j}
+\end{align*}
+By plugging these expressions into \eqref{eq:rotational-kinetic-energy-components}, we can write the rotational kinetic energy as
+\[
+    K_{rot} = \sum_{\alpha} \frac{1}{2} m_\alpha \left[ \left( \sum_{i,j} \omega_i \omega_j \delta_{ij} \right) \left( \sum_k x_{\alpha,k}^2 \right) - \sum_{i,j} \omega_i \omega_j  x_{\alpha,i} x_{\alpha,j} \right] 
+\]
+Factoring out the $\sum_{i,j} \omega_i \omega_j$, and changing the order of $\alpha$ and $i,j$ summations,we get
+\[
+    K_{rot} = \frac{1}{2}\sum_{i,j} \omega_i \omega_j \left[ \sum_{\alpha}  m_\alpha \left( \delta_{ij} \sum_k x_{\alpha,k}^2 - x_{\alpha,i} x_{\alpha,j} \right) \right]
+\]
+A quick observation shows that the term in the square brackets is independent of the angular velocity, and it depends only on the mass distribution of the rigid body; once $i$ and $j$ are fixed, the term in the square brackets is a summation over the particles of the rigid body and it is a constant for a given rigid body. Since, it depends on the choice of $i$ and $j$, we can define a $3\times 3$ matrix, called the \emph{inertia tensor}, as
+\begin{equation}
+    I_{ij} \coloneqq \sum_{\alpha}  m_\alpha \left( \delta_{ij} \sum_k x_{\alpha,k}^2 - x_{\alpha,i} x_{\alpha,j} \right)
+    \label{eq:inertia-tensor-definition}
+\end{equation}
+With this definition, we can write the rotational kinetic energy as
+\begin{equation}
+    K_{rot} = \frac{1}{2}\sum_{i,j} I_{ij} \omega_i\omega_j
+\end{equation}
+Recall that if a system of particles rotating about a fixed axis, the rotational kinetic energy can be expressed as $K_{rot} = \frac{1}{2} I \omega^2$, where $I$ is the moment of inertia about that axis. The inertia tensor generalizes this concept to three dimensions, allowing us to calculate the rotational kinetic energy for any arbitrary rotation of a rigid body.
+
+\section{Properties of the Inertia Tensor}
+Technically, the inertia tensor is a list of $9$ numbers. When we look at the definition of $I_{ij}$ as given in \eqref{eq:inertia-tensor-definition}, we see that if the indices $i$ and $j$ are equal, then the term $x_{\alpha,i} x_{\alpha,j}$ becomes $x_{\alpha,i}^2$, and the Kronecker delta $\delta_{ij}$ becomes $1$. Therefore, the summation in the paranthesis becomes the sum of the squares of the coordinates of the $\alpha$-th particle along the axes perpendicular to the $i$-th axis. For example, if $i=j=1$, then the summation becomes $x_{\alpha,2}^2 + x_{\alpha,3}^2 = y_\alpha^2 + z_\alpha^2$. If $i\neq j$, then the Kronecker delta $\delta_{ij}$ becomes $0$, and the summation in the paranthesis becomes $-x_{\alpha,i} x_{\alpha,j}$. We arrange these $9$ numbers in the form of a martix and write inertia tensor as
+\begingroup
+\setlength{\arraycolsep}{10pt}
+\renewcommand{\arraystretch}{1.3}
+\[
+\begin{aligned}
+I &=
+\begin{bmatrix}
+    I_{11} & I_{12} & I_{13} \\
+    I_{21} & I_{22} & I_{23} \\
+    I_{31} & I_{32} & I_{33}
+\end{bmatrix}
+\\[1em]
+&=
+\left[
+\begin{array}{lll}
+    \phantom{-}\displaystyle\sum_\alpha m_\alpha (y_\alpha^2 + z_\alpha^2)
+    & -\displaystyle\sum_\alpha m_\alpha x_\alpha y_\alpha
+    & -\displaystyle\sum_\alpha m_\alpha x_\alpha z_\alpha
+    \\[1.2em]
+    -\displaystyle\sum_\alpha m_\alpha y_\alpha x_\alpha
+    & \phantom{-}\displaystyle\sum_\alpha m_\alpha (x_\alpha^2 + z_\alpha^2)
+    & -\displaystyle\sum_\alpha m_\alpha y_\alpha z_\alpha
+    \\[1.2em]
+    -\displaystyle\sum_\alpha m_\alpha z_\alpha x_\alpha
+    & -\displaystyle\sum_\alpha m_\alpha z_\alpha y_\alpha
+    & \phantom{-}\displaystyle\sum_\alpha m_\alpha (x_\alpha^2 + y_\alpha^2)
+\end{array}
+\right].
+\end{aligned}
+\]
+\endgroup
+The physical unit of each element of the inertia tensor is $\text{kg}\cdot\text{m}^2$ as we defined moment of inertia of a rotating body before. The diagonal elements of the inertia tensor are called the \emph{moments of inertia}, and the off-diagonal elements are called the \emph{products of inertia}. The moments of inertia represent the resistance of the rigid body to rotational motion about the corresponding axes, while the products of inertia represent the coupling between rotations about different axes. What I mean by ``coupling'' is that if the rigid body rotates about one axis, it can induce a rotation about another axis due to the distribution of mass. The products of inertia are zero for bodies with certain symmetries, such as spheres or cylinders, but they can be non-zero for asymmetric bodies. I will explain this in more detail in the next section.
+
+One important property of the inertia tensor is that it is symmetric, meaning that $I_{ij} = I_{ji}$ for all $i$ and $j$. This symmetry arises from the fact that the products of inertia are equal in magnitude but opposite in sign when the axes are interchanged. Therefore, we can write the inertia tensor as
+\[
+I =
+\begin{bmatrix}
+    I_{11} & I_{12} & I_{13} \\
+    I_{12} & I_{22} & I_{23} \\
+    I_{13} & I_{23} & I_{33}
+\end{bmatrix},
+\]
+meaning that we only need to specify six independent elements to fully describe the inertia tensor. This property simplifies calculations.
+
+Since the inertia tensor is compposed f additive elements, for a continuous rigid body, we can replace the summation with an integral over the volume of the body. Therefore, we can write the inertia tensor as
+\[
+I_{ij} = \int_V \rho(\vb{r}) \left( \delta_{ij} \sum_k x_k^2 - x_i x_j \right) dV,
+\]
+where $\rho(\vb{r})$ is the mass density of the rigid body at position $\vb{r}$, and $V$ is the volume of the rigid body. This integral form of the inertia tensor is useful for calculating the inertia tensor of continuous bodies with varying mass distributions.
+
+\section{Angular Momentum}
+
+The angular momentum of a rigid body about a point $O$ is the sum of the angular momenta of its particles about that point:
+\begin{equation}
+    \vb{L} = \sum_\alpha \vb{r}_\alpha \times \vb{p}_\alpha,
+\end{equation}
+where $\vb{r}_\alpha$ points from $O$ to the $\alpha$-th particle and $\vb{p}_\alpha=m_\alpha\vb{v}_\alpha$ is its linear momentum in the inertial frame. \emph{How do we choose $O$?} The choice depends on the problem. Two choices are particularly useful:
+\begin{itemize}
+    \item[(i)] If one or more points of the body are fixed in the inertial frame, we choose one of these points as $O$.
+    \item[(ii)] If no point of the body is fixed in the inertial frame, we choose the center of mass as $O$.
+\end{itemize}
+In case (i), $\vb{V}=\vb{0}$, so the momentum of the $\alpha$-th particle is $\vb{p}_\alpha=m_\alpha(\bm{\omega}\times\vb{r}_\alpha)$. In case (ii), the center of mass can move, so each particle has an additional momentum $m_\alpha\vb{V}$. Its contribution summed over all particles vanishes because
+\[
+    \sum_\alpha \vb{r}_\alpha \times (m_\alpha\vb{V})
+    = \left(\sum_\alpha m_\alpha\vb{r}_\alpha\right)\times\vb{V}
+    = \vb{0}.
+\]
+Thus, for either choice of $O$, the angular momentum of the body about $O$ becomes
+\begin{equation}
+    \vb{L} = \sum_\alpha m_\alpha \vb{r}_\alpha
+    \times (\bm{\omega}\times\vb{r}_\alpha).
+\end{equation}
+
+We now use the vector identity
+\[
+    \vb{A}\times(\vb{B}\times\vb{A})
+    = A^2\vb{B}-\vb{A}(\vb{A}\cdot\vb{B})
+\]
+with $\vb{A}=\vb{r}_\alpha$ and $\vb{B}=\bm{\omega}$ to obtain
+\begin{equation}
+    \vb{L} = \sum_\alpha m_\alpha
+    \left[r_\alpha^2\bm{\omega}
+    - \vb{r}_\alpha(\vb{r}_\alpha\cdot\bm{\omega})\right].
+\end{equation}
+
+\begin{optionalreading}{Proof of the vector identity $\vb{A}\times(\vb{B}\times\vb{A}) = A^2\vb{B}-\vb{A}(\vb{A}\cdot\vb{B})$}
+To prove the vector identity, we can use the properties of the cross product and the dot product. Let $\vb{A}$ and $\vb{B}$ be two vectors. The cross product $\vb{B} \times \vb{A}$ is a vector that is perpendicular to both $\vb{A}$ and $\vb{B}$. The magnitude of the cross product is given by $|\vb{B} \times \vb{A}| = |\vb{B}||\vb{A}|\sin\theta$, where $\theta$ is the angle between $\vb{A}$ and $\vb{B}$. The direction of the cross product is determined by the right-hand rule.
+    
+\end{optionalreading}
+
+
+Here $r_\alpha^2$ and $\vb{r}_\alpha\cdot\bm{\omega}$ are both scalars. To find the $i$-th component of $\vb{L}$, we therefore take the $i$-th component of each vector they multiply. Using the same body-fixed components as before, we get
+\begin{equation}
+    L_i = \sum_\alpha m_\alpha
+    \left[
+        \left(\sum_k x_{\alpha,k}^2\right)\omega_i
+        - x_{\alpha,i}\left(\sum_j x_{\alpha,j}\omega_j\right)
+    \right].
+\end{equation}
+To collect the terms proportional to each $\omega_j$, we write $\omega_i=\sum_j\delta_{ij}\omega_j$. Changing the order of summation then gives
+\begin{align*}
+    L_i
+    &= \sum_\alpha m_\alpha \sum_j
+    \left(
+        \omega_j\delta_{ij}\sum_k x_{\alpha,k}^2
+        - \omega_j x_{\alpha,i}x_{\alpha,j}
+    \right) \\
+    &= \sum_j \omega_j
+    \underbrace{\sum_\alpha m_\alpha
+    \left(
+        \delta_{ij}\sum_k x_{\alpha,k}^2 - x_{\alpha,i}x_{\alpha,j}
+    \right)}_{I_{ij}}.
+\end{align*}
+We recognize the components $I_{ij}$ of the inertia tensor about the same point $O$. Thus, in component form and in matrix form, respectively,
+\begin{equation}
+    \boxed{L_i=\sum_j I_{ij}\omega_j}
+    \qquad\Longleftrightarrow\qquad
+    \boxed{\vb{L}=I\,\bm{\omega}}.
+\end{equation}
+
+
+\subsection{qq}
+
+In the body-fixed coordinates, $I$ is a $3\times3$ matrix and the components of $\bm{\omega}$ form a $3\times1$ column vector. Multiplying each row of $I$ by the column of angular velocity components gives the corresponding component of angular momentum:
+\[
+    \begin{bmatrix}
+        I_{11} & I_{12} & I_{13} \\
+        I_{21} & I_{22} & I_{23} \\
+        I_{31} & I_{32} & I_{33}
+    \end{bmatrix}
+    \begin{bmatrix} \omega_1 \\ \omega_2 \\ \omega_3 \end{bmatrix}
+    =
+    \begin{bmatrix}
+        I_{11}\omega_1 + I_{12}\omega_2 + I_{13}\omega_3 \\
+        I_{21}\omega_1 + I_{22}\omega_2 + I_{23}\omega_3 \\
+        I_{31}\omega_1 + I_{32}\omega_2 + I_{33}\omega_3
+    \end{bmatrix}
+    =
+    \begin{bmatrix} L_1 \\ L_2 \\ L_3 \end{bmatrix}.
+\]
+Thus, the $i$-th row gives $L_i=\sum_j I_{ij}\omega_j$, as we found above.
+
+Suppose that, at a given instant, $\bm{\omega}$ points along the $x$-axis of the body-fixed frame. Then $\omega_2=\omega_3=0$, so only the first column of $I$ contributes:
+\[
+    \bm{\omega}=
+    \begin{bmatrix} \omega_1 \\ 0 \\ 0 \end{bmatrix}
+    \qquad\Longrightarrow\qquad
+    \vb{L}=
+    \begin{bmatrix}
+        I_{11}\omega_1 \\ I_{21}\omega_1 \\ I_{31}\omega_1
+    \end{bmatrix}.
+\]
+If $I_{21}\neq 0$, the angular momentum has a $y$-component. Likewise, if $I_{31}\neq 0$, it has a $z$-component. Thus, even when the angular velocity points entirely along the $x$-axis, the angular momentum can point in a different direction.
+
+\subsection{Rotational kinetic energy in terms of angular velocity and angular momentum}
+
+Starting from $L_i=\sum_j I_{ij}\omega_j$, we multiply both sides by $\frac12\omega_i$:
+\[
+    \frac12\omega_i L_i
+    = \frac12\omega_i\sum_j I_{ij}\omega_j.
+\]
+We now sum over $i$ and recognize the expression for the rotational kinetic energy derived earlier:
+\[
+    \frac12\sum_i \omega_i L_i
+    = \frac12\sum_{i,j} I_{ij}\omega_i\omega_j
+    = K_{rot}.
+\]
+The sum on the left is one half of the dot product of $\bm{\omega}$ and $\vb{L}$. Therefore,
+\begin{equation}
+    \boxed{K_{rot}=\frac12\bm{\omega}\cdot\vb{L}}.
+\end{equation}
+Substituting $\vb{L}=I\,\bm{\omega}$ gives the equivalent expression
+\begin{equation}
+    \boxed{K_{rot}=\frac12\bm{\omega}\cdot\left(I\,\bm{\omega}\right)}.
+\end{equation}
+To read the last expression, first multiply the matrix $I$ by the vector $\bm{\omega}$. The result is the vector $\vb{L}$. Taking its dot product with $\bm{\omega}$ then gives a scalar, as required for an energy.
+
+\section{Worked Examples}
+
 
 \end{document}
