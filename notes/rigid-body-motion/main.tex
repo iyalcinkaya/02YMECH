@@ -99,6 +99,7 @@ Consider a rigid body made up of $n$ particles with masses $m_1,\ldots,m_n$. If 
 However, since we consider a rigid body, the particles making up the body do not move relative to one another; they all rotate about the same axis with the same angular velocity. Also, their positions in the rotating frame are fixed, so $\vb{v}_r = 0$. Therefore, we can write
 \begin{equation}
     \vb{v}_\alpha = \vb{V} + \bm{\omega} \times \vb{r}_\alpha.
+    \label{eq:velocity-of-particle-in-rigid-body}
 \end{equation} 
 From now on we will call rotating frame a \emph{body-fixed frame}. In this frame coordinate axis are stick to the rigid body and rotate with it. We can write the total energy of the rigid body as the sum of the kinetic energies of its constituent particles:
 \begin{align*}
@@ -249,7 +250,7 @@ I =
 \]
 meaning that we only need to specify six independent elements to fully describe the inertia tensor. This property simplifies calculations.
 
-Since the inertia tensor is compposed f additive elements, for a continuous rigid body, we can replace the summation with an integral over the volume of the body. Therefore, we can write the inertia tensor as
+Since the inertia tensor is compposed of additive elements, for a continuous rigid body, we can replace the summation with an integral over the volume of the body. Therefore, we can write the inertia tensor as
 \[
 I_{ij} = \int_V \rho(\vb{r}) \left( \delta_{ij} \sum_k x_k^2 - x_i x_j \right) dV,
 \]
@@ -261,23 +262,28 @@ The angular momentum of a rigid body about a point $O$ is the sum of the angular
 \begin{equation}
     \vb{L} = \sum_\alpha \vb{r}_\alpha \times \vb{p}_\alpha,
 \end{equation}
-where $\vb{r}_\alpha$ points from $O$ to the $\alpha$-th particle and $\vb{p}_\alpha=m_\alpha\vb{v}_\alpha$ is its linear momentum in the inertial frame. \emph{How do we choose $O$?} The choice depends on the problem. Two choices are particularly useful:
+where $\vb{r}_\alpha$ points from $O$ to the $\alpha$-th particle and $\vb{p}_\alpha=m_\alpha\vb{v}_\alpha$ is its linear momentum in the inertial frame. By using the expression for the velocity of a particle in a rigid body as given in Eq.~\eqref{eq:velocity-of-particle-in-rigid-body}, we can write the angular momentum as
+\begin{align*}
+    \vb{L}
+    &= \sum_\alpha m_\alpha \vb{r}_\alpha
+    \times \left(\vb{V}
+    + \bm{\omega}\times\vb{r}_\alpha\right) \\
+    &= \left(\sum_\alpha m_\alpha \vb{r}_\alpha\right)
+    \times \vb{V}
+    + \sum_\alpha m_\alpha \vb{r}_\alpha
+    \times (\bm{\omega}\times\vb{r}_\alpha).
+\end{align*}
+where $\vb{V}$ is the velocity of the chosen reference
+point $O$ in the inertial frame. \emph{How do we choose $O$?} The choice depends on the problem. Two choices are particularly useful:
 \begin{itemize}
     \item[(i)] If one or more points of the body are fixed in the inertial frame, we choose one of these points as $O$.
     \item[(ii)] If no point of the body is fixed in the inertial frame, we choose the center of mass as $O$.
 \end{itemize}
-In case (i), $\vb{V}=\vb{0}$, so the momentum of the $\alpha$-th particle is $\vb{p}_\alpha=m_\alpha(\bm{\omega}\times\vb{r}_\alpha)$. In case (ii), the center of mass can move, so each particle has an additional momentum $m_\alpha\vb{V}$. Its contribution summed over all particles vanishes because
-\[
-    \sum_\alpha \vb{r}_\alpha \times (m_\alpha\vb{V})
-    = \left(\sum_\alpha m_\alpha\vb{r}_\alpha\right)\times\vb{V}
-    = \vb{0}.
-\]
-Thus, for either choice of $O$, the angular momentum of the body about $O$ becomes
+In case (i), $\vb{V}=\vb{0}$, and the first term vanishes. In case (ii), the center of mass can move, but $\sum_\alpha m_\alpha\vb{r}_\alpha=\vb{0}$, so the first term also vanishes. Thus, for either choice of $O$, the first term vanishes, although for different reasons. The angular momentum of the rigid body about $O$ therefore reduces to
 \begin{equation}
     \vb{L} = \sum_\alpha m_\alpha \vb{r}_\alpha
     \times (\bm{\omega}\times\vb{r}_\alpha).
 \end{equation}
-
 We now use the vector identity
 \[
     \vb{A}\times(\vb{B}\times\vb{A})
@@ -290,13 +296,85 @@ with $\vb{A}=\vb{r}_\alpha$ and $\vb{B}=\bm{\omega}$ to obtain
     - \vb{r}_\alpha(\vb{r}_\alpha\cdot\bm{\omega})\right].
 \end{equation}
 
-\begin{optionalreading}{Proof of the vector identity $\vb{A}\times(\vb{B}\times\vb{A}) = A^2\vb{B}-\vb{A}(\vb{A}\cdot\vb{B})$}
-To prove the vector identity, we can use the properties of the cross product and the dot product. Let $\vb{A}$ and $\vb{B}$ be two vectors. The cross product $\vb{B} \times \vb{A}$ is a vector that is perpendicular to both $\vb{A}$ and $\vb{B}$. The magnitude of the cross product is given by $|\vb{B} \times \vb{A}| = |\vb{B}||\vb{A}|\sin\theta$, where $\theta$ is the angle between $\vb{A}$ and $\vb{B}$. The direction of the cross product is determined by the right-hand rule.
-    
+\begin{optionalreading}{Proof of the vector identity 
+$\vb{A}\times(\vb{B}\times\vb{A})
+= A^2\vb{B}-\vb{A}(\vb{A}\cdot\vb{B})$}
+
+Let us decompose the vector $\vb{B}$ into two components,
+one parallel and the other perpendicular to $\vb{A}$,
+\begin{equation}
+    \vb{B} = \vb{B}_{\parallel} + \vb{B}_{\perp}.
+\end{equation}
+Assuming that $\vb{A}\neq\vb{0}$, the parallel component
+is simply the projection of $\vb{B}$ onto $\vb{A}$,
+\begin{equation}
+    \vb{B}_{\parallel}
+    = (\vb{B}\cdot\vu{A})\vu{A}
+    = \frac{\vb{A}\cdot\vb{B}}{A^2}\vb{A}.
+\end{equation}
+Therefore, the perpendicular component is
+\begin{equation}
+    \vb{B}_{\perp}
+    = \vb{B}
+    - \frac{\vb{A}\cdot\vb{B}}{A^2}\vb{A}.
+\end{equation}
+
+Since the cross product of two parallel vectors vanishes,
+we have
+\begin{align}
+    \vb{A}\times(\vb{B}\times\vb{A})
+    &= \vb{A}\times
+    \left[(\vb{B}_{\parallel}+\vb{B}_{\perp})
+    \times\vb{A}\right]\\
+    &= \vb{A}\times(\vb{B}_{\perp}\times\vb{A}).
+\end{align}
+
+Let us now examine the magnitude and direction of the
+resulting vector. Since $\vb{B}_{\perp}$ is perpendicular
+to $\vb{A}$,
+\begin{equation}
+    \abs{\vb{B}_{\perp}\times\vb{A}}
+    = B_{\perp}A.
+\end{equation}
+Furthermore, $\vb{B}_{\perp}\times\vb{A}$ is itself
+perpendicular to $\vb{A}$. Hence,
+\begin{equation}
+    \abs{\vb{A}\times(\vb{B}_{\perp}\times\vb{A})}
+    = A(B_{\perp}A)
+    = A^2B_{\perp}.
+\end{equation}
+By applying the right-hand rule twice, we find that the
+resulting vector points in the same direction as
+$\vb{B}_{\perp}$. Consequently,
+\begin{equation}
+    \vb{A}\times(\vb{B}\times\vb{A})
+    = A^2\vb{B}_{\perp}.
+\end{equation}
+
+Finally, substituting the expression for
+$\vb{B}_{\perp}$, we obtain
+\begin{align}
+    \vb{A}\times(\vb{B}\times\vb{A})
+    &= A^2\left(
+    \vb{B}
+    - \frac{\vb{A}\cdot\vb{B}}{A^2}\vb{A}
+    \right)\\
+    &= \boxed{A^2\vb{B}
+    - \vb{A}(\vb{A}\cdot\vb{B})},
+\end{align}
+which completes the proof. The identity also holds
+trivially if $\vb{A}=\vb{0}$ or if the two vectors
+are parallel.
+
 \end{optionalreading}
 
+Here $r_\alpha^2$ and $\vb{r}_\alpha\cdot\bm{\omega}$ are both scalars and they are multiplied by vectors $\bm{\omega}$ and $\vb{r}_\alpha$, respectively. To find the $i$-th component of $\vb{L}$, we therefore take the $i$-th component of each vector they multiply:
+\[
+\left[(\text{A scalar})\bm{\omega} + (\text{A scalar})\vb{r}_\alpha\right]_i
+= (\text{A scalar})\omega_i + (\text{A scalar})x_{\alpha,i}
+\]
 
-Here $r_\alpha^2$ and $\vb{r}_\alpha\cdot\bm{\omega}$ are both scalars. To find the $i$-th component of $\vb{L}$, we therefore take the $i$-th component of each vector they multiply. Using the same body-fixed components as before, we get
+Therefore, using the same body-fixed components as before, we get
 \begin{equation}
     L_i = \sum_\alpha m_\alpha
     \left[
@@ -320,13 +398,10 @@ To collect the terms proportional to each $\omega_j$, we write $\omega_i=\sum_j\
 \end{align*}
 We recognize the components $I_{ij}$ of the inertia tensor about the same point $O$. Thus, in component form and in matrix form, respectively,
 \begin{equation}
-    \boxed{L_i=\sum_j I_{ij}\omega_j}
+    L_i=\sum_j I_{ij}\omega_j
     \qquad\Longleftrightarrow\qquad
-    \boxed{\vb{L}=I\,\bm{\omega}}.
+    \vb{L}=I\,\bm{\omega}.
 \end{equation}
-
-
-\subsection{qq}
 
 In the body-fixed coordinates, $I$ is a $3\times3$ matrix and the components of $\bm{\omega}$ form a $3\times1$ column vector. Multiplying each row of $I$ by the column of angular velocity components gives the corresponding component of angular momentum:
 \[
@@ -345,9 +420,7 @@ In the body-fixed coordinates, $I$ is a $3\times3$ matrix and the components of 
     =
     \begin{bmatrix} L_1 \\ L_2 \\ L_3 \end{bmatrix}.
 \]
-Thus, the $i$-th row gives $L_i=\sum_j I_{ij}\omega_j$, as we found above.
-
-Suppose that, at a given instant, $\bm{\omega}$ points along the $x$-axis of the body-fixed frame. Then $\omega_2=\omega_3=0$, so only the first column of $I$ contributes:
+Thus, the $i$-th row gives $L_i=\sum_j I_{ij}\omega_j$, as we found above. Suppose that, at a given instant, $\bm{\omega}$ points along the $x$-axis of the body-fixed frame. Then $\omega_2=\omega_3=0$, so only the first column of $I$ contributes:
 \[
     \bm{\omega}=
     \begin{bmatrix} \omega_1 \\ 0 \\ 0 \end{bmatrix}
@@ -357,11 +430,9 @@ Suppose that, at a given instant, $\bm{\omega}$ points along the $x$-axis of the
         I_{11}\omega_1 \\ I_{21}\omega_1 \\ I_{31}\omega_1
     \end{bmatrix}.
 \]
-If $I_{21}\neq 0$, the angular momentum has a $y$-component. Likewise, if $I_{31}\neq 0$, it has a $z$-component. Thus, even when the angular velocity points entirely along the $x$-axis, the angular momentum can point in a different direction.
+If $I_{21}\neq 0$, the angular momentum has a $y$-component. Likewise, if $I_{31}\neq 0$, it has a $z$-component. Thus, even when the angular velocity points entirely along the $x$-axis, the angular momentum can point in a different direction: \emph{Angular momentum and angular velocity are not necessarily parallel.} This is a key difference between rotational motion and translational motion, where the linear momentum is always parallel to the velocity.
 
-\subsection{Rotational kinetic energy in terms of angular velocity and angular momentum}
-
-Starting from $L_i=\sum_j I_{ij}\omega_j$, we multiply both sides by $\frac12\omega_i$:
+It is possible to express the rotational kinetic energy in terms of the angular velocity and angular momentum. Starting from $L_i=\sum_j I_{ij}\omega_j$, we multiply both sides by $\frac12\omega_i$:
 \[
     \frac12\omega_i L_i
     = \frac12\omega_i\sum_j I_{ij}\omega_j.
@@ -374,15 +445,551 @@ We now sum over $i$ and recognize the expression for the rotational kinetic ener
 \]
 The sum on the left is one half of the dot product of $\bm{\omega}$ and $\vb{L}$. Therefore,
 \begin{equation}
-    \boxed{K_{rot}=\frac12\bm{\omega}\cdot\vb{L}}.
+    K_{rot}=\frac12\bm{\omega}\cdot\vb{L}.
 \end{equation}
 Substituting $\vb{L}=I\,\bm{\omega}$ gives the equivalent expression
 \begin{equation}
-    \boxed{K_{rot}=\frac12\bm{\omega}\cdot\left(I\,\bm{\omega}\right)}.
+    K_{rot}=\frac12\bm{\omega}\cdot\left(I\,\bm{\omega}\right).
 \end{equation}
 To read the last expression, first multiply the matrix $I$ by the vector $\bm{\omega}$. The result is the vector $\vb{L}$. Taking its dot product with $\bm{\omega}$ then gives a scalar, as required for an energy.
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Principal Axes of Inertia}
+
+When we set a body rotating about one of its coordinate axes, its angular momentum can have components along the other two axes. Can we choose an axis through $O$ such that rotation about it gives an angular momentum along that same axis?
+
+Consider a uniform cylinder with $O$ at its center of mass. Spin it about its long axis. For each small mass element on one side of the axis, there is an equal mass element on the opposite side at the same height. Their contributions to angular momentum perpendicular to the axis cancel in pairs, while their contributions along the axis add. Thus, for this rotation, $\vb{L}$ points along $\bm{\omega}$. The long axis is an example of a \emph{principal axis of inertia}.
+
+Let $\vu{n}$ point along a candidate axis and write $\bm{\omega}=\omega\vu{n}$. If the axis is principal, we can write $\vb{L}=I_n\omega\vu{n}$, where $I_n$ is the moment of inertia about that axis. Comparing this with $\vb{L}=I\,\bm{\omega}$ and cancelling the nonzero angular speed gives the condition
+\begin{equation}
+    I\,\vu{n}=I_n\vu{n}.
+    \label{eq:principal-axis-condition}
+\end{equation}
+On the left, the matrix $I$ acts on a direction. On the right, a single number $I_n$ multiplies that same direction. To test an axis, we can therefore multiply $I$ by a vector along the axis and check whether the result is a multiple of the vector we started with. Any convenient length works for this test.
+
+
+\subsection{Finding principal axes in general}
+
+The cube illustrates what mathematicians call an \emph{eigenvector} and an \emph{eigenvalue}. An eigenvector of a matrix is a nonzero vector that the matrix takes into a scalar multiple of itself. That scalar is its eigenvalue. For the inertia tensor, these terms have a direct physical meaning: the vector specifies a principal axis, and the number gives the moment of inertia about that axis.
+
+When we cannot guess the axes from symmetry, we can find the numbers first. Denote an unknown principal moment by $\lambda$. Moving both sides of Eq.~\eqref{eq:principal-axis-condition} to the left gives
+\[
+    (I-\lambda\vb{1})\vu{n}=\vb{0},
+\]
+where $\vb{1}$ is the identity matrix. This represents three simultaneous linear equations for the components of $\vu{n}$. If $I-\lambda\vb{1}$ had an inverse, multiplying by that inverse would give only $\vu{n}=\vb{0}$, which specifies no axis. We therefore look for values of $\lambda$ for which the matrix has no inverse. The determinant tests exactly this condition:
+\[
+    \begin{vmatrix}
+        I_{11}-\lambda & I_{12} & I_{13}\\
+        I_{21} & I_{22}-\lambda & I_{23}\\
+        I_{31} & I_{32} & I_{33}-\lambda
+    \end{vmatrix}=0.
+\]
+This is a cubic equation in $\lambda$. The inertia tensor is real and symmetric, so its three roots are real and a set of three mutually perpendicular principal axes can always be chosen. For each root, substituting $\lambda$ back into the three linear equations gives the corresponding directions. For our cube the equation factors as
+\[
+    \left(\frac{\beta}{6}-\lambda\right)
+    \left(\frac{11\beta}{12}-\lambda\right)^2=0.
+\]
+The repeated root is the moment shared by all the axes in the plane perpendicular to the body diagonal.
+
+\paragraph{Classification by principal moments.}
+For a rigid body rotating about its center of mass, three familiar cases are distinguished:
+\begin{itemize}
+    \item A \emph{spherical top} has $I_1=I_2=I_3$. A uniform sphere is an example. Every axis through its center is principal.
+    \item A \emph{symmetric top} has exactly two equal principal moments. For a uniform circular cylinder with $I_1=I_2\ne I_3$, the long axis is the third principal axis. Any two perpendicular diameters in the central cross section can serve as the first two axes.
+    \item An \emph{asymmetric top} has three distinct principal moments. A uniform rectangular block with three different edge lengths is an example. Its principal axes through the center run parallel to its edges.
+\end{itemize}
+The choice of origin matters. For the uniform cube, the three moments about its center are equal by symmetry. About a corner, as we have calculated, only two are equal.
+
+\section{Moments of Inertia About Parallel Axes}
+
+For the cube in the previous example, we found the inertia tensor about a corner. Suppose we now need the tensor about the center of mass. Must we integrate over the cube again? We can avoid this second calculation by working out how the tensor changes when we shift the origin and keep the axes parallel.
+
+\subsection{Shifting the origin}
+
+Choose two sets of body-fixed axes with the same orientation. The $x_i$ axes have their origin at the center of mass $O$, and the $X_i$ axes have their origin at another point $Q$. Denote the inertia tensors about $O$ and $Q$ by $I$ and $J$, respectively. Let $\vb{a}$ point from $Q$ to $O$. To reach particle $\alpha$ from $Q$, we can go first to $O$ and then from $O$ to the particle. Thus its position vectors in the two systems satisfy
+\begin{equation}
+    \vb{R}_\alpha=\vb{a}+\vb{r}_\alpha,
+    \qquad X_{\alpha,i}=a_i+x_{\alpha,i}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{figures/parallel_axes_origins.pdf}
+\caption{The same particle seen from two body-fixed origins. The displacement $\vb{a}$ is common to every particle.}
+\end{figure}
+
+Using $X_{\alpha,i}=x_{\alpha,i}+a_i$ in the definition of $J_{ij}$ gives
+\[
+    J_{ij}=\sum_\alpha m_\alpha
+    \left[\delta_{ij}\sum_k(x_{\alpha,k}+a_k)^2
+    -(x_{\alpha,i}+a_i)(x_{\alpha,j}+a_j)\right].
+\]
+The terms containing two particle coordinates give $I_{ij}$. The terms containing only the displacement are the same for every particle, so their mass factors sum to $M$. Writing $a^2=\sum_k a_k^2$ and collecting the remaining terms gives
+\begin{align*}
+    J_{ij}
+      &= I_{ij}+M(\delta_{ij}a^2-a_i a_j)\\
+      &\quad +2\delta_{ij}\sum_k a_k \sum_\alpha m_\alpha x_{\alpha,k}
+       -a_i\sum_\alpha m_\alpha x_{\alpha,j}
+       -a_j\sum_\alpha m_\alpha x_{\alpha,i}.
+\end{align*}
+This is where the choice of $O$ matters. Since the $x_{\alpha,k}$ are measured from the center of mass, $\sum_\alpha m_\alpha x_{\alpha,k}=0$ for each $k$. All three terms on the second line therefore vanish. We obtain \emph{Steiner's parallel-axis theorem} in tensor form:
+\begin{equation}
+    \boxed{J_{ij}=I_{ij}+M(\delta_{ij}a^2-a_i a_j).}
+\end{equation}
+If the tensor about $Q$ is already known, we can use the same relation in reverse to find the tensor about the center of mass:
+\[
+    I_{ij}=J_{ij}-M(\delta_{ij}a^2-a_i a_j).
+\]
+
+\subsection{Example: Two parallel axes in the third direction}
+
+Consider the moment of inertia about the $X_3$ axis through $Q$. Setting $i=j=3$ gives $\delta_{33}=1$, so
+\begin{align*}
+    J_{33}
+    &= I_{33}+M\left[(a_1^2+a_2^2+a_3^2)-a_3^2\right]\\
+    &= I_{33}+M(a_1^2+a_2^2).
+\end{align*}
+Why does $a_3$ disappear? Moving the origin along the third axis leaves the axis itself in the same place. Only the displacement across the axis changes the distances of the particles from it.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{figures/parallel_axes_distance.pdf}
+\caption{Side view in the plane containing both axes. The perpendicular separation $d$ is the length of the projection of $\vb{a}$ onto the plane perpendicular to the axes.}
+\end{figure}
+
+Writing $d^2=a_1^2+a_2^2$, we recover the scalar form of the theorem:
+\begin{equation}
+    \boxed{J_{33}=I_{33}+Md^2.}
+\end{equation}
+Thus, among all axes parallel to a given direction, the one through the center of mass has the smallest moment of inertia.
+
 \section{Worked Examples}
+
+\subsection{Velocity in a rotating frame}
+
+A fixed frame and a rotating frame share the same origin $O$.
+The rotating frame has angular velocity $\vb*{\omega}$ relative to the fixed
+frame. A particle's position is given in the rotating frame by
+\[
+  \vb{r}(t)=x_1(t)\vu{e}_1(t)+x_2(t)\vu{e}_2(t)+x_3(t)\vu{e}_3(t).
+\]
+Find the velocity of the particle in the fixed frame by direct differentiation.
+
+\textbf{Solution.}
+In the fixed frame, both the coordinates $x_i$ and the directions of the
+unit vectors $\vu{e}_i$ can change with time. Applying the product rule gives
+\begin{align*}
+  \left(\dv{\vb{r}}{t}\right)_{\mathrm{fixed}}
+  &=\dv{t}\left(\sum_{i=1}^{3}x_i\vu{e}_i\right)
+    =\sum_{i=1}^{3}\dot x_i\vu{e}_i+\sum_{i=1}^{3}x_i\dot{\vu{e}}_i\\
+  &=\left(\dv{\vb{r}}{t}\right)_{\mathrm{rotating}}+\sum_{i=1}^{3}x_i\dot{\vu{e}}_i.
+\end{align*}
+The first sum gives the velocity in the rotating frame because the unit
+vectors are fixed in that frame. Each $\dot{\vu{e}}_i$ in the second sum is
+evaluated in the fixed frame.
+
+\textit{How do we calculate $\dot{\vu{e}}_1$?}
+We resolve the angular velocity along the rotating axes,
+\[
+  \vb*{\omega}=\omega_1\vu{e}_1+\omega_2\vu{e}_2+\omega_3\vu{e}_3.
+\]
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.29\linewidth]{figures/rotating_axes.pdf}
+    \hfill
+    \includegraphics[width=.66\linewidth]{figures/basis_turns.pdf}
+    \caption[Rotating axes and changes in the first basis vector]{The rotating axes and the positive senses of rotation (left).
+    The two sketches on the right show the effect of each perpendicular
+    component on $\vu{e}_1$ separately. The angles are exaggerated.
+    The short arrows joining the tips represent changes in $\vu{e}_1$.}
+    \label{fig:rotating-basis-turns}
+\end{figure}
+
+During an infinitesimal time $\dd{t}$, the angular displacements are
+$\dd \theta_i=\omega_i\,\dd{t}$. By the right-hand rule,
+rotation about $x_2$ turns $\vu{e}_1$ towards $-\vu{e}_3$, whereas
+rotation about $x_3$ turns it towards $+\vu{e}_2$. Rotation about $x_1$
+leaves $\vu{e}_1$ unchanged.
+
+Since $\vu{e}_1$ has unit length, its tip moves through an arc of
+length $|\dd \theta_i|$ for each perpendicular rotation. To first
+order, the displacement is tangent to the arc. Adding the two contributions gives
+\[
+  \dd \vu{e}_1
+  =\dd \theta_3\,\vu{e}_2-\dd \theta_2\,\vu{e}_3.
+\]
+The order of these rotations can affect the result only through terms
+of order $(\dd{t})^2$ or higher. These terms vanish when we divide
+by $\dd{t}$ and take the limit $\dd{t}\to0$. Thus,
+\[
+  \dot{\vu{e}}_1
+  =\dv{\theta_3}{t}\vu{e}_2
+   -\dv{\theta_2}{t}\vu{e}_3
+  =\omega_3\vu{e}_2-\omega_2\vu{e}_3.
+\]
+Repeating the argument for the other two unit vectors gives
+\[
+  \dot{\vu{e}}_2=-\omega_3\vu{e}_1+\omega_1\vu{e}_3,
+  \qquad
+  \dot{\vu{e}}_3=\omega_2\vu{e}_1-\omega_1\vu{e}_2.
+\]
+To see how to write these results in a compact form, consider
+\[
+  \vb*{\omega}\cross \vu{e}_1
+  =\omega_2\underbrace{(\vu{e}_2\cross \vu{e}_1)}_{-\vu{e}_3}
+  +\omega_3\underbrace{(\vu{e}_3\cross \vu{e}_1)}_{\vu{e}_2}
+  =\dot{\vu{e}}_1,
+\]
+where the term proportional to $\omega_1$ vanishes because
+$\vu{e}_1\cross \vu{e}_1=\vb{0}$. The same pattern holds for
+all three unit vectors,
+\[
+  \dot{\vu{e}}_i=\vb*{\omega}\cross \vu{e}_i,\qquad i=1,2,3.
+\]
+Substituting into the product rule and using the distributive property
+of the cross product, we obtain
+\begin{align*}
+  \left(\dv{\vb{r}}{t}\right)_{\mathrm{fixed}}
+  &=\left(\dv{\vb{r}}{t}\right)_{\mathrm{rotating}}+\sum_{i=1}^{3}x_i\bigl(\vb*{\omega}\cross \vu{e}_i\bigr)\\
+  &=\left(\dv{\vb{r}}{t}\right)_{\mathrm{rotating}}+\vb*{\omega}\cross \left(\sum_{i=1}^{3}x_i\vu{e}_i\right).
+\end{align*}
+Hence,
+\begin{equation}
+  \boxed{\left(\dv{\vb{r}}{t}\right)_{\mathrm{fixed}}=\left(\dv{\vb{r}}{t}\right)_{\mathrm{rotating}}+\vb*{\omega}\cross \vb{r}}.
+\end{equation}
+As a check, imagine a particle at rest in the rotating frame.
+All three coordinates are constant, yet the fixed observer sees the
+particle move with velocity $\vb*{\omega}\cross \vb{r}$ unless it lies
+on the instantaneous axis of rotation.
+
+
+\subsection{Inertia tensor of a cube about a corner}
+\label{subsec:cube_inertia_corner}
+
+A homogeneous cube has mass $M$, side length $b$, and
+uniform density $\rho$. Choose one corner $O$ as the origin and direct the
+positive $x_1$, $x_2$, and $x_3$ axes along the three edges meeting there.
+Find the inertia tensor about $O$ in these coordinates.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.34\linewidth]{figures/cube_corner.pdf}
+    \caption{The cube occupies $0\leq x_1,x_2,x_3\leq b$.
+    Its center of mass lies at $(b/2,b/2,b/2)$, halfway along the
+    body diagonal from $O$ to the opposite corner.}
+    \label{fig:cube_inertia_corner}
+\end{figure}
+
+\textbf{Solution.} The mass of a volume element is
+$\mathrm{d}m=\rho\,\mathrm{d}x_1\,\mathrm{d}x_2\,\mathrm{d}x_3$,
+where $\rho=M/b^3$. Interchanging any two coordinate labels leaves the
+cube and its density unchanged. We therefore need to calculate only one
+diagonal entry and one off-diagonal entry.
+
+\textbf{1. Diagonal entries.} The squared distance of a mass element
+from the $x_1$-axis is $x_2^2+x_3^2$. The two terms contribute equally, so
+\begin{align*}
+    I_{11}
+    &=\rho\int_0^b\!\int_0^b\!\int_0^b
+    (x_2^2+x_3^2)\,\mathrm{d}x_1\,\mathrm{d}x_2\,\mathrm{d}x_3\\
+    &=2\rho b^2\int_0^b x_2^2\,\mathrm{d}x_2
+    =\frac{2}{3}\rho b^5
+    =\frac{2}{3}Mb^2.
+\end{align*}
+Thus $I_{22}=I_{33}=I_{11}$.
+
+\textbf{2. Off-diagonal entries.} Since the integration limits for each
+coordinate are independent of the other two, the integral factors as
+\begin{align*}
+    I_{12}
+    &=-\int_V x_1x_2\,\mathrm{d}m
+    =-\rho\left(\int_0^b x_1\,\mathrm{d}x_1\right)
+          \left(\int_0^b x_2\,\mathrm{d}x_2\right)
+          \left(\int_0^b\mathrm{d}x_3\right)\\
+    &=-\rho\,\frac{b^2}{2}\,\frac{b^2}{2}\,b
+    =-\frac{1}{4}Mb^2.
+\end{align*}
+All six off-diagonal entries have this value. Combining the results gives
+\[
+    \boxed{\displaystyle
+    I_O=\frac{Mb^2}{12}
+    \begin{bmatrix}
+         8 & -3 & -3\\
+        -3 &  8 & -3\\
+        -3 & -3 &  8
+    \end{bmatrix}.}
+\]
+\textbf{Why do the off-diagonal entries survive?}
+With the origin at $O$, the product $x_1x_2$ is positive throughout
+the interior. If we moved the origin to the center of mass and kept
+the axes parallel, reflection across $x_1=0$ would pair each contribution
+with one of opposite sign. The integral would then vanish.
+
+
+
+
+
+
+
+\subsection{Worked example: Angular momentum of a rotating dumbbell}
+\label{subsec:rotating_dumbbell}
+
+\noindent
+\begin{minipage}[c]{.61\linewidth}
+\textbf{Problem.} Two point masses $m_1$ and $m_2$ are joined by a
+rigid, massless rod. A shaft through a fixed point $O$ on the rod
+drives the dumbbell at constant angular velocity $\vb*{\omega}$.
+The rod makes a fixed angle $\theta$ with the shaft, where
+$0\leq\theta\leq\pi/2$.
+
+\medskip
+Let $a_1$ and $a_2$ be the distances of the masses from $O$.
+Find the angular momentum $\vb{L}$ about $O$. When is it parallel
+to $\vb*{\omega}$? What external torque about $O$ is required to
+maintain the motion?
+
+\medskip
+{\small\textit{Figure.} The masses move in circles about the shaft.
+The teal arrows show their instantaneous velocities. The blue arrow
+shows the total angular momentum about $O$.\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{.35\linewidth}
+    \centering
+    \includegraphics[width=.94\linewidth]{figures/dumbbell_geometry.pdf}
+\end{minipage}
+
+\textbf{1. Find the angular momentum.}
+Let $\vu{n}$ point along the rod from $O$ toward $m_1$.
+Then $\vb{r}_1=a_1\vu{n}$ and $\vb{r}_2=-a_2\vu{n}$.
+Since $\vb{v}_i=\vb*{\omega}\cross\vb{r}_i$, the vector triple product gives
+\begin{align*}
+    \vb{L}
+    &=\sum_{i=1}^{2}m_i\vb{r}_i\cross
+      (\vb*{\omega}\cross\vb{r}_i)\\
+    &=\sum_{i=1}^{2}m_i\left[
+      r_i^2\vb*{\omega}-(\vb*{\omega}\vdot\vb{r}_i)\vb{r}_i\right]\\
+    &=(m_1a_1^2+m_2a_2^2)
+      \left[\vb*{\omega}-(\vb*{\omega}\vdot\vu{n})\vu{n}\right].
+\end{align*}
+The bracket contains the component of $\vb*{\omega}$ perpendicular to the rod.
+Writing $I_\perp=m_1a_1^2+m_2a_2^2$ and $\omega=\abs{\vb*{\omega}}$, we obtain
+\[
+    \boxed{\vb{L}=I_\perp(\vb*{\omega}-\omega\cos\theta\,\vu{n})},
+    \qquad \abs{\vb{L}}=I_\perp\omega\sin\theta.
+\]
+
+\textbf{2. Determine the direction of $\vb{L}$.}
+For the tilted rod shown above, $\vb{L}$ is perpendicular to the rod
+and makes an angle $\pi/2-\theta$ with the shaft.
+When $\theta=\pi/2$, we have $\vb{L}=I_\perp\vb*{\omega}$.
+When $\theta=0$, both point masses lie on the axis, so
+$\vb{L}=\vb{0}$ and its direction is undefined.
+
+\textbf{3. Find the required torque.}
+As the rod turns, the tip of $\vb{L}$ traces a circle around the shaft.
+Its magnitude stays constant while its direction changes.
+Using $\dot{\vu{n}}=\vb*{\omega}\cross\vu{n}$, we find
+\[
+    \boxed{\vb{N}_{\mathrm{ext}}=\dv{\vb{L}}{t}
+    =-I_\perp\omega\cos\theta\,(\vb*{\omega}\cross\vu{n})
+    =\vb*{\omega}\cross\vb{L}.}
+\]
+The torque has magnitude $I_\perp\omega^2\sin\theta\cos\theta$.
+It vanishes at both limiting angles. For $0<\theta<\pi/2$, the shaft
+must continually redirect $\vb{L}$, even at constant angular speed.
+
+
+
+
+
+\subsection{Worked example: A pendulum with two point masses}
+\label{subsec:two_mass_pendulum}
+
+\textbf{Problem.} A massless rigid rod of length $b$ pivots freely at its upper
+end $O$ in a vertical plane. A point mass $m_1$ is attached to the free end
+and a second point mass $m_2$ to the midpoint. Let $\theta$ be the angle
+measured from the downward vertical, positive counterclockwise.
+
+\begin{enumerate}
+    \item[(a)] Find the inertia tensor about $O$ in a body-fixed frame.
+    \item[(b)] Determine the angular momentum about $O$.
+    \item[(c)] Use the torque equation to derive the equation of motion.
+    \item[(d)] Find the angular frequency of small oscillations about $\theta=0$.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[height=5.8cm]{figures/pend_setup.pdf}
+    \caption{The unit vector $\vu{x}_1$ points along the rod away from $O$,
+    and $\vu{x}_2$ points in the direction of increasing $\theta$.
+    The dot in the circle at $O$ indicates that $\vu{x}_3$ points out of the page.}
+    \label{fig:two_mass_pendulum_setup}
+\end{figure}
+
+\textbf{Solution. (a) Inertia tensor.}
+Both masses lie on the $x_1$-axis, with position vectors
+\[
+    \vb{r}_1=b\,\vu{x}_1,\qquad
+    \vb{r}_2=\frac{b}{2}\,\vu{x}_1.
+\]
+Their distances from the $x_1$-axis are zero, so $I_{11}=0$.
+Each mass is equally far from the $x_2$- and $x_3$-axes. Hence
+\[
+    I_{22}=I_{33}=m_1 b^2+m_2\left(\frac{b}{2}\right)^2
+    =b^2\left(m_1+\frac{m_2}{4}\right)\equiv I_\perp.
+\]
+Every product of two distinct coordinates vanishes for each mass.
+The inertia tensor is therefore diagonal in the chosen frame.
+
+\[
+    \boxed{[I_O]=I_\perp
+    \begin{bmatrix}
+        0&0&0\\
+        0&1&0\\
+        0&0&1
+    \end{bmatrix}.}
+\]
+
+\textbf{(b) Angular momentum.}
+The rod rotates about the fixed $x_3$-axis, so
+$\vb*{\omega}=\dot{\theta}\,\vu{x}_3$. Multiplying the inertia
+tensor by the components of $\vb*{\omega}$ gives
+\[
+    [\vb{L}_O]=[I_O]
+    \begin{bmatrix}0\\0\\\dot{\theta}\end{bmatrix}
+    \quad\Longrightarrow\quad
+    \boxed{\vb{L}_O=I_\perp\dot{\theta}\,\vu{x}_3.}
+\]
+
+\textbf{(c) Equation of motion.}
+The pivot force acts at $O$ and thus has zero moment arm.
+To find the torque due to gravity, resolve $\vb{g}$ along the rod
+and perpendicular to it.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[height=5.9cm]{figures/pend_gravity.pdf}
+    \caption{Resolution of $\vb{g}$ at either mass. For the positive
+    displacement shown, the tangential component points along
+    $-\vu{x}_2$ and produces a clockwise torque about $O$.}
+    \label{fig:two_mass_pendulum_gravity}
+\end{figure}
+
+Since $\vb{g}=g\cos\theta\,\vu{x}_1-g\sin\theta\,\vu{x}_2$ and
+$\vu{x}_1\cross \vu{x}_2=\vu{x}_3$, only the tangential component contributes:
+\[
+    \vb{N}_O=\vb{r}_1\cross  m_1\vb{g}+\vb{r}_2\cross  m_2\vb{g}
+    =-gb\left(m_1+\frac{m_2}{2}\right)\sin\theta\,\vu{x}_3.
+\]
+The direction of $\vu{x}_3$ is fixed in the inertial frame.
+Thus $\vb{N}_O=\dv{\vb{L}_O}{t}$ gives
+\[
+    I_\perp\ddot{\theta}=-gb\left(m_1+\frac{m_2}{2}\right)\sin\theta
+    \quad\Longrightarrow\quad
+    \boxed{\ddot{\theta}+\frac{g}{b}
+    \frac{m_1+m_2/2}{m_1+m_2/4}\sin\theta=0.}
+\]
+
+\textbf{(d) Small oscillations.}
+For $\abs{\theta}\ll 1$ in radians, $\sin\theta\simeq\theta$.
+The equation reduces to $\ddot{\theta}+\omega_0^2\theta=0$, with
+\[
+    \boxed{\omega_0=\sqrt{\frac{g}{b}\,
+    \frac{m_1+m_2/2}{m_1+m_2/4}}},\qquad f_0=\frac{\omega_0}{2\pi}.
+\]
+\textit{Check.} If $m_1\gg m_2$, then $\omega_0\simeq\sqrt{g/b}$.
+If $m_2\gg m_1$, then $\omega_0\simeq\sqrt{2g/b}$.
+These are the simple-pendulum frequencies for lengths $b$ and $b/2$,
+respectively.
+
+
+
+
+
+
+\subsection{A uniform cube rotating about a corner}
+
+Consider a uniform cube of mass $M$ and side length $b$. Choose one corner as $O$, with the positive $x$, $y$, and $z$ axes pointing along the three edges that meet there. Which directions through this corner are principal axes, and what are the corresponding moments of inertia?
+
+In these edge coordinates, the inertia tensor about $O$ is
+\[
+    I=\frac{\beta}{12}
+    \begin{bmatrix}
+        8 & -3 & -3\\
+        -3 & 8 & -3\\
+        -3 & -3 & 8
+    \end{bmatrix},
+    \qquad \beta=Mb^2.
+\]
+For example, the first diagonal entry is $M\langle y^2+z^2\rangle=2Mb^2/3$, and the $xy$ entry is $-M\langle xy\rangle=-Mb^2/4$. Here the brackets denote averages over the cube, with each coordinate running from $0$ to $b$.
+
+\paragraph{Try an edge.} If the cube rotates about the $z$-edge, then $\bm{\omega}=\omega_3\vu{e}_3$. Reading off the third column gives
+\[
+    \vb{L}=\beta\omega_3
+    \left(-\frac14\vu{e}_1-\frac14\vu{e}_2+\frac23\vu{e}_3\right).
+\]
+There are components along both of the other edges, so this edge fails the test in Eq.~\eqref{eq:principal-axis-condition}.
+
+\paragraph{Try the body diagonal.} The three edges play identical roles. A direction that treats them equally is the diagonal from $O$ to the opposite corner, represented by $(1,1,1)$. Each row of the matrix has the same sum, $8-3-3=2$, so
+\[
+    I\begin{bmatrix}1\\1\\1\end{bmatrix}
+    =\frac{\beta}{12}\begin{bmatrix}2\\2\\2\end{bmatrix}
+    =\frac{\beta}{6}\begin{bmatrix}1\\1\\1\end{bmatrix}.
+\]
+The result points along the diagonal. We have found a principal axis and its principal moment, $I_1=Mb^2/6$.
+
+\paragraph{Look in the plane perpendicular to the diagonal.}
+A direction $(u,v,w)$ lies in this plane when its dot product with $(1,1,1)$ vanishes, so $u+v+w=0$. Now look at the first row of the matrix product. Its contribution is proportional to $8u-3v-3w=8u-3(-u)=11u$. The same reasoning applies to the second and third rows, giving
+\[
+    I\begin{bmatrix}u\\v\\w\end{bmatrix}
+    =\frac{11\beta}{12}\begin{bmatrix}u\\v\\w\end{bmatrix}
+    \qquad\text{whenever }u+v+w=0.
+\]
+Thus \emph{every} direction in this plane is a principal direction with the same moment of inertia. We may choose any two perpendicular directions in the plane to complete our set of axes. One choice of unit vectors, expressed in the original edge coordinates, is
+\[
+    \vu{n}_1=\frac{(1,1,1)}{\sqrt{3}},
+    \qquad
+    \vu{n}_2=\frac{(1,-1,0)}{\sqrt{2}},
+    \qquad
+    \vu{n}_3=\frac{(1,1,-2)}{\sqrt{6}}.
+\]
+In these axes, each column of the inertia matrix has only one nonzero entry: rotation about axis $i$ gives angular momentum entirely along axis $i$. The same tensor about the same corner now has the diagonal form
+\[
+    I_{\mathrm{principal}}=
+    Mb^2\begin{bmatrix}
+        1/6 & 0 & 0\\
+        0 & 11/12 & 0\\
+        0 & 0 & 11/12
+    \end{bmatrix}.
+\]
 
 
 \end{document}
