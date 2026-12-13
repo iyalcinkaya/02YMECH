@@ -137,9 +137,9 @@ Thus, the gravitational field has the dimensions of acceleration. Indeed, if gra
     m\vb{a}=m\vb{g},
 \end{equation*}
 and hence
-\begin{equation}
+\[
     \vb{a}=\vb{g}.
-\end{equation}
+\]
 Therefore, in an inertial frame, the gravitational field at a given position is equal to the acceleration that a freely falling particle would experience at that position.
 
 \subsection{Gravitational Field of a Point Particle}
@@ -230,25 +230,25 @@ string of length $\ell$.
     \label{fig:pendulum_gravitational_acceleration}
 \end{figure}
 The equation of motion of the pendulum is
-\begin{equation}
+\[
     \ddot{\theta}+\frac{g}{\ell}\sin\theta=0.
-\end{equation}
+\]
 For sufficiently small angular displacements, we may use the
 approximation $\sin\theta\approx\theta$. The equation of motion
 then reduces to
-\begin{equation}
+\[
     \ddot{\theta}+\frac{g}{\ell}\theta=0,
-\end{equation}
+\]
 which is the equation of a simple harmonic oscillator with angular
 frequency
-\begin{equation}
+\[
     \omega=\sqrt{\frac{g}{\ell}}.
-\end{equation}
+\]
 Since the period of oscillation is related to the angular frequency
 by $T=2\pi/\omega$, we obtain
-\begin{equation}
+\[
     T=2\pi\sqrt{\frac{\ell}{g}}.
-\end{equation}
+\]
 Solving for the gravitational acceleration gives
 \begin{equation}
     g=\frac{4\pi^2\ell}{T^2}.
@@ -259,26 +259,25 @@ Therefore, by measuring the length of the pendulum and its period of oscillation
 
 Consider the work done by gravity as a test particle of mass $m$ moves from point 1 to point 2 in the field of a fixed point mass $M$. Since $\vb{F}=m\vb{g}$, the work done per unit mass is
 \begin{equation*}
-    \frac{W_{1\to2}}{m}=\int_1^2\vb{g}\cdot d\vb{r}.
+    \frac{W_{12}}{m}=\int_1^2\vb{g}\cdot d\vb{r}.
 \end{equation*}
-The field in Eq.~\eqref{eq:point_mass_gravitational_field} points radially inward. Only the radial component $\vu{r}\cdot d\vb{r}=dr$ of each displacement contributes to the work. If the endpoints lie at distances $r_1$ and $r_2$ from $M$, we therefore obtain
+The field in Eq.~\eqref{eq:point_mass_gravitational_field} points radially inward. The infinitesimal displacement $d\vb{r}$ has a radial component $\vu{r}\cdot d\vb{r}=dr$ and an angular components that does not contribute to the work. If the endpoints lie at distances $r_1$ and $r_2$ from $M$, we therefore obtain
 \begin{equation}
     \int_1^2\vb{g}\cdot d\vb{r}
     =-GM\int_{r_1}^{r_2}\frac{dr}{r^2}
     =GM\left(\frac{1}{r_2}-\frac{1}{r_1}\right).
 \end{equation}
-The work per unit mass depends only on the endpoints of the path. In particular, for any closed path that avoids the source particle,
+If $r_2>r_1$, the work is negative, indicating that the particle is moving away from the source. If $r_2<r_1$, the work is positive, indicating that the particle is moving toward the source. The work per unit mass depends only on the endpoints of the path. In particular, for any closed path that avoids the source particle,
 \begin{equation*}
     \oint\vb{g}\cdot d\vb{r}=0.
 \end{equation*}
 The gravitational field is therefore \emph{conservative}. We can introduce a scalar function $\phi(\vb{r})$, called the \emph{gravitational potential}, such that
-\begin{equation}
-    \boxed{\vb{g}=-\grad\phi.}
-    \label{eq:gravitation_potential_gradient}
-\end{equation}
+\[
+    \vb{g}=-\grad\phi.
+\]
 The minus sign means that the field points in the direction in which the potential decreases most rapidly. The work done by gravity per unit mass equals the decrease in potential,
 \begin{equation}
-    \frac{W_{1\to2}}{m}=\phi(\vb{r}_1)-\phi(\vb{r}_2).
+    \frac{W_{12}}{m}=\phi(\vb{r}_1)-\phi(\vb{r}_2).
 \end{equation}
 Thus $\phi$ is the gravitational potential energy per unit mass. Its SI unit is $\mathrm{J/kg}$, or equivalently $\mathrm{m^2/s^2}$.
 
@@ -299,10 +298,10 @@ Here the potential depends only on $r$, so both angular derivatives vanish. Comp
 \end{equation*}
 Adding a constant to the potential leaves its gradient unchanged. For an isolated point mass, we choose the potential to approach zero at infinity. This sets $C=0$ and gives
 \begin{equation}
-    \boxed{\phi(r)=-\frac{GM}{r}.}
+    \phi(r)=-\frac{GM}{r}.
     \label{eq:gravitation_point_potential}
 \end{equation}
-With this choice, the potential is negative at every finite distance $r>0$. As a particle moves inward, its potential decreases and gravity does positive work on it.
+With this choice, the potential is negative at every finite distance $r>0$. As a particle moves inward, its potential decreases and gravity does positive work on it. In other words, the particle gains kinetic energy at the expense of gravitational potential energy.
 
 \subsection{Superposition of Gravitational Potentials}
 
@@ -339,21 +338,21 @@ In the preceding discussion, we calculated the work done by gravity. Now suppose
 \end{equation*}
 During an infinitesimal displacement $d\vb{r}$, the work done by the agent per unit mass is therefore
 \begin{equation}
-    \frac{\delta W_{\mathrm{ext}}}{m}
+    \frac{\dd W_{\mathrm{ext}}}{m}
     =-\vb{g}\cdot d\vb{r}
     =\grad\phi\cdot d\vb{r}
     =d\phi.
 \end{equation}
 The last equality follows from the total differential of a scalar function. In Cartesian coordinates, $d\phi=\sum_{i=1}^{3}(\partial\phi/\partial x_i)\,dx_i$. Integrating from point 1 to point 2 gives
 \begin{equation}
-    \boxed{\frac{W_{\mathrm{ext},1\to2}}{m}
-    =\phi(\vb{r}_2)-\phi(\vb{r}_1).}
+    \frac{W_{\mathrm{ext},12}}{m}
+    =\phi(\vb{r}_2)-\phi(\vb{r}_1).
 \end{equation}
-Thus, the work done by the agent per unit mass equals the increase in gravitational potential. Gravity does an equal amount of work with the opposite sign.
+Thus, the work done by the agent per unit mass equals the increase in gravitational potential. In other words, the work done by the agent is stored as gravitational potential energy. Gravity does an equal amount of work with the opposite sign.
 
 For a point mass $M$, substituting $\phi(r)=-GM/r$ gives
 \begin{equation*}
-    \frac{W_{\mathrm{ext},1\to2}}{m}
+    \frac{W_{\mathrm{ext},12}}{m}
     =GM\left(\frac{1}{r_1}-\frac{1}{r_2}\right).
 \end{equation*}
 If $r_2>r_1$, the agent does positive work in moving the particle farther from the source. In particular, to take the particle from a distance $r$ to infinity, the agent must supply an energy $GM/r$ per unit mass. This work increases the gravitational potential energy of the system.
@@ -369,7 +368,7 @@ As the particle moves inward, gravity does positive work. By exerting an outward
 
 The gravitational potential energy $U$ of a particle of mass $m$ in a prescribed gravitational field is
 \begin{equation}
-    \boxed{U(\vb{r})=m\phi(\vb{r}).}
+    U(\vb{r})=m\phi(\vb{r}).l
 \end{equation}
 For a particle of constant mass, the gravitational force follows directly from this relation,
 \begin{equation}
@@ -414,31 +413,37 @@ For example, when a cloud of interstellar gas contracts to form a star, its grav
 A spherical shell of uniform volume density $\rho$ has inner radius $b$ and outer radius $a$, with $0<b<a$. Find the gravitational potential $\phi(R)$ at a distance $R$ from its center, taking $\phi(\infty)=0$. Hence determine the gravitational field outside the shell, in the empty cavity, and within the shell material.
 
 \textbf{Solution.} By spherical symmetry, the potential depends only on $R$. Choose the polar axis to pass through the observation point $P$. Let $r'$ be the distance from the center $O$ to a source element and let $s$ be the distance from that element to $P$. The distinction matters because $r'$ determines the volume element, whereas $s$ appears in the potential.
-
 \begin{figure}[h!]
     \centering
     \includegraphics[width=0.95\linewidth]{figures/shell_integration_geometry.pdf}
-    \caption{Integration geometry for a homogeneous spherical shell of inner
-    radius $b$ and outer radius $a$.
-    (a) The observation point $P$ lies on the polar axis at distance $R$
-    from the center $O$. A mass element $dm'$ has radial coordinate $r'$
-    and polar angle $\theta'$. Its distance $s$ from $P$ satisfies
-    $s^2=R^2+r'^2-2Rr'\cos\theta'$.
-    (b) When $P$ lies within the shell material, the dashed sphere through
-    $P$ divides the radial integral into two parts, $b<r'<R$ and $R<r'<a$.}
+    \caption{Integration geometry for a homogeneous spherical shell of inner radius $b$ and outer radius $a$. (a) The observation point $P$ lies on the polar axis at distance $R$ from the center $O$. A mass element $dm'$ has radial coordinate $r'$ and polar angle $\theta'$. Its distance $s$ from $P$ satisfies $s^2=R^2+r'^2-2Rr'\cos\theta'$. (b) When $P$ lies within the shell material, the dashed sphere through $P$ divides the radial integral into two parts, $b<r'<R$ and $R<r'<a$.}
     \label{fig:thick_shell_geometry}
 \end{figure}
-
-In spherical coordinates, $dm'=\rho\,r'^2\sin\theta'\,dr'\,d\theta'\,d\varphi'$. From Figure~\ref{fig:thick_shell_geometry}(a), the law of cosines gives
+In spherical coordinates, $dm'=\rho\,r'^2\sin\theta'\,dr'\,d\theta'\,d\varphi'$. The potential at $P$ is
+\[
+\phi(R) =-G\int_V\frac{\dd m'}{s} = -G\rho\int_b^a \int_0^\pi \int_0^{2\pi}r'^2\,\dd r'\frac{\sin\theta'}{s}\,\dd \theta'\,\dd \varphi'.
+\]
+It looks like this is a mission impossible integral. However, if you look at it more carefully, you would see not all the variables showing up in here are independent. From Figure~\ref{fig:thick_shell_geometry}(a), the law of cosines gives
 \[
  s^2=R^2+r'^2-2Rr'\cos\theta'.
 \]
-Since $s$ is independent of the azimuthal angle $\varphi'$, integration over that angle gives a factor $2\pi$. The potential becomes
+The first observation is that we can keep $R$, $r'$ and $\theta'$ fixed but still vary $\varphi'$. This means that $\varphi$ can independently be integrated out resulting in a factor of $2\pi$. Therefore the integral reduces to
 \[
- \phi(R)=-G\int\frac{dm'}{s}
- =-2\pi G\rho\int_b^a r'^2\,dr'\int_0^\pi\frac{\sin\theta'}{s}\,d\theta'.
+ \phi(R)=-2\pi G\rho\int_b^a \int_0^\pi r'^2\,dr'
+          \frac{\sin\theta'}{s}\,d\theta'.
 \]
-To perform the angular integral, hold $R>0$ and $r'$ fixed and differentiate the cosine relation. This gives $s\,ds=Rr'\sin\theta'\,d\theta'$. As $\theta'$ increases from $0$ to $\pi$, the distance $s$ increases from $|R-r'|$ to $R+r'$. Hence
+The second obervation is that $s$ is a function of $\theta'$ for fixed $R$ and $r'$. To find the relationship between $s$ and $\theta'$, differentiate the cosine relation with respect to $\theta'$:
+\[
+ 2s\,\frac{ds}{d\theta'}=2Rr'\sin\theta' \implies \frac{\dd s}{Rr'} = \frac{\sin\theta'}{s} \dd \theta'.
+\]
+Substituting this into the integral gives
+\[
+ \phi(R)=-2\pi G\rho\int_b^a \int_{s(\theta'=0)}^{s(\theta'=\pi)} r'^2\,dr'
+          \frac{ds}{Rr'}
+        =-\frac{2\pi G\rho}{R}\int_b^a r'\,dr'
+          \int_{s(\theta'=0)}^{s(\theta'=\pi)}ds.
+\]
+Here, $s(\theta'=0)=|R-r'|$ and $s(\theta'=\pi)=R+r'$. The absolute value arises because $s$ is always positive; $R$ can be either larger or smaller than $r'$ according to the location of $P$ relative to the shell. Therefore, as $\theta'$ increases from $0$ to $\pi$, the distance $s$ increases from $|R-r'|$ to $R+r'$. Hence
 \begin{equation}
  \phi(R)=-\frac{2\pi G\rho}{R}\int_b^a r'\,dr'
           \int_{|R-r'|}^{R+r'}ds
@@ -528,29 +533,16 @@ Within the material, the middle expression can be written as $-GM_{\mathrm{enc}}
 
 \subsection{Newton's Discovery of the Inverse-Square Law}
 
-In the 17th century, Johannes Kepler established that the orbital
-period $T$ of a planet and the semi-major axis $a$ of its elliptical
-orbit satisfy Kepler's third law,
-\begin{equation}
+In the 17th century, Johannes Kepler established that the orbital period $T$ of a planet and the semi-major axis $a$ of its elliptical orbit satisfy Kepler's third law,
+\[
     T^2 \propto a^3.
-\end{equation}
-
-According to his later account, Isaac Newton used Kepler's third
-law and the dynamics of circular motion to infer how the force
-maintaining a planet's orbit depends on its distance from the Sun.
-
-We will reconstruct Newton's reasoning by approximating planetary
-orbits as circles. Consider a planet of mass $m$ moving in a circular
-orbit of radius $r$ around the Sun, completing one revolution in
-a period $T$.
+\]
+According to his later account, Isaac Newton used Kepler's third law and the dynamics of circular motion to infer how the force maintaining a planet's orbit depends on its distance from the Sun. We will reconstruct Newton's reasoning by approximating planetary orbits as circles. Consider a planet of mass $m$ moving in a circular orbit of radius $r$ around the Sun, completing one revolution in a period $T$.
 
 \begin{enumerate}
-    \item[(a)] Express the orbital speed $v$ of the planet in terms
-    of $r$ and $T$.
-
+    \item[(a)] Express the orbital speed $v$ of the planet in terms of $r$ and $T$.
     \item[(b)] Using Newton's second law, determine the magnitude
     of the force required to maintain the planet's circular motion.
-
     \item[(c)] Using Kepler's third law, show that the force
     maintaining the planet's orbit is inversely proportional
     to the square of its distance from the Sun,
@@ -558,7 +550,6 @@ a period $T$.
         F(r)\propto\frac{1}{r^2},
     \end{equation}
     for a planet of fixed mass.
-
     \item[(d)] Newton also investigated whether the force that
     causes objects to fall toward Earth could be the same force
     that keeps the Moon in its orbit.
@@ -894,5 +885,505 @@ Using Earth's mean radius $R_E=6371\,\mathrm{km}$ and gravitational parameter $G
       \approx \boxed{84.3\,\mathrm{min}}.
 \]
 The trip to the opposite surface takes half a period, approximately $42.2\,\mathrm{min}$. These times refer to the uniform-density model. Earth's density varies with depth, so its interior gravitational acceleration does not obey the same linear law throughout.
+
+\subsection{Gravitational Potential of a Thin Rod}
+Consider a uniform thin rod of length $l$ and mass $m$. Calculate
+the gravitational potential at a point $P$ located at a distance
+$z>0$ from the center of the rod along its perpendicular bisector.
+Take the gravitational potential to be zero at infinity.
+
+\underline{Hint}: Use the integral
+\[
+    \int \frac{\dd{x}}{\sqrt{x^2+a^2}}
+    = \ln\left(x+\sqrt{x^2+a^2}\right)+C.
+\]
+
+\textbf{Solution.}
+
+\textbf{Step 1: Choose a suitable coordinate system.}
+
+Let us place the rod along the $x$-axis, with its center at the
+origin. The rod therefore extends from $x=-l/2$ to $x=l/2$.
+The point $P$ is located on the $z$-axis at $(0,0,z)$.
+
+Since the rod is uniform, its linear mass density is
+\begin{equation}
+    \lambda = \frac{m}{l}.
+\end{equation}
+An infinitesimal segment of the rod of length $\dd{x}$, located
+at position $x$, has a mass
+\begin{equation}
+    \dd{m} = \lambda \dd{x} = \frac{m}{l}\dd{x}.
+\end{equation}
+
+\textbf{Step 2: Determine the contribution of an infinitesimal
+mass element.}
+
+The distance between the mass element $\dd{m}$ and the point $P$
+is
+\begin{equation}
+    r = \sqrt{x^2+z^2}.
+\end{equation}
+The gravitational potential generated by this mass element at
+the point $P$ is therefore
+\begin{equation}
+    \dd{\Phi}
+    = -G\frac{\dd{m}}{r}
+    = -\frac{Gm}{l}\frac{\dd{x}}{\sqrt{x^2+z^2}}.
+\end{equation}
+
+\textbf{Step 3: Integrate over the entire rod.}
+
+Since the gravitational potential is a scalar quantity, we can
+simply add the contributions of all mass elements of the rod.
+Thus,
+\begin{equation}
+    \Phi(z)
+    = \int \dd{\Phi}
+    = -\frac{Gm}{l}
+    \int_{-l/2}^{l/2}
+    \frac{\dd{x}}{\sqrt{x^2+z^2}}.
+\end{equation}
+Notice that the integrand is an even function of $x$. Physically,
+this means that two identical mass elements located at $x$ and
+$-x$ contribute equally to the gravitational potential at $P$.
+Consequently,
+\begin{equation}
+    \Phi(z)
+    = -\frac{2Gm}{l}
+    \int_0^{l/2}
+    \frac{\dd{x}}{\sqrt{x^2+z^2}}.
+\end{equation}
+
+\textbf{Step 4: Evaluate the integral.}
+
+Using the integral given in the hint, we obtain
+\begin{align}
+    \Phi(z)
+    &= -\frac{2Gm}{l}
+    \left[
+        \ln\left(x+\sqrt{x^2+z^2}\right)
+    \right]_0^{l/2}
+    \nonumber\\[6pt]
+    &= -\frac{2Gm}{l}
+    \left[
+        \ln\left(\frac{l}{2}
+        +\sqrt{\frac{l^2}{4}+z^2}\right)
+        -\ln z
+    \right].
+\end{align}
+Finally, using the logarithmic identity
+$\ln a-\ln b=\ln(a/b)$, we find
+\begin{equation}
+    \boxed{
+        \Phi(z)
+        = -\frac{2Gm}{l}
+        \ln\left(
+            \frac{l+\sqrt{l^2+4z^2}}{2z}
+        \right)
+    }.
+\end{equation}
+
+\textbf{Step 5: Check the limiting case $z\gg l$.}
+
+What happens if we observe the rod from a distance much larger
+than its length? Intuitively, we expect the rod to behave like
+a point mass $m$ located at its center.
+
+To verify this expectation, let us rewrite our result as
+\begin{equation}
+    \Phi(z)
+    = -\frac{2Gm}{l}
+    \ln\left(
+        \frac{l}{2z}
+        +\sqrt{1+\frac{l^2}{4z^2}}
+    \right).
+\end{equation}
+Since $l/(2z)\ll 1$, keeping only terms up to first order in
+$l/(2z)$ gives
+\begin{equation}
+    \Phi(z)
+    \approx -\frac{2Gm}{l}
+    \ln\left(1+\frac{l}{2z}\right).
+\end{equation}
+Using the approximation $\ln(1+\epsilon)\approx\epsilon$ for
+$\abs{\epsilon}\ll 1$, we obtain
+\begin{equation}
+    \Phi(z)
+    \approx -\frac{2Gm}{l}\frac{l}{2z}
+    = \boxed{-\frac{Gm}{z}}.
+\end{equation}
+As expected, at sufficiently large distances, the gravitational
+potential of the rod approaches that of a point mass $m$ located
+at its center.
+
+
+\subsection{Gravitational Potential of a Uniform Ring}
+Calculate the gravitational potential due to a uniform thin ring
+of radius $a$ and mass $m$ at a point $P$ on the axis of the ring
+at a distance $z$ from its center. Take the gravitational potential
+to be zero at infinity.
+
+\textbf{Solution.}
+
+\textbf{Step 1: Choose a suitable coordinate system.}
+
+Let us place the ring in the $xy$-plane, with its center at the
+origin. The axis of the ring therefore coincides with the $z$-axis,
+and the point $P$ is located at $(0,0,z)$.
+
+Since the mass is uniformly distributed along the circumference
+of the ring, its linear mass density is
+\begin{equation}
+    \lambda = \frac{m}{2\pi a}.
+\end{equation}
+An infinitesimal segment of the ring subtending an angle
+$\dd{\varphi}$ at its center has a length $\dd{l}=a\dd{\varphi}$
+and a mass
+\begin{equation}
+    \dd{m} = \lambda \dd{l}
+    = \lambda a\dd{\varphi}
+    = \frac{m}{2\pi}\dd{\varphi}.
+\end{equation}
+
+\textbf{Step 2: Determine the contribution of an infinitesimal
+mass element.}
+
+By the Pythagorean theorem, the distance between the mass element
+$\dd{m}$ and the point $P$ is
+\begin{equation}
+    r = \sqrt{a^2+z^2}.
+\end{equation}
+Notice that this distance is independent of $\varphi$. In other
+words, every mass element of the ring is at the same distance
+from the point $P$.
+
+The gravitational potential generated by the mass element
+$\dd{m}$ at the point $P$ is therefore
+\begin{equation}
+    \dd{\Phi}
+    = -G\frac{\dd{m}}{r}
+    = -\frac{Gm}{2\pi}
+    \frac{\dd{\varphi}}{\sqrt{a^2+z^2}}.
+\end{equation}
+
+\textbf{Step 3: Integrate over the entire ring.}
+
+Using the superposition principle, we obtain
+\begin{align}
+    \Phi(z)
+    &= \int \dd{\Phi}
+    \nonumber\\[4pt]
+    &= -\frac{Gm}{2\pi}
+    \int_0^{2\pi}
+    \frac{\dd{\varphi}}{\sqrt{a^2+z^2}}
+    \nonumber\\[4pt]
+    &= -\frac{Gm}{2\pi\sqrt{a^2+z^2}}
+    \int_0^{2\pi}\dd{\varphi}
+    \nonumber\\[4pt]
+    &= -\frac{Gm}{2\pi\sqrt{a^2+z^2}}\,2\pi.
+\end{align}
+Consequently, the gravitational potential along the axis of
+the ring is
+\begin{equation}
+    \boxed{
+        \Phi(z) = -\frac{Gm}{\sqrt{a^2+z^2}}
+    }.
+\end{equation}
+
+\textbf{Step 4: Examine the limiting cases.}
+
+\begin{itemize}
+    \item[(i)] \textbf{At the center of the ring ($z=0$).}
+
+    The gravitational potential becomes
+    \begin{equation}
+        \boxed{\Phi(0)=-\frac{Gm}{a}}.
+    \end{equation}
+    Notice that although the gravitational field at the center
+    of the ring vanishes by symmetry, the gravitational potential
+    is nonzero. This is because the gravitational field is a
+    vector quantity, and the contributions of diametrically
+    opposite mass elements cancel each other. The gravitational
+    potential, on the other hand, is a scalar quantity, and all
+    mass elements contribute with the same sign.
+
+    \item[(ii)] \textbf{At large distances ($z\gg a$).}
+
+    Rewriting the gravitational potential as
+    \begin{equation}
+        \Phi(z)
+        = -\frac{Gm}{z}
+        \frac{1}{\sqrt{1+\dfrac{a^2}{z^2}}},
+    \end{equation}
+    and using $a^2/z^2\ll 1$, we obtain
+    \begin{equation}
+        \boxed{\Phi(z)\approx-\frac{Gm}{z}}.
+    \end{equation}
+    As expected, at sufficiently large distances, the
+    gravitational potential of the ring approaches that of
+    a point mass $m$ located at its center.
+\end{itemize}
+
+\textbf{Remark.}
+Did we really need to assume that the mass is uniformly
+distributed along the ring?
+
+Recall that every mass element of the ring is at the same
+distance from the point $P$. This is a purely geometrical
+property of the ring, independent of how its mass is distributed.
+Therefore, we could have written directly
+\begin{align}
+    \Phi(z)
+    &= -G\int\frac{\dd{m}}{\sqrt{a^2+z^2}}
+    \nonumber\\[4pt]
+    &= -\frac{G}{\sqrt{a^2+z^2}}\int\dd{m}
+    \nonumber\\[4pt]
+    &= -\frac{Gm}{\sqrt{a^2+z^2}}.
+\end{align}
+Thus, the gravitational potential along the axis of the ring
+depends only on its total mass, its radius, and the distance
+$z$, regardless of how the mass is distributed along its
+circumference.
+
+Does the same conclusion hold for the gravitational field?
+In general, no. If the mass distribution is nonuniform, the
+components of the gravitational field perpendicular to the
+$z$-axis need not cancel each other. Consequently, the
+gravitational field at a point on the axis need not be directed
+along the axis, and it may even be nonzero at the center of
+the ring.
+
+Nevertheless, the $z$-component of the gravitational field
+remains independent of the mass distribution since
+\begin{equation}
+    g_z(z)
+    = -\dv{\Phi}{z}
+    = -\frac{Gmz}{(a^2+z^2)^{3/2}}.
+\end{equation}
+This illustrates an important point. Knowing the gravitational
+potential along a particular line allows us to determine the
+component of the gravitational field along that line. To
+determine all three components of the gravitational field
+from the potential alone, we must know how the potential varies
+in all three spatial directions.
+
+\subsection{Gravitational Field of a Spherical Mass Distribution}
+Calculate the gravitational field inside and outside a spherical
+mass distribution of radius $R$ and total mass $M$ with a density
+that varies with the radial distance $r$ from its center as
+\begin{equation}
+    \rho(r) = \rho_0\frac{r}{R},
+    \qquad 0\leq r\leq R,
+\end{equation}
+where $\rho_0$ is a positive constant. Express your final result
+in terms of $G$, $M$, $R$, and $r$.
+
+\textbf{Solution.}
+
+\textbf{Step 1: Determine the constant $\rho_0$.}
+
+Notice that the density vanishes at the center of the sphere
+and increases linearly with the radial distance, reaching its
+maximum value $\rho_0$ at the surface.
+
+Let us divide the sphere into infinitesimally thin concentric
+spherical shells. A spherical shell of radius $r'$ and thickness
+$\dd{r'}$ has a volume
+\begin{equation}
+    \dd{V} = 4\pi r'^2\dd{r'}.
+\end{equation}
+The mass contained in this shell is therefore
+\begin{equation}
+    \dd{m}
+    = \rho(r')\dd{V}
+    = \rho_0\frac{r'}{R}4\pi r'^2\dd{r'}
+    = \frac{4\pi\rho_0}{R}r'^3\dd{r'}.
+\end{equation}
+Here, we use $r'$ as the integration variable to distinguish
+the radius of a spherical shell from the radial distance $r$
+at which we wish to calculate the gravitational field.
+
+Integrating over the entire sphere, we obtain its total mass
+\begin{align}
+    M
+    &= \int_0^R \dd{m}
+    \nonumber\\[4pt]
+    &= \frac{4\pi\rho_0}{R}
+    \int_0^R r'^3\dd{r'}
+    \nonumber\\[4pt]
+    &= \frac{4\pi\rho_0}{R}
+    \left[\frac{r'^4}{4}\right]_0^R
+    \nonumber\\[4pt]
+    &= \pi\rho_0 R^3.
+\end{align}
+Consequently,
+\begin{equation}
+    \boxed{\rho_0 = \frac{M}{\pi R^3}}.
+\end{equation}
+
+\textbf{Step 2: Determine the mass enclosed within a radius $r$.}
+
+Consider a point $P$ located at a distance $r<R$ from the center
+of the sphere. According to Newton's shell theorem, the
+gravitational field generated at $P$ by each spherical shell
+of radius $r'>r$ vanishes. On the other hand, each spherical
+shell of radius $r'<r$ generates the same gravitational field
+at $P$ as if its entire mass were concentrated at the center.
+
+Therefore, only the mass enclosed within the radius $r$
+contributes to the gravitational field at $P$. Denoting this
+mass by $M(r)$, we obtain
+\begin{align}
+    M(r)
+    &= \int_0^r \dd{m}
+    \nonumber\\[4pt]
+    &= \frac{4\pi\rho_0}{R}
+    \int_0^r r'^3\dd{r'}
+    \nonumber\\[4pt]
+    &= \frac{4\pi\rho_0}{R}
+    \left[\frac{r'^4}{4}\right]_0^r
+    \nonumber\\[4pt]
+    &= \frac{\pi\rho_0}{R}r^4.
+\end{align}
+Substituting the expression for $\rho_0$ obtained in Step 1,
+we find
+\begin{equation}
+    \boxed{M(r)=M\left(\frac{r}{R}\right)^4}.
+\end{equation}
+As expected, $M(0)=0$ and $M(R)=M$.
+
+\textbf{Step 3: Calculate the gravitational field inside the
+sphere ($0<r<R$).}
+
+Using Newton's shell theorem, we can write
+\begin{equation}
+    \vb{g}(r) = -\frac{GM(r)}{r^2}\vu{r},
+\end{equation}
+where $\vu{r}$ is the radially outward unit vector. The negative
+sign indicates that the gravitational field is directed toward
+the center of the sphere.
+
+Substituting the expression for the enclosed mass, we obtain
+\begin{align}
+    \vb{g}(r)
+    &= -\frac{G}{r^2}
+    M\left(\frac{r}{R}\right)^4\vu{r}
+    \nonumber\\[4pt]
+    &= -\frac{GM}{R^4}r^2\vu{r}.
+\end{align}
+Thus,
+\begin{equation}
+    \boxed{
+        \vb{g}(r)=-\frac{GM}{R^4}r^2\vu{r},
+        \qquad 0<r<R
+    }.
+\end{equation}
+At the center of the sphere, the gravitational field vanishes
+by spherical symmetry, i.e., $\vb{g}(0)=\vb{0}$.
+
+\textbf{Step 4: Calculate the gravitational field outside the
+sphere ($r\geq R$).}
+
+For a point located outside the sphere, the entire mass $M$
+is enclosed within the radius $r$. According to Newton's shell
+theorem, the sphere generates the same gravitational field as
+a point mass $M$ located at its center. Therefore,
+\begin{equation}
+    \boxed{
+        \vb{g}(r)=-\frac{GM}{r^2}\vu{r},
+        \qquad r\geq R
+    }.
+\end{equation}
+
+Combining the two results, we obtain
+\begin{equation}
+    \boxed{
+    \vb{g}(r)=
+    \begin{cases}
+        \vb{0},
+        & r=0,\\[6pt]
+        \displaystyle
+        -\frac{GM}{R^4}r^2\vu{r},
+        & 0<r<R,\\[10pt]
+        \displaystyle
+        -\frac{GM}{r^2}\vu{r},
+        & r\geq R.
+    \end{cases}
+    }
+\end{equation}
+
+\textbf{Step 5: Examine the behavior of the gravitational field.}
+
+\begin{itemize}
+    \item[(i)] \textbf{At the center of the sphere ($r=0$).}
+
+    The gravitational field vanishes,
+    \begin{equation}
+        \vb{g}(0)=\vb{0},
+    \end{equation}
+    as expected from the spherical symmetry of the mass
+    distribution.
+
+    \item[(ii)] \textbf{At the surface of the sphere ($r=R$).}
+
+    Approaching the surface from the inside, we obtain
+    \begin{equation}
+        \lim_{r\to R^-}\vb{g}(r)
+        = -\frac{GM}{R^4}R^2\vu{r}
+        = -\frac{GM}{R^2}\vu{r}.
+    \end{equation}
+    Similarly, approaching the surface from the outside gives
+    \begin{equation}
+        \lim_{r\to R^+}\vb{g}(r)
+        = -\frac{GM}{R^2}\vu{r}.
+    \end{equation}
+    Hence, the gravitational field is continuous across the
+    surface, where its magnitude reaches its maximum value
+    \begin{equation}
+        \boxed{g_{\max}=\frac{GM}{R^2}}.
+    \end{equation}
+
+    \item[(iii)] \textbf{At large distances ($r\to\infty$).}
+
+    The magnitude of the gravitational field decreases according
+    to the inverse-square law and eventually vanishes,
+    \begin{equation}
+        \lim_{r\to\infty}\vb{g}(r)=\vb{0}.
+    \end{equation}
+\end{itemize}
+
+\textbf{Remark.}
+It is instructive to compare our result with that of a uniform
+sphere of the same mass $M$ and radius $R$. Inside a uniform
+sphere, the enclosed mass is proportional to $r^3$, whereas
+in the present case it is proportional to $r^4$. Consequently,
+the magnitudes of the gravitational fields inside the two
+spheres are
+\begin{align}
+    g_{\mathrm{uniform}}(r)
+    &= \frac{GM}{R^2}\left(\frac{r}{R}\right),\\[6pt]
+    g_{\mathrm{nonuniform}}(r)
+    &= \frac{GM}{R^2}\left(\frac{r}{R}\right)^2.
+\end{align}
+Since $0<r/R<1$ inside the sphere, we have
+\begin{equation}
+    g_{\mathrm{nonuniform}}(r)
+    < g_{\mathrm{uniform}}(r),
+    \qquad 0<r<R.
+\end{equation}
+This result has a simple physical interpretation. In the
+nonuniform sphere considered here, a larger fraction of the
+total mass is distributed toward the surface. Consequently,
+at any given radius inside the sphere, less mass is enclosed
+than in the corresponding uniform sphere, resulting in a weaker
+gravitational field.
+
+Outside the two spheres, however, the gravitational fields are
+identical. This is a direct consequence of Newton's shell
+theorem. As long as the mass distribution is spherically
+symmetric, the external gravitational field depends only on
+the total mass and the distance from the center, regardless
+of how the density varies with the radial distance.
 
 \end{document}

@@ -1,0 +1,7 @@
+- Move all homework and the solutions to 'Worked examples'
+--Gravitation +
+
+- Move all exam questions as problems in the end of chapters.
+
+
+
