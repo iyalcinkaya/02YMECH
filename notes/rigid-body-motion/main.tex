@@ -92,26 +92,61 @@ In this chapter, we will begin with the simplest case of rigid body motion, name
 
 \section{Planar Motion of a Rigid Body}
 
-Let us put a dot on the rim of the wheel. If we insist on following the dot, we will have to deal with a curve called a \emph{cycloid}. Luckily, nobody insists on this. Let us follow the center of mass and see how the dot moves relative to it. If $\vb{R}_{\mathrm{cm}}$ is the position of the center of mass and $\vb{r}'_i$ is the position of the $i$-th particle relative to it, we have
+Let us consider a wheel rolling along a horizontal surface. If we put a dot on the rim of the wheel and follow its motion, we will see that it traces a rather complicated curve called a \emph{cycloid}. However, if we observe the same motion from the center of mass of the wheel, we simply see the dot moving along a circle. Meanwhile, the center of mass itself moves along a straight line. This observation suggests a particularly useful way of describing the motion of a rigid body. In general, the motion of a
+rigid body can be decomposed into two simpler motions:
+\begin{itemize}
+    \item A \emph{translational motion} of the center of mass.
+    \item A \emph{rotational motion} of the body about its
+    center of mass.
+\end{itemize}
+For now, we restrict ourselves to \emph{planar motion}, in which all particles of the rigid body move in planes parallel to the $xy$-plane. Consequently, the axis of rotation through the center of mass remains parallel to the $z$-axis. Let us now express this decomposition mathematically. The position of the $i$-th particle of the rigid body can be written as
 \[
-  \vb{r}_i=\vb{R}_{\mathrm{cm}}+\vb{r}'_i.
+  \vb{r}_i=\vb{R}_{\mathrm{cm}}+\vb{r}'_i,
 \]
-Using the result for a rotating frame from the previous chapter, we obtain
+where $\vb{R}_{\mathrm{cm}}$ is the position of the center of mass and $\vb{r}'_i$ is the position of the particle relative to the center of mass. Taking the time derivative in the inertial frame, we obtain
 \[
+  \vb{v}_i=\vb{V}_{\mathrm{cm}}
+  +\dv{\vb{r}'_i}{t}.
+\]
+Since the body is rigid, the position of each particle is fixed in a reference frame attached to the body. Therefore, using the transformation rule for time derivatives derived in the previous chapter, we have
+\[
+  \dv{\vb{r}'_i}{t}=\bm{\omega}\times\vb{r}'_i.
+\]
+Hence,
+\begin{equation}
   \vb{v}_i=
   \underbrace{\vb{V}_{\mathrm{cm}}}_{\text{translation}}+
-  \underbrace{\bm{\omega}\times\vb{r}'_i}_{\text{rotation about the center of mass}}.
-\]
+  \underbrace{\bm{\omega}\times\vb{r}'_i}_{
+  \text{rotation about the center of mass}
+  }
+\end{equation}
+
+The first term is the same for every particle of the rigid body,
+whereas the second term depends on the position of the particle
+relative to the axis of rotation. Although all particles share
+the same angular velocity, their linear speeds due to rotation
+depend on their perpendicular distances from the rotation axis.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=.82\linewidth]{figures/velocity_sum.pdf}
-\caption{Velocities due to (a) translation, (b) rotation and (c) both. Add the arrows for the \emph{same} particle. Here $V_{\mathrm{cm}}=R\omega$, so the two arrows at $P$ cancel, whereas the ones at the top add up.}
+\caption{Decomposition of the motion of a rolling wheel into
+(a) pure translation of the center of mass and (b) pure rotation
+about the center of mass. The actual velocity of each particle
+in (c) is obtained by adding its corresponding velocity vectors
+in (a) and (b). For rolling without slipping,
+$V_{\mathrm{cm}}=R\omega$. Consequently, the two contributions
+cancel at the point of contact $P$, whereas they add up at the
+top of the wheel, giving a speed of $2V_{\mathrm{cm}}$.}
 \label{fig:planarsum}
 \end{figure}
 
-\newpage
-All the particles have the same angular velocity. Do they all have the same linear speed due to rotation? Just compare the center with a point on the rim. For now we consider \emph{planar motion}. All particles move in planes parallel to the $xy$-plane. The rotation axis through the center of mass stays parallel to the $z$-axis.
+The advantage of this decomposition is that we can study the
+translational and rotational motions separately and then combine
+their contributions to describe the motion of the entire rigid
+body. We will make use of this idea repeatedly throughout this
+chapter, particularly when studying kinetic energy and angular
+momentum.
 \subsection{Equations of motion}
 
 To find the acceleration of the center of mass, we add up the external forces,
@@ -124,9 +159,7 @@ To find the angular acceleration, we calculate the torques of the very same forc
   \qquad I_{\mathrm{cm}}=\sum_i m_i r_{\perp i}^2
   \quad\text{or}\quad I_{\mathrm{cm}}=\int r_\perp^2\,\dd m,
 \]
-where $r_\perp$ is the perpendicular distance to the axis through the center of mass. The quantity $I_{\mathrm{cm}}$ is called the \emph{moment of inertia} about this axis.
-
-Suppose that we move some of the mass farther away from the axis, keeping the total mass the same. For the same net force, the acceleration of the center of mass will be exactly the same. For the same net torque, however, the angular acceleration will be smaller. We will calculate the following moments of inertia later in this chapter.
+where $r_\perp$ is the perpendicular distance to the axis through the center of mass. The quantity $I_{\mathrm{cm}}$ is called the \emph{moment of inertia} about this axis. Suppose that we move some of the mass farther away from the axis, keeping the total mass the same. For the same net force, the acceleration of the center of mass will be exactly the same. For the same net torque, however, the angular acceleration will be smaller. We will calculate the following moments of inertia later in this chapter.
 
 \begin{center}
 \begin{tabular}{@{}lc@{}}
@@ -142,9 +175,7 @@ Thin hoop about its normal & $MR^2$\\
 
 \subsection{Kinematic constraints}
 
-If the center of a wheel moves a distance $s$, how many turns does the wheel make? For all we know, we might have dragged it all the way without turning it at all!
-
-If the wheel \emph{rolls without slipping}, the length of the arc that comes into contact with the surface is precisely the distance $s$ traveled by the center. Measuring $\theta$ in radians and choosing the positive direction of rotation accordingly, we obtain
+If the center of a wheel moves a distance $s$, how many turns does the wheel make? For all we know, we might have dragged it all the way without turning it at all! If the wheel \emph{rolls without slipping}, the length of the arc that comes into contact with the surface is precisely the distance $s$ traveled by the center. Measuring $\theta$ in radians and choosing the positive direction of rotation accordingly, we obtain
 \[
  s=R\theta,\qquad \dot s=R\dot\theta,\qquad \ddot s=R\ddot\theta,
 \]
@@ -211,7 +242,7 @@ Here, the first term is the kinetic energy associated with the translational mot
 \[
 K = K_{trans} + K_{rot} 
 \]
-Now, let us focus on the second term, which is the kinetic energy associated with the rotational motion about the center of mass. Observe that to calculate $(\bm{\omega} \times \vb{r}_\alpha)^2$, we need to calculate the cross product of the angular velocity with the position vector of the $\alpha$-th particle. To calculate the rotational kinetic energy, we need to find the square of the magnitude of this cross product, and do the same for all the particles in the rigid body and consider the weighted sum of these squares with respect to the half masses of the particles. This is a tedious task, but we can make it a little bit more fun(!) by introducing the concept of the \emph{moment of inertia}. We will reexpress $K_{rot}$ by considering the following identity:
+Now, let us focus on the second term, which is the kinetic energy associated with the rotational motion about the center of mass. Observe that to calculate $(\bm{\omega} \times \vb{r}_\alpha)^2$, we need to calculate the cross product of the angular velocity with the position vector of the $\alpha$-th particle. To calculate the rotational kinetic energy, we need to find the square of the magnitude of this cross product, and do the same for all the particles in the rigid body and consider the weighted sum of these squares with respect to the half masses of the particles. This is a tedious task, but we can make it a little bit more fun by introducing the concept of the \emph{moment of inertia}. We will reexpress $K_{rot}$ by considering the following identity:
 \[
     (\vb{A} \times \vb{B})^2 = A^2 B^2 - (\vb{A} \cdot \vb{B})^2,
 \]
@@ -1548,6 +1579,26 @@ In these axes, each column of the inertia matrix has only one nonzero entry: rot
 
 \section{Problems}
 \label{sec:problems}
+\textbf{Problem 1.} A thin rod of length $\ell$ lies along the $x$-axis from $x=0$ to $x=\ell$. Its linear mass density varies linearly between $\lambda_1$ at $x=0$ and $\lambda_2$ at $x=\ell$, both positive. Determine the moment of inertia about an axis perpendicular to the rod through its geometric midpoint $x=\ell/2$. Give your result in terms of $\ell$, $\lambda_1$ and $\lambda_2$ for both the increasing and decreasing density profiles.
+
+\textbf{Problem 2.} Two point masses, each of mass $m$, are connected by a massless rigid rod.
+At the instant under consideration their positions in an inertial Cartesian
+frame are
+\[
+  \mathbf r_1=(a,a,0),\qquad \mathbf r_2=(-a,-a,0),\qquad a>0.
+\]
+The body is constrained to rotate about the $x$-axis with constant angular
+velocity $\boldsymbol{\omega}=(\omega,0,0)$, where $\omega>0$.
+At this instant, determine
+\begin{enumerate}
+    \item[(a)] the inertia tensor about the origin in the $(x,y,z)$ basis,
+    \item[(b)] the angular momentum $\mathbf L$ about the origin, and
+    \item[(c)] the angle between $\boldsymbol{\omega}$ and $\mathbf L$.
+\end{enumerate}
+You may use $I_{ij}=\sum_k m_k(\delta_{ij}r_k^2-r_{k,i}r_{k,j})$.
+
+
+
 
 
 \end{document}
