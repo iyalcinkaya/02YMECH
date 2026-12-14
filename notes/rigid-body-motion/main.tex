@@ -88,7 +88,96 @@
 
 A wheel rolling along a straight road has a center that moves in a straight line, yet a point on its rim follows a curved path. To describe both motions, we model the wheel as a \emph{rigid body}, a system of particles whose distances from one another remain constant. This constraint allows us to describe the motion of the entire body once we know how one point moves and how the body rotates.
 
- In this chapter, we will explore the dynamics of rigid bodies, focusing on their kinetic energy and the equations of motion that govern their behavior. We begin by asking how much kinetic energy is associated with each part of the motion.
+In this chapter, we will begin with the simplest case of rigid body motion, namely, the \emph{planar motion of a rigid body}, and see how its motion can be decomposed into translation and rotation. We will then extend our discussion to three dimensions by examining the rotational kinetic energy of a rigid body, which will naturally lead us to the concept of the \emph{inertia tensor}. After exploring its properties and its role in relating angular momentum to angular velocity, we will introduce the \emph{principal axes of inertia} and discuss how to calculate the corresponding principal moments of inertia. Finally, we will investigate how the moment of inertia changes when the axis of rotation is shifted parallel to itself.
+
+\section{Planar Motion of a Rigid Body}
+
+Let us put a dot on the rim of the wheel. If we insist on following the dot, we will have to deal with a curve called a \emph{cycloid}. Luckily, nobody insists on this. Let us follow the center of mass and see how the dot moves relative to it. If $\vb{R}_{\mathrm{cm}}$ is the position of the center of mass and $\vb{r}'_i$ is the position of the $i$-th particle relative to it, we have
+\[
+  \vb{r}_i=\vb{R}_{\mathrm{cm}}+\vb{r}'_i.
+\]
+Using the result for a rotating frame from the previous chapter, we obtain
+\[
+  \vb{v}_i=
+  \underbrace{\vb{V}_{\mathrm{cm}}}_{\text{translation}}+
+  \underbrace{\bm{\omega}\times\vb{r}'_i}_{\text{rotation about the center of mass}}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.82\linewidth]{figures/velocity_sum.pdf}
+\caption{Velocities due to (a) translation, (b) rotation and (c) both. Add the arrows for the \emph{same} particle. Here $V_{\mathrm{cm}}=R\omega$, so the two arrows at $P$ cancel, whereas the ones at the top add up.}
+\label{fig:planarsum}
+\end{figure}
+
+\newpage
+All the particles have the same angular velocity. Do they all have the same linear speed due to rotation? Just compare the center with a point on the rim. For now we consider \emph{planar motion}. All particles move in planes parallel to the $xy$-plane. The rotation axis through the center of mass stays parallel to the $z$-axis.
+\subsection{Equations of motion}
+
+To find the acceleration of the center of mass, we add up the external forces,
+\[
+  \sum\vb{F}_{\mathrm{ext}}=M\vb{a}_{\mathrm{cm}}.
+\]
+To find the angular acceleration, we calculate the torques of the very same forces about the center of mass. For planar motion, taking the $z$-component gives
+\[
+  \sum\tau_{\mathrm{cm},z}^{\mathrm{ext}}=I_{\mathrm{cm}}\alpha,
+  \qquad I_{\mathrm{cm}}=\sum_i m_i r_{\perp i}^2
+  \quad\text{or}\quad I_{\mathrm{cm}}=\int r_\perp^2\,\dd m,
+\]
+where $r_\perp$ is the perpendicular distance to the axis through the center of mass. The quantity $I_{\mathrm{cm}}$ is called the \emph{moment of inertia} about this axis.
+
+Suppose that we move some of the mass farther away from the axis, keeping the total mass the same. For the same net force, the acceleration of the center of mass will be exactly the same. For the same net torque, however, the angular acceleration will be smaller. We will calculate the following moments of inertia later in this chapter.
+
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Body of mass $M$ and radius $R$ & $I_{\mathrm{cm}}$ about a central symmetry axis\\
+\midrule
+Uniform solid sphere & $2MR^2/5$\\
+Uniform solid cylinder about its long axis & $MR^2/2$\\
+Thin hoop about its normal & $MR^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Kinematic constraints}
+
+If the center of a wheel moves a distance $s$, how many turns does the wheel make? For all we know, we might have dragged it all the way without turning it at all!
+
+If the wheel \emph{rolls without slipping}, the length of the arc that comes into contact with the surface is precisely the distance $s$ traveled by the center. Measuring $\theta$ in radians and choosing the positive direction of rotation accordingly, we obtain
+\[
+ s=R\theta,\qquad \dot s=R\dot\theta,\qquad \ddot s=R\ddot\theta,
+\]
+where we have taken $s=\theta=0$ initially. Hence, once we know $s(t)$, we also know $\theta(t)$. This relation is called a \emph{kinematic constraint}.
+\begin{figure}[h!]
+\centering
+\includegraphics[width=.68\linewidth]{figures/no_slip.pdf}
+\caption{(a) A disk rolls to the right. (b) A cylinder descends as a fixed string unwinds. Dashed circles indicate initial positions. In both cases the length of the highlighted arc is $R\theta=s$. In each case the contact point is instantaneously at rest.}
+\label{fig:planarnoslip}
+\end{figure}
+
+Now, turn Fig.~\ref{fig:planarnoslip}(a) clockwise by $90^\circ$ and replace the surface by a taut string fixed at its upper end. How much string is unwound when the cylinder rotates by an angle $\theta$? Again, $R\theta$. As far as the constraint is concerned, we have done exactly the same thing. For the two motions in Fig.~\ref{fig:planarnoslip}, the equations we need along the direction of motion and about the center of mass are therefore
+\[
+\begin{aligned}
+ \sum F_s^{\mathrm{ext}}&=Ma &&\text{(translation)}\\
+ \sum \tau_{\mathrm{cm}}^{\mathrm{ext}}&=I_{\mathrm{cm}}\alpha
+ &&\text{(rotation)}\\
+ a&=R\alpha &&\text{(constraint).}
+\end{aligned}
+\]
+Here $a=\ddot s$ and we have taken clockwise rotation as positive. The first two equations follow from the laws of motion. The third one comes from the geometry of the problem. If the wheel slips, which one of these three equations do we have to give up?
+
+\subsection{Kinetic energy}
+
+Each particle has a kinetic energy $m_i v_i^2/2$. If we substitute the expression for $\vb{v}_i$ and sum over all the particles, the cross term vanishes since $\sum_i m_i\vb{r}'_i=0$. Thus,
+\[
+ K=\underbrace{\frac12 MV_{\mathrm{cm}}^2}_{\text{translation}}
+       +\underbrace{\frac12 I_{\mathrm{cm}}\omega^2}_{\text{rotation}}.
+\]
+This holds even if the body slips. For rolling without slipping on a fixed rigid surface, the point where static friction acts has zero instantaneous velocity. Hence the power delivered by friction is $\vb{f}_s\cdot\vb{v}_P=0$, even though its torque about the center of mass may be nonzero.
+
+What if the direction of $\bm{\omega}$ changes? Let us go back to the sum over the particles.
+
 
 \section{Rotational Kinetic energy and the Inertia Tensor}
 
@@ -239,7 +328,7 @@ I &=
 \endgroup
 The physical unit of each element of the inertia tensor is $\text{kg}\cdot\text{m}^2$ as we defined moment of inertia of a rotating body before. The diagonal elements of the inertia tensor are called the \emph{moments of inertia}, and the off-diagonal elements are called the \emph{products of inertia}. The moments of inertia represent the resistance of the rigid body to rotational motion about the corresponding axes, while the products of inertia represent the coupling between rotations about different axes. What I mean by ``coupling'' is that if the rigid body rotates about one axis, it can induce a rotation about another axis due to the distribution of mass. The products of inertia are zero for bodies with certain symmetries, such as spheres or cylinders, but they can be non-zero for asymmetric bodies. I will explain this in more detail in the next section.
 
-One important property of the inertia tensor is that it is symmetric, meaning that $I_{ij} = I_{ji}$ for all $i$ and $j$. This symmetry arises from the fact that the products of inertia are equal in magnitude but opposite in sign when the axes are interchanged. Therefore, we can write the inertia tensor as
+One important property of the inertia tensor is that it is symmetric, meaning that $I_{ij} = I_{ji}$ for all $i$ and $j$. Observe that interchanging $i$ and $j$ leaves both $\delta_{ij}$ and $x_{\alpha,i}x_{\alpha,j}$ unchanged. In particular, the minus sign in front of a product of inertia is the same in $I_{ij}$ and $I_{ji}$. Therefore, we can write the inertia tensor as
 \[
 I =
 \begin{bmatrix}
@@ -453,40 +542,72 @@ Substituting $\vb{L}=I\,\bm{\omega}$ gives the equivalent expression
 \end{equation}
 To read the last expression, first multiply the matrix $I$ by the vector $\bm{\omega}$. The result is the vector $\vb{L}$. Taking its dot product with $\bm{\omega}$ then gives a scalar, as required for an energy.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 \section{Principal Axes of Inertia}
 
 When we set a body rotating about one of its coordinate axes, its angular momentum can have components along the other two axes. Can we choose an axis through $O$ such that rotation about it gives an angular momentum along that same axis?
 
-Consider a uniform cylinder with $O$ at its center of mass. Spin it about its long axis. For each small mass element on one side of the axis, there is an equal mass element on the opposite side at the same height. Their contributions to angular momentum perpendicular to the axis cancel in pairs, while their contributions along the axis add. Thus, for this rotation, $\vb{L}$ points along $\bm{\omega}$. The long axis is an example of a \emph{principal axis of inertia}.
+
+Consider a uniform cylinder spinning about its long axis with $\bm{\omega}=\omega\vu{z}$. We choose the center of mass $O$ as our origin. Take a small mass element $\dd m$ at $P_1$, as shown in
+Fig.~\ref{fig:cylinder-pair}(a). It moves in a horizontal circle. Surely its angular momentum points along the $z$-axis. What else could it possibly do?
+
+Well, about which point are we calculating the angular momentum?
+
+If you had the center $C$ of the circle in mind, you were right. The trouble is that we chose $O$. The vector from $C$ to $P_1$ is horizontal, whereas the position vector $\vb{r}_1$ from $O$ to $P_1$ has a vertical component as well. In fact, we can already see that $\dd\vb{L}_1$ cannot be vertical. Being a cross product, it must be perpendicular to $\vb{r}_1$, and the $z$-axis is clearly not perpendicular to $\vb{r}_1$.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.96\linewidth]{figures/cylinder_pair.pdf}
+    \caption{(a) Two equal mass elements at $P_1$ and $P_2$ lie at opposite ends of a diameter of the same circular path of radius $\rho$. Its center $C$ is a distance $z>0$ above the center of
+    mass $O$. Both position vectors start at $O$.
+    (b) Angular momenta about $O$, drawn with a common tail in the
+    plane containing $O$, $P_1$ and $P_2$. The horizontal arrows
+    cancel. The two vertical arrows, drawn head to tail, add to give
+    the angular momentum of the pair.}
+    \label{fig:cylinder-pair}
+\end{figure}
+Let us see what we get. For a mass element at
+$\vb{r}=x\vu{x}+y\vu{y}+z\vu{z}$, the velocity is
+\[
+    \vb{v}=\bm{\omega}\times\vb{r}
+    =-\omega y\vu{x}+\omega x\vu{y}.
+\]
+Its angular momentum about $O$ is therefore
+\begin{align*}
+    \dd\vb{L}
+    &=\vb{r}\times\vb{v}\,\dd m \\
+    &=\omega\,\dd m\big[
+    \underbrace{-xz\vu{x}-yz\vu{y}}_{\text{perpendicular to the axis}}
+    +\underbrace{(x^2+y^2)\vu{z}}_{\text{parallel to the axis}}
+    \big].
+\end{align*}
+For $z>0$, the horizontal component points radially inward.
+This explains why the teal arrow in Fig.~\ref{fig:cylinder-pair}(b)
+tilts to the left even though $P_1$ is on the right. Now take an equal mass element at $P_2$, directly across the axis from $P_1$ at the \emph{same height}. Thus,
+\[
+    \vb{r}_1=(x,y,z),\qquad \vb{r}_2=(-x,-y,z).
+\]
+Notice that we have left $z$ alone. Changing its sign as well would take us to the other half of the cylinder, and we would be looking for our second mass element on the wrong floor. Writing $\rho^2=x^2+y^2$, we obtain
+\[
+    \dd\vb{L}_1=\omega\,\dd m
+    \begin{pmatrix}-xz\\-yz\\\rho^2\end{pmatrix},
+    \qquad
+    \dd\vb{L}_2=\omega\,\dd m
+    \begin{pmatrix}xz\\yz\\\rho^2\end{pmatrix}.
+\]
+The horizontal components cancel, while the vertical components add,
+just as in Fig.~\ref{fig:cylinder-pair}(b). Hence,
+\[
+    \dd\vb{L}_1+\dd\vb{L}_2
+    =2\omega\rho^2\,\dd m\,\vu{z}.
+\]
+We can pair up the mass elements in this way throughout the cylinder.
+Summing over all the elements, we find
+\[
+    \vb{L}=\omega\vu{z}\int \rho^2\,\dd m
+    =I_z\bm{\omega}.
+\]
+Thus, although the angular momentum of an individual mass element need not be parallel to $\bm{\omega}$, the total angular momentum of the cylinder is. The long axis of the cylinder is an example of a \emph{principal axis of inertia} through $O$.
+
+
 
 Let $\vu{n}$ point along a candidate axis and write $\bm{\omega}=\omega\vu{n}$. If the axis is principal, we can write $\vb{L}=I_n\omega\vu{n}$, where $I_n$ is the moment of inertia about that axis. Comparing this with $\vb{L}=I\,\bm{\omega}$ and cancelling the nonzero angular speed gives the condition
 \begin{equation}
@@ -496,9 +617,7 @@ Let $\vu{n}$ point along a candidate axis and write $\bm{\omega}=\omega\vu{n}$. 
 On the left, the matrix $I$ acts on a direction. On the right, a single number $I_n$ multiplies that same direction. To test an axis, we can therefore multiply $I$ by a vector along the axis and check whether the result is a multiple of the vector we started with. Any convenient length works for this test.
 
 
-\subsection{Finding principal axes in general}
-
-The cube illustrates what mathematicians call an \emph{eigenvector} and an \emph{eigenvalue}. An eigenvector of a matrix is a nonzero vector that the matrix takes into a scalar multiple of itself. That scalar is its eigenvalue. For the inertia tensor, these terms have a direct physical meaning: the vector specifies a principal axis, and the number gives the moment of inertia about that axis.
+The equation $I\vu{n}=I_n\vu{n}$ illustrates what mathematicians (and physicist) call an \emph{eigenvector} and an \emph{eigenvalue}. An eigenvector of a matrix is a nonzero vector that the matrix takes into a scalar multiple of itself. That scalar is its eigenvalue. For the inertia tensor, these terms have a direct physical meaning: the vector specifies a principal axis, and the number gives the moment of inertia about that axis.
 
 When we cannot guess the axes from symmetry, we can find the numbers first. Denote an unknown principal moment by $\lambda$. Moving both sides of Eq.~\eqref{eq:principal-axis-condition} to the left gives
 \[
@@ -512,12 +631,7 @@ where $\vb{1}$ is the identity matrix. This represents three simultaneous linear
         I_{31} & I_{32} & I_{33}-\lambda
     \end{vmatrix}=0.
 \]
-This is a cubic equation in $\lambda$. The inertia tensor is real and symmetric, so its three roots are real and a set of three mutually perpendicular principal axes can always be chosen. For each root, substituting $\lambda$ back into the three linear equations gives the corresponding directions. For our cube the equation factors as
-\[
-    \left(\frac{\beta}{6}-\lambda\right)
-    \left(\frac{11\beta}{12}-\lambda\right)^2=0.
-\]
-The repeated root is the moment shared by all the axes in the plane perpendicular to the body diagonal.
+This is a cubic equation in $\lambda$. The inertia tensor is real and symmetric, so its three roots are real and a set of three mutually perpendicular principal axes can always be chosen. For each root, substituting $\lambda$ back into the three linear equations gives the corresponding directions. We will see how a repeated root arises in the worked example of a cube rotating about a corner.
 
 \paragraph{Classification by principal moments.}
 For a rigid body rotating about its center of mass, three familiar cases are distinguished:
@@ -526,11 +640,48 @@ For a rigid body rotating about its center of mass, three familiar cases are dis
     \item A \emph{symmetric top} has exactly two equal principal moments. For a uniform circular cylinder with $I_1=I_2\ne I_3$, the long axis is the third principal axis. Any two perpendicular diameters in the central cross section can serve as the first two axes.
     \item An \emph{asymmetric top} has three distinct principal moments. A uniform rectangular block with three different edge lengths is an example. Its principal axes through the center run parallel to its edges.
 \end{itemize}
-The choice of origin matters. For the uniform cube, the three moments about its center are equal by symmetry. About a corner, as we have calculated, only two are equal.
+The choice of origin matters. For the uniform cube, the three moments about its center are equal by symmetry. About a corner, as we will see in Sec.~\ref{subsec:principal_cube_corner}, only two are equal.
+
+\section{Calculation of Principal Moments of Inertia}
+\label{sec:principal_moments_calculation}
+
+Now, suppose that from symmetry we know that one of its principal axes is along $\vu{n}$. Do we still have to calculate the six independent elements of the inertia tensor, write down a determinant and solve a third-degree equation to find the corresponding moment of inertia? Well, we can do all these things if we have nothing better to do(!) Let us see what we actually need.
+
+\textbf{Discrete mass distributions.} Let us choose the $z$-axis along $\vu{n}$. Since $I\vu{n}=I_n\vu{n}$, we have
+\[
+ I\begin{bmatrix}0\\0\\1\end{bmatrix}
+ =\begin{bmatrix}I_{13}\\I_{23}\\I_{33}\end{bmatrix}
+ =\begin{bmatrix}0\\0\\I_n\end{bmatrix}.
+\]
+Observe that $I_{13}=I_{23}=0$ and the only element we need to calculate is
+\begin{equation}
+ \boxed{I_n=I_{33}=\sum_\alpha m_\alpha(x_\alpha^2+y_\alpha^2)=\sum_\alpha m_\alpha r_{\perp,\alpha}^2}.
+ \label{eq:principal_discrete}
+\end{equation}
+Why is $z_\alpha$ missing? Imagine that we move the $\alpha$-th particle parallel to the $z$-axis. Its distance from $O$ may change, but its distance $r_{\perp,\alpha}$ from the axis remains the same. Therefore, its contribution to $I_{33}$ remains the same as well.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.61\linewidth]{figures/axis_distance.pdf}
+ \caption{The dashed line gives the perpendicular distance of (a) the $\alpha$-th particle and (b) a mass element $\dd m$ from the axis through $O$ along $\vu{n}$.}
+ \label{fig:principal_distance}
+\end{figure}
+
+\textbf{Continuous mass distributions.} What changes if the mass is distributed continuously? As we did for the inertia tensor, we replace $m_\alpha$ by $\dd m$ and the summation by an integral over the body,
+\begin{equation}
+ \boxed{I_n=\int r_\perp^2\,\dd m},\qquad
+ r_\perp^2=r^2-(\vb{r}\cdot\vu{n})^2.
+ \label{eq:principal_continuous}
+\end{equation}
+For a line, a surface and a volume distribution, respectively, we have
+\[
+ \dd m=\lambda\,\dd\ell,\qquad \dd m=\sigma\,\dd A,\qquad \dd m=\rho\,\dd V.
+\]
+Here $\lambda$, $\sigma$ and $\rho$ are the linear, surface and volume mass densities. They may depend on position. In all three cases, $\int\dd m=M$.
 
 \section{Moments of Inertia About Parallel Axes}
 
-For the cube in the previous example, we found the inertia tensor about a corner. Suppose we now need the tensor about the center of mass. Must we integrate over the cube again? We can avoid this second calculation by working out how the tensor changes when we shift the origin and keep the axes parallel.
+Suppose we have calculated the inertia tensor of a cube about a corner. Now we need the tensor about the center of mass. Must we integrate over the cube again? We can avoid this second calculation by working out how the tensor changes when we shift the origin and keep the axes parallel.
 
 \subsection{Shifting the origin}
 
@@ -592,6 +743,114 @@ Writing $d^2=a_1^2+a_2^2$, we recover the scalar form of the theorem:
 Thus, among all axes parallel to a given direction, the one through the center of mass has the smallest moment of inertia.
 
 \section{Worked Examples}
+
+\subsection{The yo-yo problem}
+
+\textbf{Problem.} A light, inextensible string is wound around a uniform solid cylinder of mass $M$ and radius $R$. The upper end of the string is attached to the ceiling. At $t=0$, the cylinder is released from rest and the string unwinds without slipping. Find the tension in the string, the acceleration of the center of mass, the angular acceleration and the angular velocity as a function of time.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[height=4cm]{figures/unwinding.pdf}
+\caption{The weight acts through the center of mass $C$. The tension acts tangentially at a distance $R$ from $C$. We take downward translation and clockwise rotation as positive.}
+\end{figure}
+
+\textbf{Solution.} What makes the cylinder fall? Its weight, of course. What makes it rotate about its center of mass? Certainly not its weight, since the torque of the weight about $C$ is zero. It is the tension in the string that makes the cylinder rotate.
+
+Let $y$ denote the downward displacement of $C$. Writing the two equations of motion and the constraint $y=R\theta$ in terms of the accelerations, we have
+\[
+ \begin{aligned}
+ Mg-T&=M\ddot y,\\
+ RT&=I_{\mathrm{cm}}\ddot\theta,\\
+ \ddot y&=R\ddot\theta.
+ \end{aligned}
+\]
+Three equations and three unknowns. Let us start with the last two,
+\[
+ T=\frac{I_{\mathrm{cm}}}{R}\ddot\theta
+   =\frac{I_{\mathrm{cm}}}{R^2}\ddot y
+   =\frac{MR^2}{2R^2}\ddot y=\frac12 M\ddot y.
+\]
+Substituting this into the first equation, we obtain
+\[
+ Mg-\frac12 M\ddot y=M\ddot y
+ \quad\Longrightarrow\quad
+ \boxed{\ddot y=\frac{2g}{3}},\qquad
+ \boxed{T=\frac{Mg}{3}}.
+\]
+Finally, since $\omega(0)=0$, as long as the string is unwinding,
+\[
+ \boxed{\alpha=\frac{\ddot y}{R}=\frac{2g}{3R}},
+ \qquad
+ \boxed{\omega(t)=\int_0^t\alpha\,\dd t'=\frac{2gt}{3R}}.
+\]
+
+\subsection{Rolling down an inclined plane}
+
+\textbf{Problem.} A uniform solid cylinder, a uniform solid sphere and a thin hoop are released from rest side by side on an inclined plane. All three roll without slipping. Which one reaches the bottom first? Does it matter if they have different masses and radii?
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.73\linewidth]{figures/rolling_race.pdf}
+\caption{The three bodies travel the same distance $s$ along the incline. Each center of mass descends by $h=s\sin\theta$. The numbers on the left give $I_{\mathrm{cm}}/(MR^2)$ for the sphere, cylinder and hoop, respectively.}
+\end{figure}
+
+\textbf{Solution.} We have three bodies. Should we do the calculation three times? Well, we can save ourselves two calculations by postponing the substitution for $I_{\mathrm{cm}}$ until the very end.
+
+Static friction supplies the torque, but does no work. When the center of mass has descended by $h$, conservation of mechanical energy gives
+\[
+ Mgh=\frac12 Mv^2+\frac12 I_{\mathrm{cm}}\omega^2
+     =\frac12 Mv^2+\frac12 I_{\mathrm{cm}}\frac{v^2}{R^2}.
+\]
+Solving for the speed of the center of mass, we obtain
+\[
+ \boxed{v=\sqrt{\frac{2gh}{1+I_{\mathrm{cm}}/(MR^2)}}}.
+\]
+We were asked who gets there first. Have we answered the question by finding the speed at the bottom? In general, a larger final speed does not guarantee a shorter travel time. Here, however, $h$ can be \emph{any} vertical drop along the incline. At every common distance $s>0$ from the starting line, we have
+\[
+ \frac25<\frac12<1
+ \quad\Longrightarrow\quad
+ v_{\mathrm{sphere}}>v_{\mathrm{cylinder}}>v_{\mathrm{hoop}}.
+\]
+Hence the \textbf{sphere arrives first}, followed by the cylinder and finally the hoop. For each of these bodies the mass and radius cancel out of the ratio $I_{\mathrm{cm}}/(MR^2)$. What matters is how the mass is distributed about the axis.
+
+
+\subsection{A rolling sphere connected to a sliding block}
+
+\textbf{Problem.} A block of mass $m$ on a smooth incline is connected by a light, inextensible string passing over an ideal pulley to a uniform solid sphere of mass $M$ and radius $R$. The string pulls horizontally through the center of the sphere, allowing it to rotate freely. The sphere rolls without slipping. Starting from rest, find (a) the acceleration of the block along the incline and (b) its speed after a vertical drop $h$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.67\linewidth]{figures/coupled.pdf}
+\caption{The tension pulls the sphere to the right. Static friction acts to the left and produces a clockwise torque. Weights and normal forces are omitted.}
+\end{figure}
+
+\textbf{Solution. (a)} In the yo-yo problem the tension made the cylinder rotate. Can it do the same here? Its line of action passes through the center. In the absence of friction, we would simply drag the sphere along without making it rotate.
+
+If the block moves a distance $s$ down the incline, the sphere's center moves the same distance to the right. Thus both accelerations have magnitude $a=\ddot s$. Taking clockwise rotation as positive, we have
+\[
+ \begin{aligned}
+ mg\sin\theta-T&=ma &&\text{(block)},\\
+ T-f_s&=Ma &&\text{(sphere)},\\
+ Rf_s&=\tfrac25 MR^2\alpha &&\text{(rotation)},\\
+ a&=R\alpha &&\text{(rolling)}.
+ \end{aligned}
+\]
+The last two equations give $f_s=2Ma/5$. Hence $T=Ma+f_s=7Ma/5$ and
+\[
+ mg\sin\theta=\left(m+\frac75 M\right)a
+ \quad\Longrightarrow\quad
+ \boxed{a=\frac{g\sin\theta}{1+7M/(5m)}}.
+\]
+
+\textbf{(b)} The block loses potential energy. Where does it go? Both centers of mass move with speed $v$, and the sphere also rotates with $\omega=v/R$. Thus,
+\[
+ mgh=\frac12 mv^2+\frac12 Mv^2+
+ \frac12\left(\frac25 MR^2\right)\frac{v^2}{R^2}
+ \quad\Longrightarrow\quad
+ \boxed{v=\sqrt{\frac{2gh}{1+7M/(5m)}}}.
+\]
+Where did $\sin\theta$ go? Substitute $s=h/\sin\theta$ into $v^2=2as$ and see for yourself.
+
 
 \subsection{Velocity in a rotating frame}
 
@@ -690,6 +949,294 @@ All three coordinates are constant, yet the fixed observer sees the
 particle move with velocity $\vb*{\omega}\cross \vb{r}$ unless it lies
 on the instantaneous axis of rotation.
 
+
+\clearpage
+\subsection{Two point masses joined by a light rod}
+\label{subsec:principal_point_masses}
+
+\textbf{Problem.} Two particles of masses $m$ and $2m$ are connected by a rigid rod of negligible mass and length $3a$. Find their principal moments of inertia about the center of mass.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.69\linewidth]{figures/point_masses.pdf}
+    \caption{The rod lies along the $x$-axis. The $y$-axis is perpendicular to the page.}
+    \label{fig:principal_point_masses}
+\end{figure}
+
+\textbf{Solution.} We will use $x_1=x$, $x_2=y$ and $x_3=z$ throughout these examples. Let $d$ be the distance from the lighter particle to the center of mass $O$. Taking $O$ as the origin gives
+\[
+ m(-d)+2m(3a-d)=0
+ \qquad\Longrightarrow\qquad d=2a.
+\]
+The particles therefore lie at $x=-2a$ and $x=a$, respectively. Since $y_\alpha=z_\alpha=0$ for both particles, every product of two different coordinates vanishes. The inertia tensor is diagonal in these axes.
+
+For rotation about the $z$-axis, the distances to the axis are $2a$ and $a$. Hence
+\[
+ I_{33}=m(2a)^2+2m(a)^2=6ma^2.
+\]
+The distances are the same for the $y$-axis. Both particles lie on the $x$-axis, so neither contributes to $I_{11}$. Thus
+\[
+ \boxed{I_{11}=0,\qquad I_{22}=I_{33}=6ma^2.}
+\]
+
+Which particle contributes more to $I_{33}$? The one with the smaller mass! In fact, the two contributions are $4ma^2$ and $2ma^2$, respectively. The second particle has twice the mass but only half the distance from the axis.
+
+\clearpage
+\subsection{A uniform thin rod}
+\label{subsec:principal_rod}
+
+\textbf{Problem.} A uniform thin rod has mass $M$ and length $L$. Find its moment of inertia about an axis through its midpoint and perpendicular to the rod.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\linewidth]{figures/rod.pdf}
+    \caption{A segment of length $\dd x$ at coordinate $x$ lies a distance $|x|$ from the $z$-axis.}
+    \label{fig:principal_rod}
+\end{figure}
+
+\textbf{Solution.} Place the rod along the $x$-axis with its midpoint at $O$. As in the two-particle system, all the mass lies on the $x$-axis, so the coordinate axes are principal axes.
+
+Now, how much mass do we have between $x$ and $x+\dd x$? Since the rod is uniform, the fraction of the mass in this interval is simply the fraction of the length it occupies. Therefore,
+\[
+ \frac{\dd m}{M}=\frac{\dd x}{L}\qquad\Longrightarrow\qquad \dd m=\frac{M}{L}\,\dd x\equiv\lambda\,\dd x.
+\]
+Since $r_\perp^2=x^2$, we obtain
+\[
+ \begin{aligned}
+ I_{33}&=\int_{-L/2}^{L/2} x^2\lambda\,\dd x\\
+    &=\frac{2M}{L}\int_0^{L/2}x^2\,\dd x\\
+    &=\frac{2M}{L}\frac{(L/2)^3}{3}
+      =\frac{ML^2}{12}.
+ \end{aligned}
+\]
+In the second line we used the fact that segments at $x$ and $-x$ contribute equally. The other transverse axis gives the same result. In the ideal thin-rod limit,
+\[
+ \boxed{I_{11}=0,\qquad I_{22}=I_{33}=\frac{ML^2}{12}.}
+\]
+
+Does this mean that we can spin a pencil about its long axis without giving it any kinetic energy? Well, a pencil has a radius. We were the ones who decided to neglect it.
+
+\clearpage
+\subsection{A uniform thin ring}
+\label{subsec:principal_ring}
+
+\textbf{Problem.} A thin circular ring of radius $R$ has mass $M$. Find its moments of inertia about the axis normal to its plane through the center and about a diameter.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.68\linewidth]{figures/ring.pdf}
+    \caption{The ring lies in the $xy$-plane. The teal arc subtends an angle $\dd\phi$ at $O$.}
+    \label{fig:principal_ring}
+\end{figure}
+
+\textbf{Solution.} Take the $z$-axis through $O$ perpendicular to the ring. Reflection symmetry in the coordinate planes makes the products of inertia vanish. All three axes are therefore principal axes.
+
+Let us first calculate $I_{33}$. How far is a mass element from the $z$-axis? It is at a distance $R$. The same is true for all the other mass elements. Therefore, the only quantity left to integrate is $\dd m$,
+\[
+ I_{33}=\int R^2\,\dd m=R^2\int\dd m=MR^2.
+\]
+Now, let us do the same for the $x$-axis. Can we again write $I_{11}=R^2\int\dd m$? Observe that two points of the ring actually lie on this axis. At an arbitrary angle $\phi$, the distance is $|y|=R|\sin\phi|$. Since the length of the arc is $R\,\dd\phi$, its mass is
+\[
+ \dd m=\frac{M}{2\pi R}R\,\dd\phi=\frac{M}{2\pi}\,\dd\phi.
+\]
+Consequently,
+\[
+ I_{11}=\frac{MR^2}{2\pi}\int_0^{2\pi}\sin^2\phi\,\dd\phi
+ =\frac{MR^2}{2\pi}\int_0^{2\pi}\frac{1-\cos 2\phi}{2}\,\dd\phi
+ =\frac{MR^2}{2}.
+\]
+All diameters are equivalent by symmetry. Thus
+\[
+ \boxed{I_{11}=I_{22}=\frac{MR^2}{2},\qquad I_{33}=MR^2.}
+\]
+
+\clearpage
+\subsection{A uniform thin disk}
+\label{subsec:principal_disk}
+
+\textbf{Problem.} A uniform thin disk has mass $M$ and radius $R$. Calculate its three principal moments about its center.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\linewidth]{figures/disk.pdf}
+    \caption{The shaded annulus has inner radius $s$ and radial width $\dd s$. The $z$-axis passes through $O$ perpendicular to the disk.}
+    \label{fig:principal_disk}
+\end{figure}
+
+\textbf{Solution.} The disk has the same reflection symmetries as the ring. Choose two perpendicular diameters as the $x$- and $y$-axes. The surface mass density is
+\[
+ \sigma=\frac{M}{\pi R^2}.
+\]
+We have just calculated the moment of inertia of a ring. Can we make any use of it here? Let us divide the disk into concentric rings of radii $s$ and thicknesses $\dd s$. Multiplying the circumference of each ring by its thickness gives us its area to first order in $\dd s$. Therefore,
+\[
+ \dd m=2\pi\sigma s\,\dd s.
+\]
+For each ring we simply replace $M$ by $\dd m$ and $R$ by $s$ in the result for the ring. Hence, $\dd I_{33}=s^2\,\dd m$ and
+\[
+ I_{33}=\int_0^R s^2(2\pi\sigma s)\,\dd s
+ =2\pi\sigma\frac{R^4}{4}=\frac{MR^2}{2}.
+\]
+What about a diameter? For the very same ring we have $\dd I_{11}=\tfrac12s^2\,\dd m$. Therefore,
+\[
+ I_{11}=\frac12\int_0^R s^2\,\dd m=\frac12 I_{33}.
+\]
+By symmetry, $I_{22}=I_{11}$. Hence
+\[
+ \boxed{I_{11}=I_{22}=\frac{MR^2}{4},\qquad I_{33}=\frac{MR^2}{2}.}
+\]
+Observe that a ring and a disk of the same mass and radius have different moments of inertia. In the case of the disk, some of the mass is closer to the axis.
+
+\clearpage
+\subsection{A uniform rectangular plate}
+\label{subsec:principal_plate}
+
+\textbf{Problem.} A thin rectangular plate of mass $M$ has side lengths $a$ and $b$. Find its three principal moments of inertia about its center.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.71\linewidth]{figures/plate.pdf}
+    \caption{A vertical strip of width $\dd x$ spans the full height $b$ of the plate.}
+    \label{fig:principal_plate}
+\end{figure}
+
+\textbf{Solution.} Choose axes through the center parallel to the sides and normal to the plate. These are principal axes by reflection symmetry. The surface density is $\sigma=M/(ab)$.
+
+Suppose that we want to calculate $I_{22}$. Shall we divide the plate into horizontal or vertical strips? We can do either. However, if we choose a vertical strip, all its points are at the same distance $|x|$ from the $y$-axis. Therefore, $\dd m=\sigma b\,\dd x$ and
+\[
+ I_{22}=\sigma b\int_{-a/2}^{a/2}x^2\,\dd x
+ =\frac{M}{a}\frac{a^3}{12}=\frac{Ma^2}{12}.
+\]
+For the $x$-axis, choose horizontal strips instead. Their masses are $\sigma a\,\dd y$, so
+\[
+ I_{11}=\sigma a\int_{-b/2}^{b/2}y^2\,\dd y=\frac{Mb^2}{12}.
+\]
+Are we going to calculate a third integral for $I_{33}$? Let us first write it down.
+\[
+ I_{33}=\int(x^2+y^2)\,\dd m
+ =\underbrace{\int x^2\,\dd m}_{I_{22}}
+ +\underbrace{\int y^2\,\dd m}_{I_{11}}.
+\]
+Thus
+\[
+ \boxed{I_{11}=\frac{Mb^2}{12},\qquad I_{22}=\frac{Ma^2}{12},
+ \qquad I_{33}=\frac{M(a^2+b^2)}{12}.}
+\]
+The equality $I_{33}=I_{11}+I_{22}$ follows here because every mass element lies in the plane $z=0$.
+
+\clearpage
+\subsection{A uniform solid cylinder}
+\label{subsec:principal_cylinder}
+
+\textbf{Problem.} A solid cylinder of mass $M$, radius $R$ and height $h$ has uniform volume density. Find its three principal moments about its center.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\linewidth]{figures/cylinder.pdf}
+    \caption{The cylinder is divided into disks perpendicular to its symmetry axis. The highlighted disk has thickness $\dd z$ and its center is at height $z$ above $O$.}
+    \label{fig:principal_cylinder}
+\end{figure}
+
+\textbf{Solution.} The symmetry axis $z$ and two perpendicular transverse axes through $O$ are principal axes by reflection symmetry. Rotational symmetry gives $I_{11}=I_{22}$. Each disk has mass
+\[
+ \dd m=\rho\pi R^2\,\dd z=\frac{M}{h}\,\dd z.
+\]
+\textbf{Axial moment.} Every disk shares the same $z$-axis. Using the result for a thin disk gives
+\[
+ I_{33}=\int_{-h/2}^{h/2}\frac{R^2}{2}\frac{M}{h}\,\dd z=\frac{MR^2}{2}.
+\]
+\textbf{Transverse moment.} Can we simply write $\dd I_{11}=\tfrac14R^2\,\dd m$ for each disk? Observe that the $x$-axis passes through the center of only one of them. For a particle in a disk at height $z$, the square of its distance from the $x$-axis is $y^2+z^2$. The $y^2$ term gives the moment of the disk about its own diameter parallel to $x$. Since $z$ is the same for all the particles in this disk, we obtain
+\[
+ \dd I_{11}=\frac{R^2}{4}\,\dd m+z^2\,\dd m.
+\]
+Adding the contributions of all disks gives
+\[
+ I_{11}=\frac{M}{h}\int_{-h/2}^{h/2}
+ \left(\frac{R^2}{4}+z^2\right)\dd z
+ =\frac{M}{h}\left(\frac{hR^2}{4}+\frac{h^3}{12}\right).
+\]
+Hence
+\[
+ \boxed{I_{11}=I_{22}=\frac{M}{12}(3R^2+h^2),\qquad I_{33}=\frac{MR^2}{2}.}
+\]
+Now, let us take $h$ to zero while keeping $M$ and $R$ fixed. We obtain the results for the disk, as we should. What do we obtain if we take $R$ to zero instead, keeping $M$ and $h$ fixed? A thin rod along the $z$-axis.
+
+\clearpage
+\subsection{A uniform thin spherical shell}
+\label{subsec:principal_shell}
+
+\textbf{Problem.} A thin spherical shell of radius $R$ and mass $M$ has uniform surface density. Calculate its moment of inertia about a diameter.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.71\linewidth]{figures/shell.pdf}
+    \caption{(a) A narrow band on the shell. (b) A section through the $z$-axis. The polar angle $\theta$ is measured from the positive $z$-axis.}
+    \label{fig:principal_shell}
+\end{figure}
+
+\textbf{Solution.} Since all the particles are at a distance $R$ from the center, one might be tempted to write $I_{33}=MR^2$ and go home. What is wrong with this argument? The distance we need is the distance from the $z$-axis. Choose any diameter as the $z$-axis. For a particle at the polar angle $\theta$, this distance is
+\[
+ s=R\sin\theta.
+\]
+Let us collect all the particles between $\theta$ and $\theta+\dd\theta$. They form a narrow band. Observe that its width measured along the spherical surface is $R\,\dd\theta$. Therefore,
+\[
+ \dd A=2\pi s\,R\,\dd\theta=2\pi R^2\sin\theta\,\dd\theta,
+ \qquad
+ \dd m=\frac{M}{4\pi R^2}\,\dd A=\frac{M}{2}\sin\theta\,\dd\theta.
+\]
+All the mass in a narrow band is effectively at distance $s$ from the axis. Sweeping from the north pole to the south pole gives
+\[
+ I_{33}=\int s^2\,\dd m
+ =\frac{MR^2}{2}\int_0^\pi\sin^3\theta\,\dd\theta.
+\]
+Write $\sin^3\theta=(1-\cos^2\theta)\sin\theta$ and substitute $u=\cos\theta$. The integral becomes
+\[
+ \int_{-1}^{1}(1-u^2)\,\dd u
+ =\left[u-\frac{u^3}{3}\right]_{-1}^{1}=\frac43.
+\]
+By spherical symmetry, all diameters are equivalent. Therefore
+\[
+ \boxed{I_{11}=I_{22}=I_{33}=\frac23 MR^2.}
+\]
+Only the particles on the equator are at a distance $R$ from the $z$-axis. The two poles are on the axis itself.
+
+\clearpage
+\subsection{A uniform solid sphere}
+\label{subsec:principal_sphere}
+
+\textbf{Problem.} A solid sphere has mass $M$, radius $R$ and uniform volume density. Determine its moment of inertia about a diameter.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.66\linewidth]{figures/sphere.pdf}
+    \caption{(a) A disk of thickness $\dd z$ cut from the sphere. (b) In the central section, the disk radius $s$, the height $z$ and the sphere radius $R$ form a right triangle.}
+    \label{fig:principal_sphere}
+\end{figure}
+
+\textbf{Solution.} Let us slice the sphere in the same way as we sliced the cylinder. What is the difference between the two calculations? In the case of the cylinder, all the disks had the same radius. Here, we have to look at the height $z$ at which we cut the sphere to find the radius $s$ of the disk,
+\[
+ s^2=R^2-z^2,\qquad -R\leq z\leq R.
+\]
+A disk at height $z$ has mass
+\[
+ \dd m=\rho\pi s^2\,\dd z,\qquad \rho=\frac{3M}{4\pi R^3}.
+\]
+The mass within each disk extends from the axis to its rim. Using its axial moment of inertia, we find
+\[
+ \dd I_{33}=\frac12 s^2\,\dd m=\frac{\pi\rho}{2}(R^2-z^2)^2\,\dd z.
+\]
+The disks at $z$ and $-z$ contribute equally. Hence
+\[
+ \begin{aligned}
+ I_{33}&=\pi\rho\int_0^R(R^4-2R^2z^2+z^4)\,\dd z\\
+ &=\pi\rho\left[R^4z-\frac{2R^2z^3}{3}+\frac{z^5}{5}\right]_0^R
+ =\frac{8\pi\rho R^5}{15}.
+ \end{aligned}
+\]
+Substituting the density and using spherical symmetry gives
+\[
+ \boxed{I_{11}=I_{22}=I_{33}=\frac25 MR^2.}
+\]
+We could also have divided the sphere into concentric spherical shells. In this case, $\dd m=4\pi\rho r^2\,\dd r$. I leave it to you to verify that integrating $\dd I_{33}=\tfrac23 r^2\,\dd m$ from $r=0$ to $r=R$ gives the same result.
 
 \subsection{Inertia tensor of a cube about a corner}
 \label{subsec:cube_inertia_corner}
@@ -936,6 +1483,7 @@ respectively.
 
 
 \subsection{A uniform cube rotating about a corner}
+\label{subsec:principal_cube_corner}
 
 Consider a uniform cube of mass $M$ and side length $b$. Choose one corner as $O$, with the positive $x$, $y$, and $z$ axes pointing along the three edges that meet there. Which directions through this corner are principal axes, and what are the corresponding moments of inertia?
 
@@ -949,6 +1497,13 @@ In these edge coordinates, the inertia tensor about $O$ is
     \end{bmatrix},
     \qquad \beta=Mb^2.
 \]
+For this tensor the characteristic equation takes the form
+\[
+    \left(\frac{\beta}{6}-\lambda\right)
+    \left(\frac{11\beta}{12}-\lambda\right)^2=0.
+\]
+Let us see which directions correspond to these two distinct values.
+
 For example, the first diagonal entry is $M\langle y^2+z^2\rangle=2Mb^2/3$, and the $xy$ entry is $-M\langle xy\rangle=-Mb^2/4$. Here the brackets denote averages over the cube, with each coordinate running from $0$ to $b$.
 
 \paragraph{Try an edge.} If the cube rotates about the $z$-edge, then $\bm{\omega}=\omega_3\vu{e}_3$. Reading off the third column gives
@@ -990,6 +1545,9 @@ In these axes, each column of the inertia matrix has only one nonzero entry: rot
         0 & 0 & 11/12
     \end{bmatrix}.
 \]
+
+\section{Problems}
+\label{sec:problems}
 
 
 \end{document}

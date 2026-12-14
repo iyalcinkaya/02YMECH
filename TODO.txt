@@ -1,7 +1,43 @@
-- Move all homework and the solutions to 'Worked examples'
---Gravitation +
+=============================
+LECTURE NOTES (WHAT IS LEFT?)
+=============================
 
-- Move all exam questions as problems in the end of chapters.
+1) Finish rigid mody motion chapter.
 
+2) Move all homework and the solutions to 'Worked examples'.
+-- Gravitation +
 
+3) All exam questions will be under 'Problems' section in the end of chapters.
 
+4) Sort the chapters; particularly, put the gravitation chapter must come right after 
+
+5) Review all chapters.
+-- Refine all handdrawn figures.
+-- Check consistency of each chapter.
+
+6) Sort and refine all worked examples and problems. Check the relevance of worked examples and problems with the theory given in chapters.
+
+7) Put everything together as a single book.
+-- Check consistency in between chapters.
+6) Sort and refine all worked examples and problems.
+8) Write a short units and dimensions chapter in the beginning.
+
+9) Write a preface.
+
+10) Write acknowledgements.
+
+11) Choose a suitable book theme.
+
+12) Read and review everything from beginning to the end.
+
+===========================================
+INTERACTIVE STUDY MATERIAL (FUTURE PROJECT)
+===========================================
+
+Design standalone html files for each chapter, which will be complementary for the lecture notes. 
+
+Properties
+1) No mathematical derivation.
+2) It will be visual; all proofs will rely on animations and simulations that students can convince themselves visually. 
+3) Students will be able to play with the parameters to do experiments on the concepts.
+4) Concepts will be developed step-by-step with visual content and minimal mathematical expressions.
