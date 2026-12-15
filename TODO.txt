@@ -40,6 +40,6 @@ Design standalone html files for each chapter, which will be complementary for t
 
 Properties
 1) No mathematical derivation.
-2) It will be a totally visual material; all proofs will rely on animations and simulations that students can convince themselves visually. 
+2) It will be a totally visual material; all proof will rely on animations and simulations that students can convince themselves visually. 
 3) Students will be able to play with the parameters to do experiments on the concepts.
 4) Concepts will be developed step-by-step with visual content and minimal mathematical expressions.

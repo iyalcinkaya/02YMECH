@@ -686,7 +686,7 @@ Now, suppose that from symmetry we know that one of its principal axes is along 
 \]
 Observe that $I_{13}=I_{23}=0$ and the only element we need to calculate is
 \begin{equation}
- \boxed{I_n=I_{33}=\sum_\alpha m_\alpha(x_\alpha^2+y_\alpha^2)=\sum_\alpha m_\alpha r_{\perp,\alpha}^2}.
+ I_n=I_{33}=\sum_\alpha m_\alpha(x_\alpha^2+y_\alpha^2)=\sum_\alpha m_\alpha r_{\perp,\alpha}^2.
  \label{eq:principal_discrete}
 \end{equation}
 Why is $z_\alpha$ missing? Imagine that we move the $\alpha$-th particle parallel to the $z$-axis. Its distance from $O$ may change, but its distance $r_{\perp,\alpha}$ from the axis remains the same. Therefore, its contribution to $I_{33}$ remains the same as well.
@@ -700,7 +700,7 @@ Why is $z_\alpha$ missing? Imagine that we move the $\alpha$-th particle paralle
 
 \textbf{Continuous mass distributions.} What changes if the mass is distributed continuously? As we did for the inertia tensor, we replace $m_\alpha$ by $\dd m$ and the summation by an integral over the body,
 \begin{equation}
- \boxed{I_n=\int r_\perp^2\,\dd m},\qquad
+ I_n=\int r_\perp^2\,\dd m,\qquad
  r_\perp^2=r^2-(\vb{r}\cdot\vu{n})^2.
  \label{eq:principal_continuous}
 \end{equation}
@@ -744,7 +744,7 @@ The terms containing two particle coordinates give $I_{ij}$. The terms containin
 \end{align*}
 This is where the choice of $O$ matters. Since the $x_{\alpha,k}$ are measured from the center of mass, $\sum_\alpha m_\alpha x_{\alpha,k}=0$ for each $k$. All three terms on the second line therefore vanish. We obtain \emph{Steiner's parallel-axis theorem} in tensor form:
 \begin{equation}
-    \boxed{J_{ij}=I_{ij}+M(\delta_{ij}a^2-a_i a_j).}
+    J_{ij}=I_{ij}+M(\delta_{ij}a^2-a_i a_j).
 \end{equation}
 If the tensor about $Q$ is already known, we can use the same relation in reverse to find the tensor about the center of mass:
 \[
@@ -769,9 +769,429 @@ Why does $a_3$ disappear? Moving the origin along the third axis leaves the axis
 
 Writing $d^2=a_1^2+a_2^2$, we recover the scalar form of the theorem:
 \begin{equation}
-    \boxed{J_{33}=I_{33}+Md^2.}
+    J_{33}=I_{33}+Md^2.
 \end{equation}
 Thus, among all axes parallel to a given direction, the one through the center of mass has the smallest moment of inertia.
+
+
+\section{Euler's Equations of Motion for a Rigid Body}
+
+Suppose that we have found the three principal axes of a rigid body and calculated the corresponding moments of inertia. Now, given the external torque acting on the body, how do we find $\bm{\omega}(t)$? Let us take the center of mass as our origin $O$. If the body has a point which is fixed in an inertial frame, we can also choose this point as $O$. In either case, we have
+\begin{equation}
+    \left(\dv{\vb{L}}{t}\right)_{\mathrm{fixed}}=\vb{N},
+\end{equation}
+where $\vb{L}$ and $\vb{N}$ are the angular momentum and the net external
+torque about $O$, respectively. Why did we bother to put the subscript $\mathrm{fixed}$ here? Well, having gone through all the trouble of finding the principal axes of the body, we would certainly like to use them as our coordinate axes. The trouble is that as the body rotates, these axes rotate with it! The time derivative in the above equation, on the other hand, is taken with respect to axes fixed in an inertial frame.
+
+We have already dealt with this problem in the previous chapter.
+Remember that for an arbitrary vector $\vb{Q}$ we have
+\[
+    \left(\dv{\vb{Q}}{t}\right)_{\mathrm{fixed}}
+    =
+    \left(\dv{\vb{Q}}{t}\right)_{\mathrm{body}}
+    +\bm{\omega}\times\vb{Q},
+\]
+where $\bm{\omega}$ is the angular velocity of the rotating coordinate
+system, which in our case is the angular velocity of the body itself.
+Choosing $\vb{Q}=\vb{L}$, we obtain
+\begin{equation}
+    \left(\dv{\vb{L}}{t}\right)_{\mathrm{body}}
+    +\bm{\omega}\times\vb{L}=\vb{N}.
+    \label{eq:euler-body-frame}
+\end{equation}
+
+Let $\vu{e}_1$, $\vu{e}_2$ and $\vu{e}_3$ be the unit vectors along the
+three axes fixed in the body. We can write
+\[
+    \bm{\omega}=\omega_1\vu{e}_1+\omega_2\vu{e}_2+\omega_3\vu{e}_3,
+    \qquad
+    \vb{L}=L_1\vu{e}_1+L_2\vu{e}_2+L_3\vu{e}_3.
+\]
+Since these unit vectors are fixed with respect to the body, we have
+\[
+    \left(\dv{\vb{L}}{t}\right)_{\mathrm{body}}
+    =\dot L_1\vu{e}_1+\dot L_2\vu{e}_2+\dot L_3\vu{e}_3.
+\]
+
+Let us work out, say, the $x_3$-component of
+Eq.~\eqref{eq:euler-body-frame}. Which terms in the cross product
+give us a component along this axis? Only the following two do.
+\[
+    \omega_1 L_2\,\vu{e}_1\times\vu{e}_2
+    +\omega_2 L_1\,\vu{e}_2\times\vu{e}_1
+    =(\omega_1 L_2-\omega_2 L_1)\vu{e}_3.
+\]
+Thus,
+\begin{equation}
+    \dot L_3+\omega_1 L_2-\omega_2 L_1=N_3.
+\end{equation}
+
+So far we could have chosen any set of right-handed orthonormal axes
+fixed in the body. What do we gain by choosing the principal axes?
+We know that, in general,
+\[
+    L_i=\sum_{j=1}^3 I_{ij}\omega_j.
+\]
+If we choose the principal axes as our coordinate axes, the inertia
+tensor becomes diagonal and we simply have
+\[
+    L_1=I_1\omega_1,\qquad
+    L_2=I_2\omega_2,\qquad
+    L_3=I_3\omega_3.
+\]
+Now, as the body rotates, what happens to the distance of each particle
+from the $x_3$-axis? Since we have attached this axis to the body,
+this distance stays the same for each and every particle. Hence $I_3$
+is constant and $\dot L_3=I_3\dot\omega_3$. Substituting, we obtain
+\[
+    I_3\dot\omega_3+\omega_1 I_2\omega_2-\omega_2 I_1\omega_1=N_3,
+\]
+or
+\[
+    I_3\dot\omega_3-(I_1-I_2)\omega_1\omega_2=N_3.
+\]
+
+We can now obtain the $x_1$-component simply by replacing $1$ by $2$,
+$2$ by $3$ and $3$ by $1$ in the last equation. Doing this once more
+gives us the $x_2$-component. Putting all three equations together,
+we obtain \emph{Euler's equations of motion for a rigid body},
+\begin{equation}
+    \boxed{\begin{aligned}
+        I_1\dot\omega_1-(I_2-I_3)\omega_2\omega_3 &= N_1,\\[4pt]
+        I_2\dot\omega_2-(I_3-I_1)\omega_3\omega_1 &= N_2,\\[4pt]
+        I_3\dot\omega_3-(I_1-I_2)\omega_1\omega_2 &= N_3.
+    \end{aligned}}
+    \label{eq:euler-rigid-body}
+\end{equation}
+
+Suppose now that $\vb{N}=0$. We know that $\vb{L}$ is conserved.
+Does this mean that $\dot L_1=\dot L_2=\dot L_3=0$? Well, with respect
+to which axes? This is precisely why we bothered to put the subscript
+$\mathrm{fixed}$ in the first equation. Even though $\vb{L}$ stays
+fixed in space, its components along the rotating axes can change.
+
+
+\section{Force-Free Motion of a Symmetric Top}
+
+Take a cylinder or a disk and set it rotating in space. Suppose that
+there is no force or torque acting on it. In how many different ways
+can it rotate?
+
+Both of these objects are examples of what we called a \emph{symmetric
+top}. Remember that for a symmetric top two of the principal moments
+of inertia are equal. Let us label the principal axes such that
+\[
+    I_1=I_2\ne I_3.
+\]
+This way $x_3$ is the symmetry axis of the body. If $I_3$ is the
+smallest of the three moments of inertia, we call the body
+\emph{prolate}. If it is the largest, we call it \emph{oblate}.
+The Earth, for example, is slightly oblate.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.94\linewidth]{figures/symmetric_tops.pdf}
+    \caption{(a) A long uniform cylinder, (b) a uniform disk and
+    (c) the Earth. The first is prolate and the other two are oblate.
+    The flattening of the Earth is exaggerated.}
+    \label{fig:tops-shapes}
+\end{figure}
+
+Well, we can simply rotate the cylinder about its $x_3$-axis.
+In this case,
+\[
+    \bm{\omega}=\omega_3\vu{e}_3,\qquad
+    \vb{L}=I_3\omega_3\vu{e}_3,
+\]
+and once we set it rotating, it will keep rotating about this axis
+forever. Is this the most general motion a cylinder can have? Think of a much simpler problem. How can a point particle move if there is no force acting on it? We have
+\[
+    \vb{F}=\dv{\vb{p}}{t}=0
+    \quad\Longrightarrow\quad
+    \vb{p}=\text{constant}
+    \quad\Longrightarrow\quad
+    \vb{v}=\text{constant}.
+\]
+Did we say anything about the direction in which the particle moves? It can move in \emph{any} direction with a constant velocity. Had we taken $\vb{v}=v_3\vu{e}_3$ to start with, we would have missed quite a few possibilities!
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.73\linewidth]{figures/possible_motions.pdf}
+    \caption{On the left we have chosen the initial angular velocity
+    along the symmetry axis. On the right each arrow represents a
+    possible initial velocity of one and the same particle.}
+    \label{fig:tops-choices}
+\end{figure}
+
+Let us do the same thing for the rigid body. We will put $\vb{N}=0$
+in Euler's equations and solve them without making any assumption
+about the initial direction of $\bm{\omega}$. Imagine, for example,
+throwing a spinning dinner plate into the air. What is it that makes
+the plate wobble? Can we throw it in such a way that it does not
+wobble at all?
+
+Since there is no net force acting on our top, its center of mass
+is either at rest or moving with a constant velocity. We can therefore
+choose an inertial frame in which the center of mass is at rest at
+the origin. We will denote the axes of this frame by $x'_1,x'_2,x'_3$
+and those fixed in the body by $x_1,x_2,x_3$.
+
+\subsection{How does the angular velocity change with time?}
+
+Setting $N_1=N_2=N_3=0$ in Euler's equations, we obtain
+\begin{align*}
+    \dot\omega_1&=\frac{I_2-I_3}{I_1}\omega_2\omega_3,\\
+    \dot\omega_2&=\frac{I_3-I_1}{I_2}\omega_3\omega_1,\\
+    \dot\omega_3&=\frac{I_1-I_2}{I_3}\omega_1\omega_2.
+\end{align*}
+Please keep in mind that all three components of $\bm{\omega}$ in
+these equations are given with respect to the \emph{body axes}.
+
+Since we are considering a symmetric top, we can simply replace
+$I_2$ by $I_1$. With a little rearrangement we have
+\begin{align*}
+    \dot\omega_1&=-\left(\frac{I_3-I_1}{I_1}\omega_3\right)\omega_2,\\
+    \dot\omega_2&=\phantom{-}\left(\frac{I_3-I_1}{I_1}\omega_3\right)\omega_1,\\
+    \dot\omega_3&=0.
+\end{align*}
+The last equation is quite easy to solve! We have
+$\omega_3(t)=\text{constant}$. Now look at the expression in
+parentheses in the first two equations. Since $I_1$, $I_3$ and
+$\omega_3$ are all constants, let us denote this expression by
+\begin{equation}
+    \Omega=\frac{I_3-I_1}{I_1}\omega_3.
+    \label{eq:top-Omega}
+\end{equation}
+The first two equations then become
+\begin{equation}
+    \boxed{\begin{aligned}
+        \dot\omega_1+\Omega\omega_2&=0,\\
+        \dot\omega_2-\Omega\omega_1&=0.
+    \end{aligned}}
+    \label{eq:top-coupled}
+\end{equation}
+These are called \emph{coupled differential equations}. Try to
+solve the first one for $\omega_1$. In order to do so we need to
+know $\omega_2$. How do we find $\omega_2$? From the second equation,
+for which we need to know $\omega_1$!
+
+To decouple the equations, let us take the time derivative of the
+first one,
+\[
+    \ddot\omega_1+\Omega\dot\omega_2=0.
+\]
+But from the second equation we have $\dot\omega_2=\Omega\omega_1$.
+Plugging this into the above equation, we obtain
+\[
+    \ddot\omega_1+\Omega^2\omega_1=0.
+\]
+We have seen this equation many times before. It is the equation of
+motion of a simple harmonic oscillator and we know its solution,
+\[
+    \omega_1(t)=\omega_0\cos(\Omega t+\delta).
+\]
+How about $\omega_2$? Taking the time derivative of this solution
+and substituting it into the first of Eqs.~\eqref{eq:top-coupled},
+we have
+\[
+    -\Omega\omega_0\sin(\Omega t+\delta)+\Omega\omega_2=0.
+\]
+Thus, for $\Omega\ne0$, we obtain
+$\omega_2(t)=\omega_0\sin(\Omega t+\delta)$. If $\Omega=0$, we
+can see directly from Eqs.~\eqref{eq:top-coupled} that both
+components are constant. We can write the two cases together as
+\begin{equation}
+    \boxed{\begin{aligned}
+        \omega_1(t)&=\omega_0\cos(\Omega t+\delta),\\
+        \omega_2(t)&=\omega_0\sin(\Omega t+\delta),\\
+        \omega_3(t)&=\omega_3(0).
+    \end{aligned}}
+    \label{eq:top-solution}
+\end{equation}
+Here $\omega_0$ and $\delta$ are determined by the initial values
+of $\omega_1$ and $\omega_2$. If we choose $x_1$ along the initial
+projection of $\bm{\omega}$ on the $x_1x_2$-plane, we simply have
+$\delta=0$.
+
+\subsection{The body cone}
+
+What do these three equations tell us? The $x_3$-component of
+$\bm{\omega}$ stays constant. As for the other two components,
+let us square them and add,
+\begin{align*}
+    \omega_1^2+\omega_2^2
+    &=\omega_0^2\left[\cos^2(\Omega t+\delta)
+                     +\sin^2(\Omega t+\delta)\right]\\
+    &=\omega_0^2.
+\end{align*}
+This is the equation of a circle. In fact, the first two equations in Eq.~\eqref{eq:top-solution} are just the parametric equations of this circle. It is the tip of the projection of $\bm{\omega}$ on the $x_1x_2$-plane that goes around the circle. How about the tip of $\bm{\omega}$ itself? We only have to shift the circle by $\omega_3$ along the $x_3$-axis (Fig.~\ref{fig:top-body}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.56\linewidth]{figures/body_cone.pdf}
+    \caption{The angular velocity as seen by an observer rotating
+    with the body. The two circles have the same radius $\omega_0$.
+    The arrow on the upper circle indicates the sense of rotation
+    for $\Omega>0$.}
+    \label{fig:top-body}
+\end{figure}
+
+Thus, in the body coordinate system, $\bm{\omega}$ precesses about the symmetry axis, sweeping out the surface of a cone. We call this the \emph{body cone}. Notice also that
+\[
+    \omega=\sqrt{\omega_1^2+\omega_2^2+\omega_3^2}
+          =\sqrt{\omega_0^2+\omega_3^2}=\text{constant}.
+\]
+The angular speed with which $\bm{\omega}$ goes around $x_3$ is
+$\abs{\Omega}$. Which way does it go? Let us choose the positive
+$x_3$-direction such that $\omega_3>0$. From Eq.~\eqref{eq:top-Omega}
+we see that $\Omega>0$ for an oblate top and $\Omega<0$ for a
+prolate top.
+
+\subsection{How does the body move in space?}
+
+So far we have described how the instantaneous axis of rotation moves with respect to the body. Suppose that you are watching the plate go up in the air. What do you see? Let us first see what restrictions we have on the motion.
+\begin{enumerate}
+    \item[(i)] Since there is no external torque acting on the body,
+    $\vb{L}$ is constant in the fixed coordinate system.
+    \item[(ii)] The kinetic energy of the body is conserved. Since
+    we have chosen the center of mass to be at rest, all the kinetic
+    energy is rotational. Hence,
+    \[
+        T_{\mathrm{rot}}=\frac12\bm{\omega}\cdot\vb{L}
+        =\text{constant}.
+    \]
+\end{enumerate}
+Now, $\vb{L}$ is fixed in space. How can $\bm{\omega}$ move so
+that its scalar product with $\vb{L}$ stays constant? Its projection
+along $\vb{L}$ must stay constant. Furthermore, we have just shown
+that the magnitude of $\bm{\omega}$ is constant. Therefore, the
+angle between $\bm{\omega}$ and $\vb{L}$ must also be constant.
+
+Let us choose $x'_3$ along $\vb{L}$. As seen by an observer in the
+fixed coordinate system, $\bm{\omega}$ can then only move on the
+surface of a cone about $x'_3$. We call this cone the \emph{space
+cone}. We still have one thing to figure out. Where is the symmetry
+axis of the body in all this?
+
+\subsection{The body cone and the space cone}
+
+Let us show that $\vb{L}$, $\bm{\omega}$ and $\vu{e}_3$ all lie in
+one plane. For this purpose it is sufficient to show that
+\[
+    \vb{L}\cdot(\bm{\omega}\times\vu{e}_3)=0.
+\]
+Why? The vector $\bm{\omega}\times\vu{e}_3$ is perpendicular to
+the plane containing $\bm{\omega}$ and $\vu{e}_3$. If $\vb{L}$
+has no component along this perpendicular, it must lie in the same
+plane. Let us calculate the cross product first,
+\begin{align*}
+    \bm{\omega}\times\vu{e}_3
+    &=(\omega_1\vu{e}_1+\omega_2\vu{e}_2+\omega_3\vu{e}_3)
+      \times\vu{e}_3\\
+    &=\omega_2\vu{e}_1-\omega_1\vu{e}_2.
+\end{align*}
+Taking the scalar product with $\vb{L}$, we obtain
+\begin{align*}
+    \vb{L}\cdot(\bm{\omega}\times\vu{e}_3)
+    &=L_1\omega_2-L_2\omega_1\\
+    &=I_1\omega_1\omega_2-I_2\omega_2\omega_1\\
+    &=(I_1-I_2)\omega_1\omega_2=0,
+\end{align*}
+since $I_1=I_2$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.62\linewidth]{figures/space_cone.pdf}
+    \caption{The primed axes are fixed in space and the unprimed
+    ones are attached to a prolate top. The space cone (blue) is
+    fixed in space and the body cone (green) is fixed in the body.
+    Their common line is the instantaneous axis of rotation.}
+    \label{fig:top-space}
+\end{figure}
+
+Now look at Fig.~\ref{fig:top-space}. The same vector
+$\bm{\omega}$ sweeps out the body cone with respect to $x_3$ and
+the space cone with respect to $x'_3$. Since the two axes and
+$\bm{\omega}$ lie in one plane, the cones are tangent along
+$\bm{\omega}$. Pick any point on this common line. What is its
+instantaneous velocity if we consider it to be a point of the body
+cone? Since $\vb{r}$ is parallel to $\bm{\omega}$, we have
+\[
+    \vb{v}=\bm{\omega}\times\vb{r}=0.
+\]
+The same point on the space cone is of course at rest. In other
+words, \emph{the body cone rolls on the space cone without slipping}.
+
+\subsection{Does it matter whether the top is prolate or oblate?}
+
+In drawing Fig.~\ref{fig:top-space} we have quietly put
+$\bm{\omega}$ between $\vb{L}$ and $x_3$. Are we allowed to do
+this for any symmetric top?
+
+Let $\theta$ be the angle between $\vb{L}$ and $x_3$ and $\alpha$
+the angle between $\bm{\omega}$ and $x_3$. Consider an instant at
+which the $x_2$-axis lies in the plane of these three vectors, as
+shown in Fig.~\ref{fig:top-angles}. We are free to choose $x_2$
+this way to start with, since $I_1=I_2$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.47\linewidth]{figures/top_angles.pdf}
+    \caption{A view along the $x_1$-axis. At this instant both
+    $\vb{L}$ and $\bm{\omega}$ lie in the $x_2x_3$-plane. We have
+    drawn the case $\theta>\alpha$.}
+    \label{fig:top-angles}
+\end{figure}
+
+Reading off the components from the figure, we have
+\[
+    \begin{aligned}
+        L_1&=0, & L_2&=L\sin\theta, & L_3&=L\cos\theta,\\
+        \omega_1&=0, & \omega_2&=\omega\sin\alpha,
+        & \omega_3&=\omega\cos\alpha.
+    \end{aligned}
+\]
+On the other hand, $L_2=I_2\omega_2$ and $L_3=I_3\omega_3$.
+Let us take the ratio of these two components,
+\[
+    \frac{L_2}{L_3}
+    =\frac{L\sin\theta}{L\cos\theta}
+    =\frac{I_1\omega\sin\alpha}{I_3\omega\cos\alpha}.
+\]
+Thus,
+\begin{equation}
+    \boxed{\tan\theta=\frac{I_1}{I_3}\tan\alpha.}
+\end{equation}
+For the choice $\omega_3>0$ and for rotation about a direction
+other than a principal axis, both angles are acute. We can now
+distinguish the two cases.
+\begin{itemize}
+    \item[$\bullet$] For a \emph{prolate} top, $I_1>I_3$. Hence $\theta>\alpha$
+    and $\bm{\omega}$ lies between $\vb{L}$ and $x_3$.
+    \item[$\bullet$] For an \emph{oblate} top, $I_1<I_3$. Hence $\theta<\alpha$
+    and it is $\vb{L}$ that lies between $\bm{\omega}$ and $x_3$.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.96\linewidth]{figures/rolling_cones.pdf}
+    \caption{(a) For a prolate top the body cone rolls on the outside
+    of the space cone. (b) For an oblate top the space cone lies
+    inside the body cone. In both cases the black arrow indicates
+    $\bm{\omega}$.}
+    \label{fig:top-rolling}
+\end{figure}
+
+Let us go back to our dinner plate. Put a dot at its center and
+imagine a line passing through the dot perpendicular to the plate.
+If we spin the plate about this line, the line keeps pointing in
+the same direction. If we give the plate a little extra rotation
+about a diameter as well, the line itself goes around the fixed
+angular momentum vector, keeping the same angle with it. This is
+the wobbling we see. In throwing the plate we have, of course,
+ignored air resistance. Gravity changes the motion of the center
+of mass, but in a uniform gravitational field its torque about the
+center of mass is zero.
 
 \section{Worked Examples}
 
@@ -1598,7 +2018,49 @@ At this instant, determine
 You may use $I_{ij}=\sum_k m_k(\delta_{ij}r_k^2-r_{k,i}r_{k,j})$.
 
 
+\textbf{Problem 3.} Consider the two homogeneous solids shown below. In each case let $M$ be
+the mass and $\rho$ the volume density. The origin $O$ is a corner, and
+the positive $X_i$ axes follow the three edges meeting there.
 
+\begin{center}
+    \includegraphics[width=0.8\textwidth]{figures/prism_and_cube.pdf}
 
+    \smallskip
+    {\small (a) A prism with $c>b$. \qquad (b) A cube of side $b$.}
+\end{center}
+
+Carry out the following steps for each solid independently.
+
+\begin{enumerate}
+    \item[(a)] Calculate the inertia tensor $\mathbf{J}$ about $O$ using
+    \[
+        J_{ij}=\int_V \rho\left(\delta_{ij}|\mathbf{X}|^2-X_iX_j\right)\,dV.
+    \]
+
+    \item[(b)] Find the position vector $\mathbf{a}$ of the center of mass
+    relative to $O$.
+
+    \item[(c)] Use the parallel-axis theorem to obtain the inertia tensor
+    about the center of mass in parallel axes,
+    \[
+        I_{ij}=J_{ij}-M\left(\delta_{ij}|\mathbf{a}|^2-a_i a_j\right).
+    \]
+
+    \item[(d)] Find the principal moments of inertia about the center of
+    mass. Use symmetry to sketch one possible set of principal axes.
+\end{enumerate}
+
+\textbf{Problem 4.} A body of mass $M$ and radius $r$ is released from rest on a fixed plane
+inclined at an angle $0<\alpha<\pi/2$ to the horizontal. Its symmetry axis
+is parallel to the plane and perpendicular to the downhill direction.
+The surface is rough enough for rolling without slipping. Gravity has
+magnitude $g$. Neglect rolling resistance and air drag.
+
+Determine the acceleration of the center of mass down the plane in
+each of the following cases.
+\begin{enumerate}
+\item[(a)] The body is a uniform thin circular hoop.
+\item[(b)] The body is a homogeneous solid circular cylinder.
+\end{enumerate}
 
 \end{document}
